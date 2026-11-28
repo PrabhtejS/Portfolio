@@ -11,8 +11,8 @@ public/
   work/              One page per project; Vercel's clean URLs serve work/lilly.html at /work/lilly
     lilly.html             Syringe inspection carousel for Eli Lilly
     arterial-flow.html     Arterial flow (CFD) study
-    robot.html             First-place Junior Design robot
     meniscal-root.html     Meniscal root repair FE model (in progress)
+    robot.html             First-place Junior Design robot
     design-notebook.html   Nine coursework design problems
   assets/
     site.css         All styles, shared by every page

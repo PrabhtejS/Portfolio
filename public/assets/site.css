@@ -100,7 +100,7 @@ section.block{padding-block:5rem;border-top:1px solid var(--rule)}
 .jump a:hover{text-decoration:underline}
 
 /* ---------- selected work: the project rail ---------- */
-#work{padding-bottom:4rem}
+#projects{padding-bottom:4rem}
 .work-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.25rem 2rem}
 .work-head p{color:var(--ink-2);margin-top:.6rem;max-width:50ch}
 .rail-ctrl{display:flex;align-items:center;gap:.5rem}
@@ -129,7 +129,9 @@ section.block{padding-block:5rem;border-top:1px solid var(--rule)}
 .pc-vis svg{padding:.9rem}
 .pc-num{position:absolute;left:.75rem;top:.75rem;z-index:1;font-size:.75rem;font-weight:700;font-stretch:88%;letter-spacing:.06em;color:var(--ink);background:rgba(255,255,255,.92);border:1px solid var(--rule);border-radius:4px;padding:.1rem .45rem}
 .pc-body{display:flex;flex-direction:column;flex:1;padding:1.1rem 1.2rem 1.15rem}
+.pc-meta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.1rem .9rem}
 .pc-kicker{font-size:.8125rem;font-weight:600;font-stretch:90%;color:var(--ink-2)}
+.pc-date{font-size:.8125rem;font-weight:650;font-stretch:90%;color:var(--ink);white-space:nowrap}
 .pc-title{font-size:1.3rem;font-weight:740;font-stretch:106%;letter-spacing:-.022em;line-height:1.12;margin-top:.3rem}
 .pc-sum{font-size:.9375rem;color:var(--ink-2);line-height:1.5;margin-top:.5rem}
 .pc-foot{display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem;margin-top:auto;padding-top:1.1rem}

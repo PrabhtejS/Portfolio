@@ -9,7 +9,7 @@
   /* ---- links from the old one-page layout (#lilly, #cfd, ...) now open each project's own page ---- */
   if(d.body.hasAttribute('data-home')&&location.hash){
     var h=decodeURIComponent(location.hash.slice(1));
-    var MOVED={lilly:'/work/lilly',rig:'/work/lilly#rig',cfd:'/work/arterial-flow','cfd-results':'/work/arterial-flow#explore',robot:'/work/robot',knee:'/work/meniscal-root',sophomore:'/work/design-notebook'};
+    var MOVED={work:'/#projects',lilly:'/work/lilly',rig:'/work/lilly#rig',cfd:'/work/arterial-flow','cfd-results':'/work/arterial-flow#explore',robot:'/work/robot',knee:'/work/meniscal-root',sophomore:'/work/design-notebook'};
     var NB=['truss','box-beam','motor-mount','bracket-design','bracket-drawings','bracket-fea','gearbox','pulley','lead-screw','motor-selection'];
     var to=MOVED[h]||(NB.indexOf(h)>-1?'/work/design-notebook#'+h:'');
     if(to){location.replace(to);return;}
