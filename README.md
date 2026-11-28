@@ -1,33 +1,46 @@
 # Prabhtej Sahni portfolio
 
-A static, single-page portfolio. There are no frameworks, no npm dependencies and no build step. Vercel serves the files in `public/` as they are.
+A static portfolio: a home page plus one page per project. There are no frameworks, no npm dependencies and no build step. Vercel serves the files in `public/` as they are.
 
 ## Layout
 
 ```
-vercel.json          Vercel config: no install/build, serve public/, security headers
+vercel.json          Vercel config: no install/build, serve public/, clean URLs, security headers
 public/
-  index.html         The whole site (HTML, CSS and JS inline; fonts from Google Fonts)
+  index.html         Home: hero and results, About, the project carousel, Experience, Outside engineering, Contact
+  work/              One page per project; Vercel's clean URLs serve work/lilly.html at /work/lilly
+    lilly.html             Syringe inspection carousel for Eli Lilly
+    arterial-flow.html     Arterial flow (CFD) study
+    robot.html             First-place Junior Design robot
+    meniscal-root.html     Meniscal root repair FE model (in progress)
+    design-notebook.html   Nine coursework design problems
+  assets/
+    site.css         All styles, shared by every page
+    site.js          Shared behavior: stat count-up and highlights, scroll reveals, the project carousel,
+                     the Lilly carousel animation and the CFD viewer
   404.html           Shown for any missing page
   favicon.svg        Browser tab icon
   robots.txt         Lets search engines index the site
   images/
     headshot.jpg             Portrait in the hero (640 x 800, from LinkedIn)
     robot-competition.jpg    Still from the pick-and-place robot's autonomous-run video
-    cfd/                     ANSYS Fluent renders from the stenosis case and data files
+    cfd/                     ANSYS Fluent renders from the stenosis case and data files (card-jet.jpg is the carousel card crop)
     lilly/                   Eli Lilly project: logo, team photo, enclosure render, exploded carousel
+    notebook/                CAD, FEA, hand-calc and drawing images taken from the coursework e-portfolio PDFs
     life/                    Photos for About, Experience and Outside engineering
       hike-shortoff.jpg      Wide hiking photo (5:3)
       hike-spring.jpg        Drinking from a trail spring (4:3)
       hike-overlook-friends.jpg  Group photo at the overlook (shown 4:5)
       half-marathon.jpg      Charlotte finish-line photo
-      run-medals.jpg         Medal photo after the race (4:3)
       run-club.jpg           Engineering Run Club at Grigg Hall
       bouldering.jpg         Bouldering wall
       bmes.jpg               BMES conference photo (About)
       merz-interns.jpg       Merz intern group (Experience)
-  downloads/         Poster, design review, CAD and CFD packages linked from the project write-ups
+      merz-team.jpg          With coworkers in Merz shirts (Experience, 3:4)
+  downloads/         Poster, design review, CAD and CFD packages linked from the project pages
 ```
+
+Old links to the one-page layout (`/#lilly`, `/#cfd`, `/#robot`, `/#knee`, `/#sophomore` and the notebook entry ids) redirect to the matching project page.
 
 ## Downloads
 
@@ -45,7 +58,7 @@ GitHub's browser upload stops at 25 MB per file, so upload `lilly-inspect-full-a
 
 ## Strava link
 
-The Strava profile URL (`https://www.strava.com/athletes/1620803551`) appears three times in `public/index.html`: under Running, in the Contact links and in the footer. To change it, search for `strava.com/athletes` and replace all three.
+The Strava profile URL (`https://www.strava.com/athletes/1620803551`) appears in `public/index.html` (under Running, in the Contact links and in the footer) and in the contact footer of each page in `public/work/`. To change it, search the `public` folder for `strava.com/athletes` and replace every match.
 
 ## Résumé
 
@@ -60,7 +73,7 @@ To swap a photo, replace the file in `public/images/` (or `public/images/life/`)
 
 ## Editing
 
-Edit `public/index.html`, commit, and push. Vercel redeploys automatically on every push to `main`, usually within a minute.
+Edit the page you want (`public/index.html` or a file in `public/work/`), and `public/assets/site.css` for styles. Commit and push. Vercel redeploys automatically on every push to `main`, usually within a minute.
 
 ## Vercel settings
 

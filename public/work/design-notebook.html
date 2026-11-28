@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F9">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://www.prabhtejsahni.com/work/design-notebook">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.prabhtejsahni.com/work/design-notebook">
+<meta property="og:title" content="Design notebook | Prabhtej Singh Sahni">
+<meta property="og:description" content="Nine mechanical design problems from coursework, each worked from the requirement to a checked part: hand calculations, CAD, FEA and drawings.">
+<meta property="og:image" content="https://www.prabhtejsahni.com/images/notebook/bracket-fea-after.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Design notebook | Prabhtej Singh Sahni</title>
+<meta name="description" content="Nine mechanical design problems from coursework, each worked from the requirement to a checked part: hand calculations, CAD, FEA and drawings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <nav class="wrap" aria-label="Primary">
+    <a class="brand" href="/" aria-label="Prabhtej Sahni, home"><span class="mark" aria-hidden="true">PS</span><span class="name">Prabhtej Sahni</span></a>
+    <ul>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#work" aria-current="true">Work</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+<article>
+  <header class="cp-hero">
+    <div class="wrap">
+      <a class="crumb" href="/#work"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>All projects</a>
+      <p class="credit cp-kicker">Mechanical engineering coursework, UNC Charlotte</p>
+      <h1>Nine design problems, each worked from the requirement to a checked part</h1>
+      <p class="cp-lede">These are design problems from my mechanical engineering coursework. Each one starts from a requirement, gets sized by hand, then gets modeled and checked in CAD or FEA. I've kept the drawings and calculations for anyone who wants to see how the parts took shape. Click any image to open it full size.</p>
+      <dl class="cp-meta">
+        <div><dt>Topics</dt><dd>Statics, stiffness, FEA, drawings, shafts, belt drives, motor selection</dd></div>
+        <div><dt>Tools</dt><dd>SolidWorks, SolidWorks Simulation, Creo, hand calculations</dd></div>
+        <div><dt>Format</dt><dd>Requirement, approach, result and takeaway for each</dd></div>
+      </dl>
+      <ul class="cp-stats" aria-label="Notebook at a glance">
+        <li><span class="stat-n hl-n"><span data-count="9">9</span></span><span class="stat-l">design problems, three groups</span></li>
+        <li><span class="stat-n hl-n"><span data-count="61" data-suf="%">61%</span></span><span class="stat-l">lower peak stress in the bracket after two FEA redesigns</span></li>
+        <li><span class="stat-n hl-n"><span data-count="0.44" data-dec="2" data-suf="%">0.44%</span></span><span class="stat-l">gap between the truss mass in CAD and by hand</span></li>
+        <li><span class="stat-n hl-n"><span data-count="574.56" data-dec="2" data-pre="$">$574.56</span></span><span class="stat-l">in parts for the lead-screw stage</span></li>
+      </ul>
+      <nav class="jump cp-jump" aria-label="On this page"><span class="lbl">On this page</span><a href="#structures">Structures and mounts</a><a href="#bracket">One bracket, three studies</a><a href="#drives">Motion and drive components</a></nav>
+    </div>
+  </header>
+
+  <section class="cp-sec" aria-label="Design problems">
+    <div class="wrap">
+
+      <section class="nb-group" id="structures" aria-labelledby="g1">
+        <h3 id="g1" class="reveal">Structures and mounts</h3>
+        <div class="nb-grid stagger">
+          <article class="nb-card" id="truss" tabindex="-1">
+            <a class="nb-img" href="/images/notebook/truss-diagram.jpg" target="_blank" rel="noopener"><img src="/images/notebook/truss-diagram.jpg" alt="Hand-drawn truss diagram with the two 20 kN loads, the pin and roller supports, and the member lengths" width="496" height="287" loading="lazy" decoding="async"></a>
+            <div class="nb-in">
+              <h4>Sizing a truss and its pins</h4>
+              <p class="spec-line">2 × 20 kN, A500C steel, SF 3</p>
+              <p>I sized the steel members and pins by hand, then compared my mass estimate with the CAD model.</p>
+              <dl>
+                <div><dt>Requirement</dt><dd>Support two 20 kN loads from pin A and roller B (a = 1.2 m, b = 0.6 m) with a safety factor of 3 on members and 4 on pins.</dd></div>
+                <div><dt>Approach</dt><dd>Added two joints in line with A, confirmed the truss was statically determinate, solved reactions and member forces by the method of joints, and sized every member from the worst case using A500C yield (315 MPa).</dd></div>
+                <div><dt>Result</dt><dd>426 mm² minimum member area (Ø23.3 mm round), Ø19.7 mm tool-steel pins. Creo mass 33.147 kg against 33.294 kg by hand, a <mark class="hl">0.44% difference</mark>.</dd></div>
+                <div><dt>Takeaway</dt><dd>Sizing everything to the most-loaded member is simple and safe, but it's where the weight goes.</dd></div>
+              </dl>
+              <p class="nb-links"><a href="https://instructure.charlotte.edu/eportfolios/4406/entries/29712/files/nA5YSox1VDqfvhlqvaO24rWohpAODKj6g7LL0TYh" target="_blank" rel="noopener">CAD files</a>, <a href="https://instructure.charlotte.edu/eportfolios/4406/entries/29712/files/6NWnJnBveTzYogEEJ0Yq6Sqyfpv59HlJyAxGFoJG" target="_blank" rel="noopener">hand calculations</a></p>
+            </div>
+          </article>
+          <article class="nb-card" id="box-beam" tabindex="-1">
+            <a class="nb-img" href="/images/notebook/box-beam-model.jpg" target="_blank" rel="noopener"><img src="/images/notebook/box-beam-model.jpg" alt="SolidWorks model of the square box beam with its outer and inner edge dimensions" width="916" height="864" loading="lazy" decoding="async"></a>
+            <div class="nb-in">
+              <h4>An equation-driven box beam</h4>
+              <p class="spec-line">200 lbf, δ ≤ 0.01 in, ABS</p>
+              <p>I built a SolidWorks model that changes with its input dimensions and used finite element analysis to check deflection.</p>
+              <dl>
+                <div><dt>Requirement</dt><dd>An ABS box beam (E between 145 and 384 ksi) under an axial load of 25 to 250 lbf, with no more than 0.01 in of deflection.</dd></div>
+                <div><dt>Approach</dt><dd>Defined outer edge, inner edge, area, modulus, deflection and force as global variables so L = A·E·δ / P updates the model automatically. Used 200 lbf and E ≈ 290 ksi.</dd></div>
+                <div><dt>Result</dt><dd>FEA peak von Mises of 8.70 psi at the fixed end, and deflection that matched the theoretical value.</dd></div>
+                <div><dt>Takeaway</dt><dd>Putting the governing equation into the model makes design changes much faster to try.</dd></div>
+              </dl>
+              <p class="nb-links"><a href="https://instructure.charlotte.edu/eportfolios/4406/entries/29948/files/viM03HpUembUDKVuRR5t7VrQH7QlCZauDLlJ621c" target="_blank" rel="noopener">CAD files</a></p>
+            </div>
+          </article>
+          <article class="nb-card" id="motor-mount" tabindex="-1">
+            <a class="nb-img" href="/images/notebook/motor-mount.jpg" target="_blank" rel="noopener"><img src="/images/notebook/motor-mount.jpg" alt="SolidWorks model of the L-shaped motor mount with a corner gusset and bolt holes" width="550" height="829" loading="lazy" decoding="async"></a>
+            <div class="nb-in">
+              <h4>Designing a motor mount for stiffness</h4>
+              <p class="spec-line">200 N, δ ≤ 0.25 mm, SF 3.5</p>
+              <p>The motor mount had to stay within a deflection limit. I worked backwards from that limit to size the wall-mounted support.</p>
+              <dl>
+                <div><dt>Requirement</dt><dd>Hold a 24 V planetary gear motor with a 200 N force on its shaft, at most 0.25 mm deflection, safety factor 3.5.</dd></div>
+                <div><dt>Approach</dt><dd>Split the mount into a 34 × 34 mm motor plate and a 34 × 79 mm wall plate, drew free-body diagrams for each, and solved for thickness by bending stress and by bending deflection (E = 1,790 MPa).</dd></div>
+                <div><dt>Result</dt><dd>Deflection governed both features: 11.8 mm and 21.46 mm, against 1.12 and 1.66 mm for stress. Added 17 × 17 mm gussets to reduce stress concentration at the corner.</dd></div>
+                <div><dt>Takeaway</dt><dd>For plastics, check stiffness first. It usually wins by a wide margin.</dd></div>
+              </dl>
+              <p class="nb-links"><a href="https://instructure.charlotte.edu/eportfolios/4406/entries/30108/files/6QD70Oku328qGz4isdyFeTRfvavCYI9l1brJhtup" target="_blank" rel="noopener">CAD files</a></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nb-group" id="bracket" aria-labelledby="g2">
+        <h3 id="g2" class="reveal">One bracket through three studies</h3>
+        <div class="nb-grid stagger">
+          <article class="nb-card" id="bracket-design" tabindex="-1">
+            <a class="nb-img" href="/images/notebook/bracket-sizing.jpg" target="_blank" rel="noopener"><img src="/images/notebook/bracket-sizing.jpg" alt="Hand-drawn multiview sketch of the bracket with each section's dimensions" width="714" height="644" loading="lazy" decoding="async"></a>
+            <div class="nb-in">
+              <h4>Sizing the bracket</h4>
+              <p class="spec-line">400 lbf, δ ≤ 0.005 in, SF 4</p>
+              <p>I sized each section of a sliding bracket around a toleranced T-beam and checked it for stress and deflection.</p>
+              <dl>
+                <div><dt>Requirement</dt><dd>Slide smoothly on a rigid T-beam and carry 300 to 400 lbf through a ¾ in polyester strap, safety factor 4, with no shear failure.</dd></div>
+                <div><dt>Approach</dt><dd>Used 400 lbf and a symmetric layout, broke the bracket into five sections, and sized each by yield (3.5 MPa ABS) and then by a 0.005 in deflection limit. Inside dimensions came from the T-beam plus tolerance.</dd></div>
+                <div><dt>Result</dt><dd>Stiffness grew several sections a lot, for example the base from 0.204 in to 1.38 in. Produced multiview drawings for both cases.</dd></div>
+                <div><dt>Takeaway</dt><dd>Working one section at a time keeps a messy part manageable.</dd></div>
+              </dl>
+              <p class="nb-links"><a href="https://instructure.charlotte.edu/eportfolios/4406/entries/30359/files/zvkAn0XhzE5byGVmGUqtPIi6O7P7MBbHophdcToB" target="_blank" rel="noopener">CAD files</a></p>
+            </div>
+          </article>
+          <article class="nb-card" id="bracket-drawings" tabindex="-1">
+            <a class="nb-img" href="/images/notebook/bracket-drawing.jpg" target="_blank" rel="noopener"><img src="/images/notebook/bracket-drawing.jpg" alt="SolidWorks drawing sheet of the bracket with dimensions, tolerances and a title block" width="1114" height="865" loading="lazy" decoding="async"></a>
+            <div class="nb-in">
+              <h4>Drawing the bracket</h4>
+              <p class="spec-line">SolidWorks, toleranced drawing</p>
+              <p>I rebuilt the geometry as a parametric part and made a drawing that called out the dimensions and tolerances needed to make it.</p>
+              <dl>
+                <div><dt>Requirement</dt><dd>Model the stress-analysis version of the bracket in CAD and produce a fully dimensioned drawing.</dd></div>
+                <div><dt>Approach</dt><dd>Entered the previous equations into SolidWorks, then built the part from the front-face extrude, the pin cut-out and the pin boss. Sized slightly over the T-beam so it slides on.</dd></div>
+                <div><dt>Result</dt><dd>Drawing with centerlines for symmetry, critical-fit tolerances, and a tolerance block.</dd></div>
+                <div><dt>Takeaway</dt><dd>A drawing is only finished when someone else could build the part without asking a question.</dd></div>
+              </dl>
+              <p class="nb-links"><a href="https://instructure.charlotte.edu/eportfolios/4406/entries/30513/files/zcBufjhppg5ZmNih6jkMmW9HfpPsT3rSrDSP52CT" target="_blank" rel="noopener">CAD files</a></p>
+            </div>
+          </article>
+          <article class="nb-card" id="bracket-fea" tabindex="-1">
+            <div class="nb-img pair">
+              <a href="/images/notebook/bracket-fea-before.jpg" target="_blank" rel="noopener"><span class="tag">Before</span><img src="/images/notebook/bracket-fea-before.jpg" alt="FEA stress plot of the original bracket, peaking at 22,700 psi" width="627" height="465" loading="lazy" decoding="async"></a>
+              <a href="/images/notebook/bracket-fea-after.jpg" target="_blank" rel="noopener"><span class="tag">After</span><img src="/images/notebook/bracket-fea-after.jpg" alt="FEA stress plot of the final bracket with triangular gussets, peaking at 8,933 psi" width="770" height="490" loading="lazy" decoding="async"></a>
+            </div>
+            <div class="nb-in">
+              <h4>Revising the bracket after simulation</h4>
+              <p class="spec-line">3 mesh levels, min SF 0.47 → 1.2</p>
+              <p>The first simulation showed where the bracket needed work. I compared two redesigns to see how much safety factor I could gain for the mass I added.</p>
+              <dl>
+                <div><dt>Requirement</dt><dd>Use FEA to maximize stiffness and strength while keeping weight down.</dd></div>
+                <div><dt>Approach</dt><dd>Ran coarse, default and fine meshes (1,655 to 35,000 elements) on each version. The first loop added fillets; the second added triangular gussets where stress concentrated.</dd></div>
+                <div><dt>Result</dt><dd>Original: 22,700 psi peak, 0.47 minimum SF, 35% mesh disagreement. Final: <mark class="hl">8,933 psi, 1.2 minimum SF</mark>, 0.03 in deflection, 6% mesh disagreement, at 0.35 lb against 0.34 lb.</dd></div>
+                <div><dt>Takeaway</dt><dd>When results don't converge across meshes, look for a sharp corner first.</dd></div>
+              </dl>
+              <p class="nb-links"><a href="https://instructure.charlotte.edu/eportfolios/4406/entries/30726/files/tNDEOWmitfB5CmOqV2lmrj5WlOOzpn59b9D8zHnI" target="_blank" rel="noopener">CAD files and study</a></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nb-group" id="drives" aria-labelledby="g3">
+        <h3 id="g3" class="reveal">Motion and drive components</h3>
+        <div class="nb-grid stagger">
+          <article class="nb-card" id="gearbox" tabindex="-1">
+            <div class="nb-in">
+              <h4>Sizing a gearbox shaft</h4>
+              <p class="spec-line">24 : 9, 1.25 in·lbf, 1,100 rpm</p>
+              <p>I worked from the required output torque and speed to size a shaft in a single-stage spur gearbox.</p>
+              <dl>
+                <div><dt>Requirement</dt><dd>A 24:9 spur stage delivering 1.25 in·lbf at 1,100 rpm at the output.</dd></div>
+                <div><dt>Approach</dt><dd>Assumed press-fit gears, an ideal train and negligible radial moment. Used Machinery's Handbook relations P = D³N/80 for the power-transmission input shaft and P = D³N/38 for the short output shaft.</dd></div>
+                <div><dt>Result</dt><dd>Ø0.125 in input shaft (4,000 psi) and Ø0.25 in output shaft (8,500 psi).</dd></div>
+              </dl>
+              <p class="nb-links">Calculations only, no CAD.</p>
+            </div>
+          </article>
+          <article class="nb-card" id="pulley" tabindex="-1">
+            <a class="nb-img" href="/images/notebook/pulley-fbd.jpg" target="_blank" rel="noopener"><img src="/images/notebook/pulley-fbd.jpg" alt="Hand calculation of the pulley free-body diagram and the belt tensions" width="920" height="672" loading="lazy" decoding="async"></a>
+            <div class="nb-in">
+              <h4>Selecting a belt drive</h4>
+              <p class="spec-line">3 in pulleys, 2,000 rpm, SF 3</p>
+              <p>I worked through belt friction, shaft sizing and bearing selection for a pulley drive, then compared materials for its frame.</p>
+              <dl>
+                <div><dt>Requirement</dt><dd>Transmit power 4 to 6 in between axes with 3 in pulleys, 4 to 6 lbf belt tension, 1,000 to 2,000 rpm, a polyurethane belt and SF 3.</dd></div>
+                <div><dt>Approach</dt><dd>Belt friction gave 11.5 lbf tight and 0.5 lbf slack sides. Sized the 1060 steel shaft in torsion and checked graphite journal bearings by PV value. Chose the frame material from modulus–density Ashby charts.</dd></div>
+                <div><dt>Result</dt><dd>5/16 in belt (McMaster 3044K707), 17.17 lb·in torque, PV 14,067 psi·ft/min. Frame in PE, PET or parallel-grain wood.</dd></div>
+                <div><dt>Takeaway</dt><dd>Picking the standard 5/16 in belt over the calculated 0.31 in is the kind of real-world call the math doesn't make for you.</dd></div>
+              </dl>
+              <p class="nb-links"><a href="https://instructure.charlotte.edu/eportfolios/4406/entries/31268/files/lKICxnhjebNnRq68hjg4Ee8lMeJwUtoJ4XL5S5wu" target="_blank" rel="noopener">CAD files</a></p>
+            </div>
+          </article>
+          <article class="nb-card" id="lead-screw" tabindex="-1">
+            <a class="nb-img" href="/images/notebook/lead-screw-stage.jpg" target="_blank" rel="noopener"><img src="/images/notebook/lead-screw-stage.jpg" alt="SolidWorks assembly of the lead-screw stage, with the load block on its table between the guide shafts" width="575" height="692" loading="lazy" decoding="async"></a>
+            <div class="nb-in">
+              <h4>Building a lead-screw stage</h4>
+              <p class="spec-line">ACME ½-8, team of 3, $574.56</p>
+              <p>I built the parametric assembly of a lead-screw stage in SolidWorks and put together its cost breakdown.</p>
+              <dl>
+                <div><dt>Requirement</dt><dd>Move a table on a lead screw at a set speed and load, with a nut housing and bearing fixtures.</dd></div>
+                <div><dt>Approach</dt><dd>Selected a carbon-steel ACME screw and acetal flange nut, calculated torque and speed, sized the ABS nut housing from beam deflection, and used a flange-mount block for the linear bearings.</dd></div>
+                <div><dt>Result</dt><dd>127 psi bearing stress in the ABS housing (well under yield), 6061 aluminum bearing housing, $574.56 in parts. Modeled the base plate, nut bracket, nut, bearings, screw and shaft.</dd></div>
+              </dl>
+              <p class="nb-links">CAD available on request.</p>
+            </div>
+          </article>
+          <article class="nb-card" id="motor-selection" tabindex="-1">
+            <a class="nb-img" href="/images/notebook/motor-stage.jpg" target="_blank" rel="noopener"><img src="/images/notebook/motor-stage.jpg" alt="SolidWorks assembly of the motor-driven lead-screw stage" width="920" height="1170" loading="lazy" decoding="async"></a>
+            <div class="nb-in">
+              <h4>Matching a motor to the stage</h4>
+              <p class="spec-line">NEMA 17, 150 lbf frame, $761.03</p>
+              <p>I worked from new load and speed requirements to select a motor and coupler for the stage.</p>
+              <dl>
+                <div><dt>Requirement</dt><dd>Select a motor for the new parameters, then design a coupler and frame that join it to the lead screw.</dd></div>
+                <div><dt>Approach</dt><dd>Picked a MOONS MS17HD5P4150 from its torque–speed curve. Compared sleeve, Oldham and beam couplers and chose a McMaster sleeve coupler. Sized linear-shaft supports for a 150 lbf side load at 0.005 in deflection.</dd></div>
+                <div><dt>Result</dt><dd>Modeled the base plate, frames, clamps and shafts. Total $761.03 including $420 of design labor.</dd></div>
+              </dl>
+              <p class="nb-links">CAD available on request.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+  <nav class="cp-sec" aria-label="More projects">
+    <div class="wrap pnext">
+      <a class="pv" href="/work/meniscal-root"><small><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Previous</small><strong>Meniscal root repair model</strong></a>
+      <a class="nx" href="/work/lilly"><small>Next<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></small><strong>Syringe inspection carousel</strong></a>
+    </div>
+  </nav>
+</article>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="lede">If you have a question about this work or a good North Carolina trail to recommend, I'd love to hear from you.</p>
+    <p class="email-row"><a class="email" id="email" href="mailto:prabhtejsahni@gmail.com">prabhtejsahni@gmail.com</a><button class="mini" type="button" id="copyEmail">Copy</button></p>
+    <p class="social">
+      <a href="https://linkedin.com/in/pssahni" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/PrabhtejS" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.strava.com/athletes/1620803551" target="_blank" rel="noopener">Strava</a>
+    </p>
+    <div class="fine"><span>© 2026 Prabhtej Singh Sahni, Raleigh–Durham and Charlotte, NC</span><a href="/">Back to the home page</a></div>
+  </div>
+</footer>
+</body>
+</html>

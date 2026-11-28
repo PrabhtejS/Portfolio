@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F9">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://www.prabhtejsahni.com/work/meniscal-root">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.prabhtejsahni.com/work/meniscal-root">
+<meta property="og:title" content="Meniscal root repair model | Prabhtej Singh Sahni">
+<meta property="og:description" content="A finite element knee model, in progress, to rank which tibial tunnel placement errors change cartilage loading most after a meniscal root repair.">
+<meta property="og:image" content="https://www.prabhtejsahni.com/images/headshot.jpg">
+<meta name="twitter:card" content="summary">
+<title>Meniscal root repair model | Prabhtej Singh Sahni</title>
+<meta name="description" content="A finite element knee model, in progress, to rank which tibial tunnel placement errors change cartilage loading most after a meniscal root repair.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <nav class="wrap" aria-label="Primary">
+    <a class="brand" href="/" aria-label="Prabhtej Sahni, home"><span class="mark" aria-hidden="true">PS</span><span class="name">Prabhtej Sahni</span></a>
+    <ul>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#work" aria-current="true">Work</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+<article>
+  <header class="cp-hero">
+    <div class="wrap">
+      <a class="crumb" href="/#work"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>All projects</a>
+      <p class="credit cp-kicker">Orthopedic biomechanics coursework, study in progress</p>
+      <h1>How tunnel placement changes loading after a meniscal root repair</h1>
+      <p class="cp-lede">In an orthopedic biomechanics course, a teammate and I are building a finite element model to study how tibial tunnel placement changes loading after a meniscal root repair. We're comparing an intact knee, a root tear and several repair positions. The model is in development, so there are no results here yet.</p>
+      <dl class="cp-meta">
+        <div><dt>My role</dt><dd>Building the finite element model with a teammate</dd></div>
+        <div><dt>Course</dt><dd>Orthopedic biomechanics</dd></div>
+        <div><dt>Tools</dt><dd>SpaceClaim for geometry, finite element analysis for loading</dd></div>
+        <div><dt>Status</dt><dd>Model in development</dd></div>
+      </dl>
+      <ul class="cp-stats" aria-label="Study design at a glance">
+        <li><span class="stat-n hl-n"><span data-count="7">7</span></span><span class="stat-l">tunnel positions compared, from anatomic to 5 mm off</span></li>
+        <li><span class="stat-n hl-n"><span data-count="500">500</span><small>N</small></span><span class="stat-l">axial load at full extension</span></li>
+        <li><span class="stat-n hl-n"><span data-count="45">45</span><small>N/mm</small></span><span class="stat-l">repair stiffness, modeled as tension-only springs</span></li>
+        <li><span class="stat-n hl-n"><span data-count="3">3</span></span><span class="stat-l">mesh levels in the convergence study</span></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="cp-sec" id="question" aria-labelledby="h-question">
+    <div class="wrap two reveal">
+      <div class="prose">
+        <h2 id="h-question">The question</h2>
+        <p>The posterior root anchors the medial meniscus to the tibia, which lets the meniscus carry load as circumferential hoop stress. When the root tears, Allaire et al. measured a 25% rise in peak contact pressure, about the same as removing the meniscus entirely.</p>
+        <p>In a transtibial pull-out repair, the surgeon drills a tunnel and pulls the root back to its footprint. LaPrade et al. found a repair 5 mm posteromedial had 44% less contact area than intact. Steineman et al. found posterior errors changed mechanics most and anterior errors raised repair tension. A 2026 cadaveric gait study saw little difference for a 10 mm medial shift.</p>
+        <p>So the question is which direction of error matters most, and by how much.</p>
+      </div>
+      <figure class="fig">
+        <svg viewBox="0 0 360 230" role="img" aria-label="Tibial plateau from above with the medial meniscus. Candidate tunnel exits are marked 2 and 5 mm anterior, posterior and medial of the anatomic root footprint.">
+          <ellipse cx="120" cy="112" rx="84" ry="92" fill="var(--surface-2)" stroke="var(--muted)"/>
+          <ellipse cx="256" cy="112" rx="72" ry="82" fill="var(--surface-2)" stroke="var(--muted)"/>
+          <path d="M60 60 C40 100 46 160 96 190 C130 205 160 196 176 176" fill="none" stroke="var(--fg)" stroke-width="12" stroke-linecap="round" opacity=".3"/>
+          <path d="M60 60 C80 34 140 30 166 56" fill="none" stroke="var(--fg)" stroke-width="12" stroke-linecap="round" opacity=".3"/>
+          <g stroke="var(--fg)" stroke-width="1.2" fill="none">
+            <circle cx="186" cy="186" r="6" stroke="var(--accent)" stroke-width="2"/>
+            <circle cx="186" cy="170" r="3.5"/><circle cx="186" cy="150" r="3.5"/><circle cx="186" cy="200" r="3.5"/><circle cx="186" cy="220" r="3.5"/><circle cx="170" cy="186" r="3.5"/><circle cx="150" cy="186" r="3.5"/>
+          </g>
+          <g font-family="Archivo,sans-serif" font-size="10" fill="var(--muted)">
+            <text x="96" y="116" fill="var(--fg)">MEDIAL</text><text x="234" y="116" fill="var(--fg)">LATERAL</text>
+            <text x="196" y="153">ant +5</text><text x="196" y="173">ant +2</text><text x="196" y="190" fill="var(--accent)">anatomic</text><text x="196" y="204">post −2</text><text x="196" y="224">post −5</text>
+            <text x="108" y="214">med 2 / 5</text><text x="18" y="20">medial meniscus</text>
+          </g>
+        </svg>
+        <figcaption>Candidate tunnel exits around the posterior root footprint (schematic, offsets in mm).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="cp-sec" id="cases" aria-labelledby="h-cases">
+    <div class="wrap">
+      <div class="two reveal">
+        <div class="prose">
+          <h2 id="h-cases">Hypothesis</h2>
+          <p>Posterior placement errors will raise peak medial cartilage pressure and shrink contact area the most. Anterior errors will keep cartilage loading close to intact but put more tension on the repair.</p>
+          <p>The goal is to rank which directions are most sensitive, not to set a clinical tolerance from one model.</p>
+        </div>
+        <div class="prose">
+          <h3>What we'll compare in each case</h3>
+          <ul class="ticks">
+            <li>Peak contact pressure on the medial cartilage</li>
+            <li>Medial contact area</li>
+            <li>Tension carried by the repair</li>
+          </ul>
+        </div>
+      </div>
+      <div class="table-scroll reveal" style="margin-top:1.75rem">
+        <table>
+          <thead><tr><th>Case</th><th>Tunnel exit</th><th>What it shows</th></tr></thead>
+          <tbody>
+            <tr><td><b>Intact</b></td><td>No tear, no tunnel</td><td>Baseline loading</td></tr>
+            <tr><td><b>Root tear</b></td><td>Torn and unrepaired</td><td>What the tear costs</td></tr>
+            <tr><td><b>Anatomic repair</b></td><td>At the root footprint</td><td>The target repair</td></tr>
+            <tr><td><b>Anterior error</b></td><td>2 and 5 mm anterior</td><td>Effect of placing the tunnel too far forward</td></tr>
+            <tr><td><b>Posterior error</b></td><td>2 and 5 mm posterior</td><td>Effect of placing the tunnel too far back</td></tr>
+            <tr><td><b>Medial error</b></td><td>2 and 5 mm medial</td><td>Effect of placing the tunnel too far toward the inside</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="cp-sec" id="build" aria-labelledby="h-build">
+    <div class="wrap">
+      <h2 id="h-build" class="reveal">Model build</h2>
+      <ol class="steps stagger" style="margin-top:1.1rem">
+        <li><b>Geometry</b><span>Open Knee(s) specimen oks003: femur, tibia, cartilage, both menisci</span></li>
+        <li><b>Solids</b><span>STL to separate solid bodies in SpaceClaim, original coordinates kept</span></li>
+        <li><b>Materials</b><span>Rigid bone; cartilage E = 15 MPa, ν = 0.475; menisci 150 / 20 MPa transversely isotropic</span></li>
+        <li><b>Contact</b><span>Frictionless articulating pairs; bonded horn attachments</span></li>
+        <li><b>Mesh</b><span>Quadratic tets refined at cartilage and root; three-level convergence study</span></li>
+        <li><b>Load</b><span>Displacement preload to seat contact, then 500 N at 0° flexion</span></li>
+        <li><b>Repair</b><span>Tension-only springs at 45 N/mm placed in a local tibial coordinate system</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <nav class="cp-sec" aria-label="More projects">
+    <div class="wrap pnext">
+      <a class="pv" href="/work/robot"><small><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Previous</small><strong>First-place robot</strong></a>
+      <a class="nx" href="/work/design-notebook"><small>Next<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></small><strong>Design notebook</strong></a>
+    </div>
+  </nav>
+</article>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="lede">If you have a question about this project or a good North Carolina trail to recommend, I'd love to hear from you.</p>
+    <p class="email-row"><a class="email" id="email" href="mailto:prabhtejsahni@gmail.com">prabhtejsahni@gmail.com</a><button class="mini" type="button" id="copyEmail">Copy</button></p>
+    <p class="social">
+      <a href="https://linkedin.com/in/pssahni" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/PrabhtejS" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.strava.com/athletes/1620803551" target="_blank" rel="noopener">Strava</a>
+    </p>
+    <div class="fine"><span>© 2026 Prabhtej Singh Sahni, Raleigh–Durham and Charlotte, NC</span><a href="/">Back to the home page</a></div>
+  </div>
+</footer>
+</body>
+</html>
