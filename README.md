@@ -7,7 +7,7 @@ A static portfolio: a home page plus one page per project. There are no framewor
 ```
 vercel.json          Vercel config: no install/build, serve public/, clean URLs, security headers
 public/
-  index.html         Home: hero and results, About, the scrollable row of project cards, Experience, Outside engineering, Contact
+  index.html         Home: hero and results, About, the Projects list (one card per project), Experience, Outside engineering, Contact
   work/              One page per project; Vercel's clean URLs serve work/lilly.html at /work/lilly
     lilly.html             Syringe inspection carousel for Eli Lilly
     arterial-flow.html     Arterial flow (CFD) study
@@ -16,7 +16,7 @@ public/
     design-notebook.html   Nine coursework design problems
   assets/
     site.css         All styles, shared by every page
-    site.js          Shared behavior: stat count-up and highlights, scroll reveals, the project row's arrows and drag,
+    site.js          Shared behavior: stat count-up and highlights, scroll reveals, the Projects menu in the top bar,
                      the Lilly carousel animation and the CFD viewer
   404.html           Shown for any missing page
   favicon.svg        Browser tab icon

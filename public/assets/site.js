@@ -67,70 +67,21 @@
     sweep(); d.addEventListener('visibilitychange',sweep);
   }
 
-  /* ---- project rail on the home page ----
-     A row of project cards that only moves when the visitor moves it: the arrows step one card at a time,
-     and touch, trackpads and mouse drags scroll it directly. Each card's button opens that project's page. */
-  var rail=d.querySelector('[data-rail]');
-  if(rail){
-    var cards=rail.children, N=cards.length;
-    var prevB=$('railPrev'), nextB=$('railNext'), thumb=$('railThumb');
-    var pf=0, drag=null, moved=false;
-    function padL(){return parseFloat(getComputedStyle(rail).paddingLeft)||0;}
-    function stops(){
-      var p=padL(), max=rail.scrollWidth-rail.clientWidth, out=[];
-      for(var i=0;i<N;i++){
-        var x=Math.max(0,Math.min(max,cards[i].offsetLeft-p));
-        if(!out.length||x-out[out.length-1]>4)out.push(x);
-      }
-      return out;
-    }
-    function nearest(ps){var x=rail.scrollLeft,b=0;for(var i=1;i<ps.length;i++)if(Math.abs(ps[i]-x)<Math.abs(ps[b]-x))b=i;return b;}
-    function glide(x){rail.scrollTo({left:x,behavior:reduce?'auto':'smooth'});}
-    function step(dir){
-      var ps=stops();
-      glide(ps[Math.max(0,Math.min(ps.length-1,nearest(ps)+dir))]);
-    }
-    function setEnd(b,off){if(b)b.setAttribute('aria-disabled',off?'true':'false');}
-    function paint(){
-      var sw=rail.scrollWidth, cw=rail.clientWidth, max=sw-cw, x=rail.scrollLeft;
-      if(thumb){
-        var w=Math.min(100,Math.max(10,cw/sw*100)), l=max>0?x/max*(100-w):0;
-        thumb.style.width=w.toFixed(2)+'%'; thumb.style.left=l.toFixed(2)+'%';
-      }
-      setEnd(prevB,x<=2); setEnd(nextB,x>=max-2);
-    }
-
-    if(prevB)prevB.addEventListener('click',function(){if(prevB.getAttribute('aria-disabled')!=='true')step(-1);});
-    if(nextB)nextB.addEventListener('click',function(){if(nextB.getAttribute('aria-disabled')!=='true')step(1);});
-    rail.addEventListener('dragstart',function(e){e.preventDefault();});
-
-    /* drag with a mouse; touch and trackpads already scroll natively */
-    rail.addEventListener('pointerdown',function(e){
-      if(e.pointerType!=='mouse'||e.button!==0)return;
-      drag={x:e.clientX,s:rail.scrollLeft,id:e.pointerId}; moved=false;
+  /* ---- Projects menu in the top bar ----
+     A button that opens a short list of links. Click or tap toggles it; Escape, a click outside,
+     moving focus away or picking a link closes it. */
+  each('.dd',function(dd){
+    var btn=dd.querySelector('.dd-btn'), menu=dd.querySelector('.dd-menu');
+    if(!btn||!menu)return;
+    function set(open){dd.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false');}
+    btn.addEventListener('click',function(e){e.stopPropagation();set(!dd.classList.contains('open'));});
+    dd.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&dd.classList.contains('open')){set(false);btn.focus();}
     });
-    rail.addEventListener('pointermove',function(e){
-      if(!drag)return;
-      var dx=e.clientX-drag.x;
-      if(!moved&&Math.abs(dx)>6){
-        moved=true; rail.classList.add('dragging');
-        try{rail.setPointerCapture(drag.id);}catch(err){}
-      }
-      if(moved)rail.scrollLeft=drag.s-dx;
-    });
-    function endDrag(){
-      if(!drag)return;
-      drag=null;
-      if(moved){rail.classList.remove('dragging');var ps=stops();glide(ps[nearest(ps)]);}
-    }
-    rail.addEventListener('pointerup',endDrag);
-    rail.addEventListener('pointercancel',endDrag);
-    rail.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
-
-    rail.addEventListener('scroll',function(){if(!pf)pf=requestAnimationFrame(function(){pf=0;paint();});},{passive:true});
-    window.addEventListener('resize',paint);
-    paint();
-  }
+    dd.addEventListener('focusout',function(e){if(e.relatedTarget&&!dd.contains(e.relatedTarget))set(false);});
+    d.addEventListener('click',function(e){if(!dd.contains(e.target))set(false);});
+    menu.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))set(false);});
+  });
 
   /* ---- syringe carousel (Lilly page) ----
      Top view: the plate indexes 36 degrees at a time. Each holder's 32-tooth gear rolls on the fixed 184-tooth gear,

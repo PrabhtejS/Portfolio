@@ -28,9 +28,19 @@
 <header class="nav">
   <nav class="wrap" aria-label="Primary">
     <a class="brand" href="#top" aria-label="Prabhtej Sahni, back to top"><span class="mark" aria-hidden="true">PS</span><span class="name">Prabhtej Sahni</span></a>
-    <ul>
+    <ul class="nav-list">
       <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
+      <li class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="projMenu">Projects<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="dd-menu" id="projMenu">
+          <a class="dd-all" href="#projects">All projects<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="/work/lilly"><span class="n">01</span><span class="t">Syringe inspection carousel</span><span class="w">Eli Lilly, Aug 2026 – present</span></a>
+          <a href="/work/arterial-flow"><span class="n">02</span><span class="t">Arterial flow study</span><span class="w">CFD research, Jun 2026 – present</span></a>
+          <a href="/work/meniscal-root"><span class="n">03</span><span class="t">Meniscal root repair model</span><span class="w">Biomechanics, Aug 2026 – present</span></a>
+          <a href="/work/robot"><span class="n">04</span><span class="t">First-place robot</span><span class="w">Junior Design, Jan – May 2026</span></a>
+          <a href="/work/design-notebook"><span class="n">05</span><span class="t">Design notebook</span><span class="w">Sophomore design, Aug – Dec 2025</span></a>
+        </div>
+      </li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -92,18 +102,15 @@
 
 <!-- ================= PROJECTS ================= -->
 <section class="block" id="projects">
-  <div class="wrap work-head reveal">
+  <div class="wrap">
+  <div class="work-head reveal">
     <div>
       <h2>Projects</h2>
-      <p>Five projects, from a sponsored medical device build to coursework. Scroll through them here, and open any one for the full write-up with its drawings, calculations and data.</p>
-    </div>
-    <div class="rail-ctrl" role="group" aria-label="Scroll the projects">
-      <button class="rbtn" type="button" id="railPrev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="rbtn" type="button" id="railNext" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p>Five projects, from a sponsored medical device build to coursework. Open any one for the full write-up, with its drawings, calculations and data.</p>
     </div>
   </div>
 
-  <ul class="rail stagger" data-rail aria-label="Projects">
+  <ol class="plist stagger" aria-label="Projects">
     <li>
       <article class="pcard">
         <div class="pc-vis contain"><span class="pc-num">01</span><img src="/images/lilly/system-enclosure.jpg" alt="" width="992" height="1071" loading="lazy" decoding="async" draggable="false"></div>
@@ -148,7 +155,7 @@
           </svg>
         </div>
         <div class="pc-body">
-          <div class="pc-meta"><p class="pc-kicker">Orthopedic biomechanics</p><p class="pc-date">In progress</p></div>
+          <div class="pc-meta"><p class="pc-kicker">Orthopedic biomechanics</p><p class="pc-date">Aug 2026 – present</p></div>
           <h3 class="pc-title" id="pc-knee">Meniscal root repair model</h3>
           <p class="pc-sum">A finite element knee model to rank which tunnel placement errors change cartilage loading most after a root repair.</p>
           <div class="pc-foot">
@@ -185,8 +192,8 @@
         </div>
       </article>
     </li>
-  </ul>
-  <div class="wrap rail-foot" aria-hidden="true"><div class="rail-track"><span class="rail-thumb" id="railThumb"></span></div></div>
+  </ol>
+  </div>
 </section>
 
 <!-- ================= EXPERIENCE ================= -->
