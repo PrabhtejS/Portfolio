@@ -68,15 +68,13 @@
   }
 
   /* ---- project rail on the home page ----
-     Revolves one card every few seconds while it is on screen. Hovering or focusing a card holds it;
-     using the arrows, swiping or dragging hands control to the visitor and stops the revolve. */
+     A row of project cards that only moves when the visitor moves it: the arrows step one card at a time,
+     and touch, trackpads and mouse drags scroll it directly. Each card's button opens that project's page. */
   var rail=d.querySelector('[data-rail]');
   if(rail){
     var cards=rail.children, N=cards.length;
-    var prevB=$('railPrev'), nextB=$('railNext'), playB=$('railPlay'), thumb=$('railThumb');
-    var arc=playB?playB.querySelector('.ring circle'):null;
-    var DWELL=5200, playing=!reduce, hold=0, inView=!('IntersectionObserver' in window), elapsed=0, last=0, raf=0, pf=0;
-    var autoScroll=false, autoT=0, drag=null, moved=false;
+    var prevB=$('railPrev'), nextB=$('railNext'), thumb=$('railThumb');
+    var pf=0, drag=null, moved=false;
     function padL(){return parseFloat(getComputedStyle(rail).paddingLeft)||0;}
     function stops(){
       var p=padL(), max=rail.scrollWidth-rail.clientWidth, out=[];
@@ -87,54 +85,23 @@
       return out;
     }
     function nearest(ps){var x=rail.scrollLeft,b=0;for(var i=1;i<ps.length;i++)if(Math.abs(ps[i]-x)<Math.abs(ps[b]-x))b=i;return b;}
-    function glide(x){
-      autoScroll=true; clearTimeout(autoT);
-      rail.scrollTo({left:x,behavior:reduce?'auto':'smooth'});
-      autoT=setTimeout(function(){autoScroll=false;},900);
-    }
+    function glide(x){rail.scrollTo({left:x,behavior:reduce?'auto':'smooth'});}
     function step(dir){
-      var ps=stops(), k=nearest(ps)+dir;
-      if(k>=ps.length)k=0; if(k<0)k=ps.length-1;
-      glide(ps[k]);
+      var ps=stops();
+      glide(ps[Math.max(0,Math.min(ps.length-1,nearest(ps)+dir))]);
     }
+    function setEnd(b,off){if(b)b.setAttribute('aria-disabled',off?'true':'false');}
     function paint(){
-      if(!thumb)return;
-      var sw=rail.scrollWidth, cw=rail.clientWidth, w=Math.min(100,Math.max(10,cw/sw*100));
-      var l=sw>cw?rail.scrollLeft/(sw-cw)*(100-w):0;
-      thumb.style.width=w.toFixed(2)+'%'; thumb.style.left=l.toFixed(2)+'%';
-    }
-    function setArc(f){if(arc)arc.style.strokeDashoffset=(100*(1-f)).toFixed(2);}
-    function running(){return playing&&!hold&&inView&&!d.hidden;}
-    function tick(ts){
-      raf=0;
-      if(!running()){last=0;return;}
-      if(last)elapsed+=Math.min(100,ts-last);
-      last=ts;
-      if(elapsed>=DWELL){elapsed=0;step(1);}
-      setArc(elapsed/DWELL);
-      raf=requestAnimationFrame(tick);
-    }
-    function kick(){if(running()&&!raf){last=0;raf=requestAnimationFrame(tick);}}
-    function setPlaying(on){
-      playing=on; elapsed=0; setArc(0);
-      if(playB){
-        playB.setAttribute('data-state',on?'playing':'paused');
-        playB.setAttribute('aria-label',on?'Pause the project carousel':'Play the project carousel');
+      var sw=rail.scrollWidth, cw=rail.clientWidth, max=sw-cw, x=rail.scrollLeft;
+      if(thumb){
+        var w=Math.min(100,Math.max(10,cw/sw*100)), l=max>0?x/max*(100-w):0;
+        thumb.style.width=w.toFixed(2)+'%'; thumb.style.left=l.toFixed(2)+'%';
       }
-      kick();
+      setEnd(prevB,x<=2); setEnd(nextB,x>=max-2);
     }
-    function takeOver(){if(playing)setPlaying(false);}
 
-    if(prevB)prevB.addEventListener('click',function(){takeOver();step(-1);});
-    if(nextB)nextB.addEventListener('click',function(){takeOver();step(1);});
-    if(playB)playB.addEventListener('click',function(){setPlaying(!playing);});
-
-    rail.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hold|=1;});
-    rail.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){hold&=~1;kick();}});
-    rail.addEventListener('focusin',function(){hold|=2;});
-    rail.addEventListener('focusout',function(e){if(!rail.contains(e.relatedTarget)){hold&=~2;kick();}});
-    rail.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))takeOver();},{passive:true});
-    rail.addEventListener('touchstart',takeOver,{passive:true});
+    if(prevB)prevB.addEventListener('click',function(){if(prevB.getAttribute('aria-disabled')!=='true')step(-1);});
+    if(nextB)nextB.addEventListener('click',function(){if(nextB.getAttribute('aria-disabled')!=='true')step(1);});
     rail.addEventListener('dragstart',function(e){e.preventDefault();});
 
     /* drag with a mouse; touch and trackpads already scroll natively */
@@ -146,7 +113,7 @@
       if(!drag)return;
       var dx=e.clientX-drag.x;
       if(!moved&&Math.abs(dx)>6){
-        moved=true; takeOver(); rail.classList.add('dragging');
+        moved=true; rail.classList.add('dragging');
         try{rail.setPointerCapture(drag.id);}catch(err){}
       }
       if(moved)rail.scrollLeft=drag.s-dx;
@@ -162,11 +129,7 @@
 
     rail.addEventListener('scroll',function(){if(!pf)pf=requestAnimationFrame(function(){pf=0;paint();});},{passive:true});
     window.addEventListener('resize',paint);
-    d.addEventListener('visibilitychange',kick);
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(function(es){inView=es[es.length-1].isIntersecting;kick();},{threshold:.4}).observe(rail);
-    }
-    setPlaying(playing); paint();
+    paint();
   }
 
   /* ---- syringe carousel (Lilly page) ----

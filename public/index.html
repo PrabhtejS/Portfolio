@@ -84,7 +84,7 @@
       <dl class="facts">
         <div><dt>Based in</dt><dd>Raleigh–Durham and Charlotte, NC</dd></div>
         <div><dt>Education</dt><dd>B.S. Mechanical Engineering, UNC Charlotte, expected May 2027</dd></div>
-        <div><dt>Research</dt><dd><span>Co-author of a 2026 paper in <i>Polymer</i></span><span>Abstract accepted for the <a href="https://www.bmes.org/2027/cmbeconference" target="_blank" rel="noopener">2027 BMES Cellular and Molecular Bioengineering (CMBE) Conference</a></span><span>NSF research fellow, 2025</span></dd></div>
+        <div><dt>Research</dt><dd><span class="paper">Co-author, <i>Polymer</i> 346 (2026): <a href="https://doi.org/10.1016/j.polymer.2026.129630" target="_blank" rel="noopener">Process design and direct writing of flexible multilayered ceramic-magneto-polymer composites for humidity-sensitive devices</a></span><span>Abstract accepted for the <a href="https://www.bmes.org/2027/cmbeconference" target="_blank" rel="noopener">2027 BMES Cellular and Molecular Bioengineering (CMBE) Conference</a></span><span>NSF research fellow, 2025</span></dd></div>
       </dl>
     </div>
   </div>
@@ -95,54 +95,59 @@
   <div class="wrap work-head reveal">
     <div>
       <h2>Selected work</h2>
-      <p>Five projects, from a sponsored medical device build to coursework. Open one for the full write-up, with the drawings, calculations and data behind it.</p>
+      <p>Five projects, from a sponsored medical device build to coursework. Scroll through them here, and open any one for the full write-up with its drawings, calculations and data.</p>
     </div>
-    <div class="rail-ctrl" role="group" aria-label="Project carousel controls">
+    <div class="rail-ctrl" role="group" aria-label="Scroll the projects">
       <button class="rbtn" type="button" id="railPrev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="rbtn" type="button" id="railPlay" data-state="playing" aria-label="Pause the project carousel"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" pathLength="100"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5h3v13H8zM13 5.5h3v13h-3z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13l10-6.5z" fill="currentColor"/></svg></button>
       <button class="rbtn" type="button" id="railNext" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
 
   <ul class="rail stagger" data-rail aria-label="Projects">
     <li>
-      <a class="pcard" href="/work/lilly">
+      <article class="pcard">
         <div class="pc-vis contain"><span class="pc-num">01</span><img src="/images/lilly/system-enclosure.jpg" alt="" width="992" height="1071" loading="lazy" decoding="async" draggable="false"></div>
         <div class="pc-body">
           <p class="pc-kicker">Senior design for Eli Lilly</p>
-          <h3 class="pc-title">Syringe inspection carousel</h3>
+          <h3 class="pc-title" id="pc-lilly">Syringe inspection carousel</h3>
           <p class="pc-sum">One motor indexes ten syringes past a camera and turns each one a full 360°, to replace a 2–3 minute check by eye.</p>
-          <div class="pc-figs"><div><b>10</b><span>syringes per batch</span></div><div><b>360°</b><span>view of each syringe</span></div><div><b>1</b><span>motor drives both motions</span></div></div>
-          <span class="pc-go">View project <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="pc-foot">
+            <div class="pc-figs"><div><b>10</b><span>syringes per batch</span></div><div><b>360°</b><span>view of each syringe</span></div><div><b>1</b><span>motor drives both motions</span></div></div>
+            <a class="btn pc-btn" href="/work/lilly" aria-describedby="pc-lilly">View full project<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
         </div>
-      </a>
+      </article>
     </li>
     <li>
-      <a class="pcard" href="/work/arterial-flow">
+      <article class="pcard">
         <div class="pc-vis"><span class="pc-num">02</span><img src="/images/cfd/card-jet.jpg" alt="" width="1650" height="534" loading="lazy" decoding="async" draggable="false" style="object-position:36% 50%"></div>
         <div class="pc-body">
           <p class="pc-kicker">Independent CFD research</p>
-          <h3 class="pc-title">Arterial flow study</h3>
+          <h3 class="pc-title" id="pc-cfd">Arterial flow study</h3>
           <p class="pc-sum">Blood flow through narrowed coronary arteries in ANSYS Fluent, with shear-thinning blood and a pulsing inflow.</p>
-          <div class="pc-figs"><div><b>7.7×</b><span>faster peak flow at 90% narrowing</span></div><div><b>20×</b><span>pressure drop vs. healthy</span></div><div><b>57 Pa</b><span>wall shear at the throat</span></div></div>
-          <span class="pc-go">View project <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="pc-foot">
+            <div class="pc-figs"><div><b>7.7×</b><span>faster peak flow at 90% narrowing</span></div><div><b>20×</b><span>pressure drop vs. healthy</span></div><div><b>57 Pa</b><span>wall shear at the throat</span></div></div>
+            <a class="btn pc-btn" href="/work/arterial-flow" aria-describedby="pc-cfd">View full project<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
         </div>
-      </a>
+      </article>
     </li>
     <li>
-      <a class="pcard" href="/work/robot">
+      <article class="pcard">
         <div class="pc-vis"><span class="pc-num">03</span><img src="/images/robot-competition.jpg" alt="" width="608" height="760" loading="lazy" decoding="async" draggable="false" style="object-position:50% 62%"></div>
         <div class="pc-body">
           <p class="pc-kicker">Junior Design competition</p>
-          <h3 class="pc-title">First-place robot</h3>
+          <h3 class="pc-title" id="pc-robot">First-place robot</h3>
           <p class="pc-sum">A pick-and-place robot that sorts nine blocks by color. I led the team and handled the motors, wiring and control logic.</p>
-          <div class="pc-figs"><div><b>1st</b><span>out of 180+ students</span></div><div><b>44 s</b><span>autonomous run</span></div><div><b>9</b><span>blocks sorted by color</span></div></div>
-          <span class="pc-go">View project <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="pc-foot">
+            <div class="pc-figs"><div><b>1st</b><span>out of 180+ students</span></div><div><b>44 s</b><span>autonomous run</span></div><div><b>9</b><span>blocks sorted by color</span></div></div>
+            <a class="btn pc-btn" href="/work/robot" aria-describedby="pc-robot">View full project<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
         </div>
-      </a>
+      </article>
     </li>
     <li>
-      <a class="pcard" href="/work/meniscal-root">
+      <article class="pcard">
         <div class="pc-vis"><span class="pc-num">04</span>
           <svg viewBox="0 0 360 230" aria-hidden="true">
             <ellipse cx="120" cy="112" rx="84" ry="92" fill="var(--surface-2)" stroke="var(--muted)"/>
@@ -158,24 +163,27 @@
         </div>
         <div class="pc-body">
           <p class="pc-kicker">Orthopedic biomechanics, in progress</p>
-          <h3 class="pc-title">Meniscal root repair model</h3>
+          <h3 class="pc-title" id="pc-knee">Meniscal root repair model</h3>
           <p class="pc-sum">A finite element knee model to rank which tunnel placement errors change cartilage loading most after a root repair.</p>
-          <div class="pc-figs"><div><b>7</b><span>tunnel positions compared</span></div><div><b>500 N</b><span>load at full extension</span></div><div><b>3</b><span>mesh levels for convergence</span></div></div>
-          <span class="pc-go">View project <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="pc-foot">
+            <div class="pc-figs"><div><b>7</b><span>tunnel positions compared</span></div><div><b>500 N</b><span>load at full extension</span></div><div><b>3</b><span>mesh levels for convergence</span></div></div>
+            <a class="btn pc-btn" href="/work/meniscal-root" aria-describedby="pc-knee">View full project<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
         </div>
-      </a>
+      </article>
     </li>
     <li>
-      <a class="pcard" href="/work/design-notebook">
+      <article class="pcard">
         <div class="pc-vis contain"><span class="pc-num">05</span><img src="/images/notebook/bracket-fea-after.jpg" alt="" width="770" height="490" loading="lazy" decoding="async" draggable="false"></div>
         <div class="pc-body">
           <p class="pc-kicker">Mechanical engineering coursework</p>
-          <h3 class="pc-title">Design notebook</h3>
+          <h3 class="pc-title" id="pc-notebook">Design notebook</h3>
           <p class="pc-sum">Nine design problems taken from requirement to checked part: trusses, brackets, mounts, shafts, belts and a motor-driven stage.</p>
-          <div class="pc-figs"><div><b>9</b><span>design problems</span></div><div><b>61%</b><span>lower peak stress after FEA</span></div><div><b>0.44%</b><span>CAD vs. hand-calc mass</span></div></div>
-          <span class="pc-go">View project <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="pc-foot">
+            <a class="btn pc-btn" href="/work/design-notebook" aria-describedby="pc-notebook">View full project<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
         </div>
-      </a>
+      </article>
     </li>
   </ul>
   <div class="wrap rail-foot" aria-hidden="true"><div class="rail-track"><span class="rail-thumb" id="railThumb"></span></div></div>

@@ -49,12 +49,6 @@
         <div><dt>Tools</dt><dd>SolidWorks, SolidWorks Simulation, Creo, hand calculations</dd></div>
         <div><dt>Format</dt><dd>Requirement, approach, result and takeaway for each</dd></div>
       </dl>
-      <ul class="cp-stats" aria-label="Notebook at a glance">
-        <li><span class="stat-n hl-n"><span data-count="9">9</span></span><span class="stat-l">design problems, three groups</span></li>
-        <li><span class="stat-n hl-n"><span data-count="61" data-suf="%">61%</span></span><span class="stat-l">lower peak stress in the bracket after two FEA redesigns</span></li>
-        <li><span class="stat-n hl-n"><span data-count="0.44" data-dec="2" data-suf="%">0.44%</span></span><span class="stat-l">gap between the truss mass in CAD and by hand</span></li>
-        <li><span class="stat-n hl-n"><span data-count="574.56" data-dec="2" data-pre="$">$574.56</span></span><span class="stat-l">in parts for the lead-screw stage</span></li>
-      </ul>
       <nav class="jump cp-jump" aria-label="On this page"><span class="lbl">On this page</span><a href="#structures">Structures and mounts</a><a href="#bracket">One bracket, three studies</a><a href="#drives">Motion and drive components</a></nav>
     </div>
   </header>
@@ -74,7 +68,7 @@
               <dl>
                 <div><dt>Requirement</dt><dd>Support two 20 kN loads from pin A and roller B (a = 1.2 m, b = 0.6 m) with a safety factor of 3 on members and 4 on pins.</dd></div>
                 <div><dt>Approach</dt><dd>Added two joints in line with A, confirmed the truss was statically determinate, solved reactions and member forces by the method of joints, and sized every member from the worst case using A500C yield (315 MPa).</dd></div>
-                <div><dt>Result</dt><dd>426 mm² minimum member area (Ø23.3 mm round), Ø19.7 mm tool-steel pins. Creo mass 33.147 kg against 33.294 kg by hand, a <mark class="hl">0.44% difference</mark>.</dd></div>
+                <div><dt>Result</dt><dd>426 mm² minimum member area (Ø23.3 mm round), Ø19.7 mm tool-steel pins. Creo mass 33.147 kg against 33.294 kg by hand, a 0.44% difference.</dd></div>
                 <div><dt>Takeaway</dt><dd>Sizing everything to the most-loaded member is simple and safe, but it's where the weight goes.</dd></div>
               </dl>
               <p class="nb-links"><a href="https://instructure.charlotte.edu/eportfolios/4406/entries/29712/files/nA5YSox1VDqfvhlqvaO24rWohpAODKj6g7LL0TYh" target="_blank" rel="noopener">CAD files</a>, <a href="https://instructure.charlotte.edu/eportfolios/4406/entries/29712/files/6NWnJnBveTzYogEEJ0Yq6Sqyfpv59HlJyAxGFoJG" target="_blank" rel="noopener">hand calculations</a></p>
@@ -158,7 +152,7 @@
               <dl>
                 <div><dt>Requirement</dt><dd>Use FEA to maximize stiffness and strength while keeping weight down.</dd></div>
                 <div><dt>Approach</dt><dd>Ran coarse, default and fine meshes (1,655 to 35,000 elements) on each version. The first loop added fillets; the second added triangular gussets where stress concentrated.</dd></div>
-                <div><dt>Result</dt><dd>Original: 22,700 psi peak, 0.47 minimum SF, 35% mesh disagreement. Final: <mark class="hl">8,933 psi, 1.2 minimum SF</mark>, 0.03 in deflection, 6% mesh disagreement, at 0.35 lb against 0.34 lb.</dd></div>
+                <div><dt>Result</dt><dd>Original: 22,700 psi peak, 0.47 minimum SF, 35% mesh disagreement. Final: 8,933 psi, 1.2 minimum SF, 0.03 in deflection, 6% mesh disagreement, at 0.35 lb against 0.34 lb.</dd></div>
                 <div><dt>Takeaway</dt><dd>When results don't converge across meshes, look for a sharp corner first.</dd></div>
               </dl>
               <p class="nb-links"><a href="https://instructure.charlotte.edu/eportfolios/4406/entries/30726/files/tNDEOWmitfB5CmOqV2lmrj5WlOOzpn59b9D8zHnI" target="_blank" rel="noopener">CAD files and study</a></p>

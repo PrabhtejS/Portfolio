@@ -107,14 +107,12 @@ section.block{padding-block:5rem;border-top:1px solid var(--rule)}
 .rbtn{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--white);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .2s,background .2s,color .2s}
 .rbtn:hover{border-color:var(--ink)}
 .rbtn svg{width:18px;height:18px}
-.rbtn .ring{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);transform:rotate(-90deg);pointer-events:none}
-.rbtn .ring circle{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-dasharray:100;stroke-dashoffset:100}
-.rbtn .i-play{display:none}
-.rbtn[data-state="paused"] .i-play{display:block}
-.rbtn[data-state="paused"] .i-pause{display:none}
+.rbtn[aria-disabled="true"]{opacity:.35;cursor:default}
+.rbtn[aria-disabled="true"]:hover{border-color:var(--rule)}
 .rail{--edge:max(var(--gut),calc((100% - var(--maxw)) / 2 + var(--gut)));position:relative;list-style:none;margin:2rem 0 0;padding:.5rem var(--edge) 1.75rem;display:grid;grid-auto-flow:column;grid-auto-columns:min(25.5rem,84%);gap:1.25rem;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .rail::-webkit-scrollbar{display:none}
 .rail > li{max-width:none;min-width:0;display:flex;scroll-snap-align:start}
+@media (hover:hover) and (pointer:fine){.rail{cursor:grab}}
 .rail.dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
 .rail.dragging .pcard{pointer-events:none}
 .rail img{-webkit-user-drag:none;user-select:none}
@@ -124,27 +122,24 @@ section.block{padding-block:5rem;border-top:1px solid var(--rule)}
 .rail-foot .rail-track{flex:1}
 .rail-foot .hint{font-size:.8125rem;color:var(--ink-2);font-stretch:92%;white-space:nowrap}
 
-.pcard{position:relative;display:flex;flex-direction:column;width:100%;background:var(--white);border:1px solid var(--rule);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .25s}
-.pcard:hover{color:var(--ink);transform:translateY(-4px);border-color:#BFC8D5;box-shadow:0 18px 36px -22px rgba(20,26,38,.45)}
-.pcard:focus-visible{outline-offset:4px;border-radius:10px}
+.pcard{position:relative;display:flex;flex-direction:column;width:100%;background:var(--white);border:1px solid var(--rule);border-radius:10px;overflow:hidden;color:var(--ink)}
 .pc-vis{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--white);border-bottom:1px solid var(--rule)}
-.pc-vis img,.pc-vis svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.pc-vis img,.pc-vis svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pc-vis.contain img{object-fit:contain;padding:1.1rem}
 .pc-vis svg{padding:.9rem}
-.pcard:hover .pc-vis img,.pcard:hover .pc-vis svg{transform:scale(1.035)}
 .pc-num{position:absolute;left:.75rem;top:.75rem;z-index:1;font-size:.75rem;font-weight:700;font-stretch:88%;letter-spacing:.06em;color:var(--ink);background:rgba(255,255,255,.92);border:1px solid var(--rule);border-radius:4px;padding:.1rem .45rem}
 .pc-body{display:flex;flex-direction:column;flex:1;padding:1.1rem 1.2rem 1.15rem}
 .pc-kicker{font-size:.8125rem;font-weight:600;font-stretch:90%;color:var(--ink-2)}
 .pc-title{font-size:1.3rem;font-weight:740;font-stretch:106%;letter-spacing:-.022em;line-height:1.12;margin-top:.3rem}
 .pc-sum{font-size:.9375rem;color:var(--ink-2);line-height:1.5;margin-top:.5rem}
-.pc-figs{display:flex;margin:auto 0 0;padding-top:1rem}
+.pc-foot{display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem;margin-top:auto;padding-top:1.1rem}
+.pc-figs{display:flex;align-self:stretch}
 .pc-figs > div{flex:1 1 0;min-width:0;border-top:2px solid var(--ink);padding:.6rem .6rem 0 0}
 .pc-figs > div + div{padding-left:.7rem;border-left:1px solid var(--rule)}
 .pc-figs b{display:block;font-size:1.3rem;font-weight:800;font-stretch:118%;letter-spacing:-.025em;line-height:1.05;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 .pc-figs span{display:block;font-size:.75rem;line-height:1.3;color:var(--ink-2);margin-top:.25rem}
-.pc-go{display:flex;align-items:center;gap:.4rem;margin-top:1rem;font-weight:650;font-size:.9375rem;color:var(--accent)}
-.pcard:hover .pc-go{color:var(--accent-dark)}
-.pcard:hover .pc-go .arrow{transform:translateX(4px)}
+.pc-btn{display:inline-flex;align-items:center;gap:.55rem;padding:.75rem 1.15rem;font-size:.9688rem;cursor:pointer}
+.pc-btn:hover .arrow{transform:translateX(4px)}
 
 /* ---------- project pages ---------- */
 .cp-hero{position:relative;isolation:isolate;padding-block:2.25rem 3rem}
