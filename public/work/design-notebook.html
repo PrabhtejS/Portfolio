@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#E3E7ED">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://www.prabhtejsahni.com/work/design-notebook">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.prabhtejsahni.com/work/design-notebook">
@@ -54,7 +56,7 @@
       <a class="crumb" href="/#projects"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>All projects</a>
       <p class="credit cp-kicker">Sophomore design coursework, UNC Charlotte</p>
       <h1>Nine design problems, each worked from the requirement to a checked part</h1>
-      <p class="cp-lede">These are design problems from my mechanical engineering coursework. Each one starts from a requirement, gets sized by hand, then gets modeled and checked in CAD or FEA. I've kept the drawings and calculations for anyone who wants to see how the parts took shape. Click any image to open it full size.</p>
+      <p class="cp-lede">These are design problems from my mechanical engineering coursework. Each one starts from a requirement, gets sized by hand, then gets modeled and checked in CAD or FEA. The drawings and calculations are here for anyone who wants to see how the parts took shape. Click any image to open it full size.</p>
       <dl class="cp-meta">
         <div><dt>When</dt><dd>Aug – Dec 2025</dd></div>
         <div><dt>Topics</dt><dd>Statics, stiffness, FEA, drawings, shafts, belt drives, motor selection</dd></div>
@@ -76,7 +78,7 @@
             <div class="nb-in">
               <h4>Sizing a truss and its pins</h4>
               <p class="spec-line">2 × 20 kN, A500C steel, SF 3</p>
-              <p>I sized the steel members and pins by hand, then compared my mass estimate with the CAD model.</p>
+              <p>Sized the steel members and pins by hand, then compared the mass estimate with the CAD model.</p>
               <dl>
                 <div><dt>Requirement</dt><dd>Support two 20 kN loads from pin A and roller B (a = 1.2 m, b = 0.6 m) with a safety factor of 3 on members and 4 on pins.</dd></div>
                 <div><dt>Approach</dt><dd>Added two joints in line with A, confirmed the truss was statically determinate, solved reactions and member forces by the method of joints, and sized every member from the worst case using A500C yield (315 MPa).</dd></div>
@@ -91,7 +93,7 @@
             <div class="nb-in">
               <h4>An equation-driven box beam</h4>
               <p class="spec-line">200 lbf, δ ≤ 0.01 in, ABS</p>
-              <p>I built a SolidWorks model that changes with its input dimensions and used finite element analysis to check deflection.</p>
+              <p>Built a SolidWorks model that changes with its input dimensions and used finite element analysis to check deflection.</p>
               <dl>
                 <div><dt>Requirement</dt><dd>An ABS box beam (E between 145 and 384 ksi) under an axial load of 25 to 250 lbf, with no more than 0.01 in of deflection.</dd></div>
                 <div><dt>Approach</dt><dd>Defined outer edge, inner edge, area, modulus, deflection and force as global variables so L = A·E·δ / P updates the model automatically. Used 200 lbf and E ≈ 290 ksi.</dd></div>
@@ -106,7 +108,7 @@
             <div class="nb-in">
               <h4>Designing a motor mount for stiffness</h4>
               <p class="spec-line">200 N, δ ≤ 0.25 mm, SF 3.5</p>
-              <p>The motor mount had to stay within a deflection limit. I worked backwards from that limit to size the wall-mounted support.</p>
+              <p>The motor mount had to stay within a deflection limit. Working backwards from that limit set the size of the wall-mounted support.</p>
               <dl>
                 <div><dt>Requirement</dt><dd>Hold a 24 V planetary gear motor with a 200 N force on its shaft, at most 0.25 mm deflection, safety factor 3.5.</dd></div>
                 <div><dt>Approach</dt><dd>Split the mount into a 34 × 34 mm motor plate and a 34 × 79 mm wall plate, drew free-body diagrams for each, and solved for thickness by bending stress and by bending deflection (E = 1,790 MPa).</dd></div>
@@ -127,7 +129,7 @@
             <div class="nb-in">
               <h4>Sizing the bracket</h4>
               <p class="spec-line">400 lbf, δ ≤ 0.005 in, SF 4</p>
-              <p>I sized each section of a sliding bracket around a toleranced T-beam and checked it for stress and deflection.</p>
+              <p>Sized each section of a sliding bracket around a toleranced T-beam and checked it for stress and deflection.</p>
               <dl>
                 <div><dt>Requirement</dt><dd>Slide smoothly on a rigid T-beam and carry 300 to 400 lbf through a ¾ in polyester strap, safety factor 4, with no shear failure.</dd></div>
                 <div><dt>Approach</dt><dd>Used 400 lbf and a symmetric layout, broke the bracket into five sections, and sized each by yield (3.5 MPa ABS) and then by a 0.005 in deflection limit. Inside dimensions came from the T-beam plus tolerance.</dd></div>
@@ -142,7 +144,7 @@
             <div class="nb-in">
               <h4>Drawing the bracket</h4>
               <p class="spec-line">SolidWorks, toleranced drawing</p>
-              <p>I rebuilt the geometry as a parametric part and made a drawing that called out the dimensions and tolerances needed to make it.</p>
+              <p>Rebuilt the geometry as a parametric part and made a drawing that called out the dimensions and tolerances needed to make it.</p>
               <dl>
                 <div><dt>Requirement</dt><dd>Model the stress-analysis version of the bracket in CAD and produce a fully dimensioned drawing.</dd></div>
                 <div><dt>Approach</dt><dd>Entered the previous equations into SolidWorks, then built the part from the front-face extrude, the pin cut-out and the pin boss. Sized slightly over the T-beam so it slides on.</dd></div>
@@ -160,7 +162,7 @@
             <div class="nb-in">
               <h4>Revising the bracket after simulation</h4>
               <p class="spec-line">3 mesh levels, min SF 0.47 → 1.2</p>
-              <p>The first simulation showed where the bracket needed work. I compared two redesigns to see how much safety factor I could gain for the mass I added.</p>
+              <p>The first simulation showed where the bracket needed work. Two redesigns were compared to see how much safety factor each gained for the mass it added.</p>
               <dl>
                 <div><dt>Requirement</dt><dd>Use FEA to maximize stiffness and strength while keeping weight down.</dd></div>
                 <div><dt>Approach</dt><dd>Ran coarse, default and fine meshes (1,655 to 35,000 elements) on each version. The first loop added fillets; the second added triangular gussets where stress concentrated.</dd></div>
@@ -180,7 +182,7 @@
             <div class="nb-in">
               <h4>Sizing a gearbox shaft</h4>
               <p class="spec-line">24 : 9, 1.25 in·lbf, 1,100 rpm</p>
-              <p>I worked from the required output torque and speed to size a shaft in a single-stage spur gearbox.</p>
+              <p>Worked from the required output torque and speed to size a shaft in a single-stage spur gearbox.</p>
               <dl>
                 <div><dt>Requirement</dt><dd>A 24:9 spur stage delivering 1.25 in·lbf at 1,100 rpm at the output.</dd></div>
                 <div><dt>Approach</dt><dd>Assumed press-fit gears, an ideal train and negligible radial moment. Used Machinery's Handbook relations P = D³N/80 for the power-transmission input shaft and P = D³N/38 for the short output shaft.</dd></div>
@@ -194,7 +196,7 @@
             <div class="nb-in">
               <h4>Selecting a belt drive</h4>
               <p class="spec-line">3 in pulleys, 2,000 rpm, SF 3</p>
-              <p>I worked through belt friction, shaft sizing and bearing selection for a pulley drive, then compared materials for its frame.</p>
+              <p>Worked through belt friction, shaft sizing and bearing selection for a pulley drive, then compared materials for its frame.</p>
               <dl>
                 <div><dt>Requirement</dt><dd>Transmit power 4 to 6 in between axes with 3 in pulleys, 4 to 6 lbf belt tension, 1,000 to 2,000 rpm, a polyurethane belt and SF 3.</dd></div>
                 <div><dt>Approach</dt><dd>Belt friction gave 11.5 lbf tight and 0.5 lbf slack sides. Sized the 1060 steel shaft in torsion and checked graphite journal bearings by PV value. Chose the frame material from modulus–density Ashby charts.</dd></div>
@@ -209,7 +211,7 @@
             <div class="nb-in">
               <h4>Building a lead-screw stage</h4>
               <p class="spec-line">ACME ½-8, team of 3, $574.56</p>
-              <p>I built the parametric assembly of a lead-screw stage in SolidWorks and put together its cost breakdown.</p>
+              <p>Built the parametric assembly of a lead-screw stage in SolidWorks and put together its cost breakdown.</p>
               <dl>
                 <div><dt>Requirement</dt><dd>Move a table on a lead screw at a set speed and load, with a nut housing and bearing fixtures.</dd></div>
                 <div><dt>Approach</dt><dd>Selected a carbon-steel ACME screw and acetal flange nut, calculated torque and speed, sized the ABS nut housing from beam deflection, and used a flange-mount block for the linear bearings.</dd></div>
@@ -223,7 +225,7 @@
             <div class="nb-in">
               <h4>Matching a motor to the stage</h4>
               <p class="spec-line">NEMA 17, 150 lbf frame, $761.03</p>
-              <p>I worked from new load and speed requirements to select a motor and coupler for the stage.</p>
+              <p>Worked from new load and speed requirements to select a motor and coupler for the stage.</p>
               <dl>
                 <div><dt>Requirement</dt><dd>Select a motor for the new parameters, then design a coupler and frame that join it to the lead screw.</dd></div>
                 <div><dt>Approach</dt><dd>Picked a MOONS MS17HD5P4150 from its torque–speed curve. Compared sleeve, Oldham and beam couplers and chose a McMaster sleeve coupler. Sized linear-shaft supports for a 150 lbf side load at 0.005 in deflection.</dd></div>
@@ -250,7 +252,7 @@
 <footer class="contact" id="contact">
   <div class="wrap">
     <h2>Get in touch</h2>
-    <p class="lede">If you have a question about this work or a good North Carolina trail to recommend, I'd love to hear from you.</p>
+    <p class="lede">Questions about this work, or a good North Carolina trail to recommend? Send them over.</p>
     <p class="email-row"><a class="email" id="email" href="mailto:prabhtejsahni@gmail.com">prabhtejsahni@gmail.com</a><button class="mini" type="button" id="copyEmail">Copy</button></p>
     <p class="social">
       <a href="https://linkedin.com/in/pssahni" target="_blank" rel="noopener">LinkedIn</a>

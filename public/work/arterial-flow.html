@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#E3E7ED">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://www.prabhtejsahni.com/work/arterial-flow">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.prabhtejsahni.com/work/arterial-flow">
@@ -54,7 +56,7 @@
       <a class="crumb" href="/#projects"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>All projects</a>
       <p class="credit cp-kicker">Independent cardiovascular research. Abstract accepted for the Biomedical Engineering Society's <a href="https://www.bmes.org/2027/cmbeconference" target="_blank" rel="noopener">2027 Cellular and Molecular Bioengineering Conference</a> (BMES&nbsp;CMBE)</p>
       <h1>A 90% narrowing turns 0.19 m/s blood flow into a 1.47 m/s jet</h1>
-      <p class="cp-lede">I built models of narrowed coronary arteries and used ANSYS Fluent to study how blood moves past an off-center plaque, with shear-thinning blood and a pulsing inflow. At 90% narrowing the pressure drop across the segment is 20 times the healthy value, and wall shear at the throat reaches about 57 Pa. I'm extending the model to LDL transport, and my abstract was accepted for BMES CMBE 2027.</p>
+      <p class="cp-lede">This study uses ANSYS Fluent models of narrowed coronary arteries to see how blood moves past an off-center plaque, with shear-thinning blood and a pulsing inflow. At 90% narrowing the pressure drop across the segment is 20 times the healthy value, and wall shear at the throat reaches about 57 Pa. The model is now being extended to LDL transport, and the abstract was accepted for BMES CMBE 2027.</p>
       <dl class="cp-meta">
         <div><dt>My role</dt><dd>Independent researcher: geometry, meshing, setup, runs and analysis</dd></div>
         <div><dt>When</dt><dd>Jun 2026 – present</dd></div>
@@ -82,7 +84,7 @@
             <li>From the healthy vessel to 90% area reduction, peak velocity rises from 0.19 to 1.47 m/s and the pressure drop across the segment from 47 to <mark class="hl">950 Pa (7.1 mmHg)</mark>.</li>
             <li>The pressure drop barely moves until the narrowing gets severe: 47 Pa healthy, 55 Pa at 30%, 134 Pa at 70%, then 950 Pa at 90%.</li>
             <li>Wall shear gathers at the throat: about 1 Pa along the healthy wall, roughly 10 to 15 Pa at the 70% throat and about 57 Pa at the 90% throat.</li>
-            <li>Behind the plaque the jet leaves a slow, separated region. That's where I'm looking next for long residence times and, once the transport model is finished, LDL build-up.</li>
+            <li>Behind the plaque the jet leaves a slow, separated region. That's the next place to look for long residence times and, once the transport model is finished, LDL build-up.</li>
           </ul>
         </div>
         <figure class="fig compare reveal">
@@ -200,8 +202,8 @@
       <div class="two reveal">
         <div class="prose">
           <h2 id="h-model">The question</h2>
-          <p>Plaque narrows an artery, but the flow it creates also helps decide where plaque grows next. Most textbook models use a symmetric narrowing, Newtonian blood and steady flow, which smooths away the disturbed-flow regions that matter. I wanted to see how severity and an off-center plaque change wall shear and the flow downstream.</p>
-          <h3 style="margin-top:1.5rem">What I measure</h3>
+          <p>Plaque narrows an artery, but the flow it creates also helps decide where plaque grows next. Most textbook models use a symmetric narrowing, Newtonian blood and steady flow, which smooths away the disturbed-flow regions that matter. This study looks at how severity and an off-center plaque change wall shear and the flow downstream.</p>
+          <h3 style="margin-top:1.5rem">What gets measured</h3>
           <p>Time-averaged wall shear stress, plus two indices for how much the shear reverses direction over a beat and how long blood lingers near the wall:</p>
           <p class="eq">OSI = ½ · (1 − |∫τ dt| / ∫|τ| dt)</p>
           <p class="eq">RRT = 1 / [(1 − 2·OSI) · TAWSS]</p>
@@ -278,7 +280,7 @@
 <footer class="contact" id="contact">
   <div class="wrap">
     <h2>Get in touch</h2>
-    <p class="lede">If you have a question about this project or a good North Carolina trail to recommend, I'd love to hear from you.</p>
+    <p class="lede">Questions about this project, or a good North Carolina trail to recommend? Send them over.</p>
     <p class="email-row"><a class="email" id="email" href="mailto:prabhtejsahni@gmail.com">prabhtejsahni@gmail.com</a><button class="mini" type="button" id="copyEmail">Copy</button></p>
     <p class="social">
       <a href="https://linkedin.com/in/pssahni" target="_blank" rel="noopener">LinkedIn</a>

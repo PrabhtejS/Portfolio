@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#E3E7ED">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://www.prabhtejsahni.com/work/robot">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.prabhtejsahni.com/work/robot">
@@ -54,7 +56,7 @@
       <a class="crumb" href="/#projects"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>All projects</a>
       <p class="credit cp-kicker">Team lead and controls lead, Junior Design (MEGR 3156) at UNC Charlotte</p>
       <h1>First place out of 180+ students, with a 44-second autonomous run</h1>
-      <p class="cp-lede">Our team of eight built a four-axis pick-and-place robot that sorts nine colored blocks into a shelf. I led the team and owned the controls: I wired the robot, built the controller and wrote the code that runs it from two joysticks or entirely on its own. We won the class competition out of more than 180 students, and the autonomous run took 44 seconds. The project's previous record was over a minute.</p>
+      <p class="cp-lede">Our team of eight built a four-axis pick-and-place robot that sorts nine colored blocks into a shelf. Along with leading the team, I owned the controls: the wiring, the joystick controller and the code that runs the robot by hand or entirely on its own. It won the class competition out of more than 180 students with a 44-second autonomous run, against a previous project record of over a minute.</p>
       <dl class="cp-meta">
         <div><dt>My role</dt><dd>Team lead and controls lead</dd></div>
         <div><dt>When</dt><dd>Jan – May 2026</dd></div>
@@ -83,8 +85,8 @@
       </figure>
       <div class="prose reveal">
         <h2 id="h-robot">The robot</h2>
-        <p>A carriage rides a belt-driven linear axis along the shelf. On it, a stepper turns the shoulder (RA1) through a 5:1 gear stage, a servo drives the elbow (RA2), and a micro servo at the wrist keeps the gripper level. The gripper grips each block, and a color sensor in it tells the code which shelf the block belongs on.</p>
-        <p>It runs two ways: driven by hand with a two-joystick controller, or fully on its own. Each subsystem had a lead; I led the team and the controls.</p>
+        <p>A carriage rides a belt-driven linear axis along the shelf, pulled by a NEMA 23 stepper. On the carriage, a NEMA 17 turns the shoulder (RA1) through a 5:1 gear stage, a servo drives the elbow (RA2), and a micro servo at the wrist keeps the gripper level. The gripper closes on each block, and a color sensor inside it tells the code which column the block belongs in.</p>
+        <p>The robot runs two ways: driven by hand with a two-joystick controller, or fully on its own. Each subsystem had its own lead.</p>
         <div class="vids">
           <a class="vid" href="https://www.youtube.com/shorts/iiPPQICIcA8" target="_blank" rel="noopener"><span class="pb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span><b>Autonomous run</b><span>44 seconds, on YouTube</span></span></a>
           <a class="vid" href="https://www.youtube.com/shorts/CSw712ynorE" target="_blank" rel="noopener"><span class="pb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span><b>Manual run</b><span>Driven with the joysticks</span></span></a>
@@ -99,35 +101,33 @@
       <div class="two reveal">
         <div class="prose">
           <h2 id="h-controls">Controls: my part</h2>
-          <p>Everything runs from one Arduino Uno. Two TB6600 drivers run the steppers for the linear axis and RA1, microstepping for smoother motion. Three servos drive the elbow, the wrist and the gripper. An ESP32 reads the color sensor over I2C and hands the color to the Uno.</p>
-          <p>Two switches give the robot a known starting point. The carriage trips a microswitch at the end of the rail, and Link 1 presses a tact switch when it stands vertical.</p>
-          <p>The electronics live in a 3D printed controller hub, and the operator holds a separate joystick module.</p>
+          <p>One Arduino Uno runs everything. Two TB6600 drivers take step and direction signals for the steppers, a NEMA 23 on the linear axis and a NEMA 17 on the shoulder. Three servos drive the elbow, the wrist and the gripper. A single 24 V, 12 A supply powers the whole robot, with a buck converter stepping it down for the servos and the Uno.</p>
+          <p>The color sensor in the gripper wires straight to the Uno: I2C on its SDA and SCL pins, and power from its 5 V pin. The design review had it going through an ESP32 first; the final build cut that board out.</p>
+          <p>Two microswitches give the robot a known starting point: the carriage trips one at the end of the rail, and Link 1 trips the other to zero the shoulder.</p>
+          <p>The operator holds a separate joystick module: two KY-023 sticks in a printed shell whose halves snap together on eight magnets.</p>
         </div>
-        <div class="table-scroll" style="align-self:start">
-          <table style="min-width:0">
-            <thead><tr><th>Part</th><th>Job</th></tr></thead>
-            <tbody>
-              <tr><td><b>Arduino Uno R3</b></td><td>Main controller: motion, sequencing, joystick input</td></tr>
-              <tr><td><b>ESP32-WROOM on a shield</b></td><td>Reads the color sensor over I2C (GPIO 21 and 22)</td></tr>
-              <tr><td><b>2 × TB6600 drivers</b></td><td>Microstep the linear axis and RA1 steppers</td></tr>
-              <tr><td><b>20 kg·cm digital servo</b></td><td>RA2, the elbow</td></tr>
-              <tr><td><b>2 × micro servos</b></td><td>Wrist leveling and the gripper</td></tr>
-              <tr><td><b>REV Color Sensor V3</b></td><td>Block color, 1 to 10 cm range</td></tr>
-              <tr><td><b>2 × KY-023 joysticks</b></td><td>Manual control</td></tr>
-              <tr><td><b>Microswitch, tact switch</b></td><td>Homing for the linear axis and RA1</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <figure class="shot">
+          <div class="frame pad"><img src="/images/robot/joystick-controller-exploded.jpg" alt="Exploded view of the joystick controller: two KY-023 joystick boards above the printed top shell, eight small ring magnets, and the printed bottom shell with its locating pins" width="1100" height="1123" loading="lazy" decoding="async"></div>
+          <figcaption>The joystick controller, exploded: two KY-023 sticks, the printed top and bottom shells, and the eight magnets that hold them together.</figcaption>
+        </figure>
       </div>
-      <div class="two mt reveal">
-        <figure class="shot">
-          <div class="frame pad"><img src="/images/robot/controller-hub.jpg" alt="Render of the controller hub: a gray printed tray holding two TB6600 stepper drivers, the Arduino Uno, the ESP32 on its shield and a small breadboard" width="1200" height="777" loading="lazy" decoding="async"></div>
-          <figcaption>The controller hub, a 172 × 130 × 39.5 mm printed tray for the Uno, the ESP32 on its shield, both TB6600 drivers and a breadboard.</figcaption>
-        </figure>
-        <figure class="shot">
-          <div class="frame pad"><img src="/images/robot/joystick-module-exploded.jpg" alt="Exploded render of the joystick module: two joysticks above a printed top shell, eight small magnets, and the printed bottom shell" width="1000" height="1020" loading="lazy" decoding="async" style="max-height:24rem;object-fit:contain"></div>
-          <figcaption>The 120 × 70 mm joystick module, exploded: two KY-023 joysticks in a printed shell whose halves snap together on eight magnets.</figcaption>
-        </figure>
+      <div class="table-scroll mt reveal">
+        <table>
+          <thead><tr><th>Part</th><th>Job</th></tr></thead>
+          <tbody>
+            <tr><td><b>Arduino Uno R3</b></td><td>Runs both modes: motion, homing, color sorting and joystick input</td></tr>
+            <tr><td><b>2 × TB6600 drivers</b></td><td>Turn step and direction signals into motor current for the two steppers</td></tr>
+            <tr><td><b>NEMA 23 stepper</b></td><td>Linear axis, through a timing belt</td></tr>
+            <tr><td><b>NEMA 17 stepper</b></td><td>Shoulder (RA1), through 5:1 gears</td></tr>
+            <tr><td><b>20 kg·cm digital servo</b></td><td>Elbow (RA2)</td></tr>
+            <tr><td><b>2 × micro servos</b></td><td>Wrist leveling (RA3) and the gripper</td></tr>
+            <tr><td><b>REV Color Sensor V3</b></td><td>Block color, read over I2C (APDS-9151 chip)</td></tr>
+            <tr><td><b>2 × KY-023 joysticks</b></td><td>Manual driving; their push switches toggle the gripper and record positions</td></tr>
+            <tr><td><b>2 × microswitches</b></td><td>Home the linear axis and the shoulder</td></tr>
+            <tr><td><b>24 V, 12 A supply</b></td><td>Powers everything: 24 V straight to the stepper drivers</td></tr>
+            <tr><td><b>Buck converter</b></td><td>Steps the 24 V down for the servos and the Uno</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -137,67 +137,87 @@
     <div class="wrap">
       <div class="reveal">
         <h2 id="h-wiring">Wiring</h2>
-        <p class="sec-intro" style="margin-top:.75rem">How every part connects to the Uno: inputs on the left, motors on the right, color sensing below, power from two supplies.</p>
+        <p class="sec-intro" style="margin-top:.75rem">Every connection to the Uno, pin by pin, as the final code uses them. Inputs come in on the left; step, direction and servo signals go out on the right.</p>
       </div>
-      <figure class="wd reveal" style="margin-top:1.25rem">
-        <svg viewBox="0 0 760 516" role="img" aria-labelledby="wdT">
-          <title id="wdT">System wiring diagram. Two joysticks and two homing switches feed the Arduino Uno. The Uno sends step, direction and enable signals to two TB6600 drivers, which run the linear axis stepper and the RA1 NEMA 17, and PWM signals to the RA2 elbow servo, the RA3 wrist servo and the gripper servo. An ESP32 reads the REV color sensor over I2C and passes the color to the Uno. A 12 volt supply powers the stepper drivers and the Uno; a 5 volt supply powers the servos and the ESP32.</title>
-          <defs>
-            <marker id="aS" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--accent)"/></marker>
-            <marker id="aP" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--ink-2)"/></marker>
-          </defs>
+      <figure class="wd wide reveal" style="margin-top:1.25rem">
+        <svg viewBox="0 0 840 590" role="img" aria-labelledby="wdT">
+          <title id="wdT">Wiring diagram of the Arduino Uno R3, pin by pin. Inputs: joystick 1 X on A0 drives the linear axis and its Y on A2 drives the shoulder; joystick 2 X on A3 drives the wrist and its Y on A1 drives the elbow; the stick push switches go to D7 for the gripper and D13 for a position snapshot; the linear-axis home microswitch is on D4 and the shoulder microswitch on D2; the REV color sensor connects to SDA and SCL and takes 5 volts from the Uno. Outputs: D12 and D11 send step and direction to the TB6600 driver for the NEMA 23 linear axis; D8 and D9 send them to the TB6600 for the NEMA 17 shoulder; D3, D5 and D6 send PWM to the elbow, wrist and gripper servos. One 24 volt, 12 amp supply powers everything: the stepper drivers directly, and the servos and the Uno through a buck converter.</title>
           <!-- groups -->
-          <rect class="grp" x="14" y="98" width="214" height="262" rx="8"/><text class="gt" x="26" y="116">INPUTS</text>
-          <rect class="grp" x="532" y="98" width="214" height="150" rx="8"/><text class="gt" x="544" y="116">STEPPERS</text>
-          <rect class="grp" x="532" y="262" width="214" height="166" rx="8"/><text class="gt" x="544" y="280">SERVOS</text>
-          <!-- controller -->
-          <rect class="core" x="290" y="120" width="160" height="310" rx="8"/>
-          <text x="370" y="268" text-anchor="middle" style="font-size:14px;font-weight:750">Arduino Uno R3</text>
-          <text class="sub" x="370" y="286" text-anchor="middle">main controller</text>
+          <rect class="grp" x="12" y="48" width="226" height="270" rx="8"/><text class="gt" x="24" y="66">JOYSTICK MODULE</text>
+          <rect class="grp" x="12" y="334" width="226" height="112" rx="8"/><text class="gt" x="24" y="352">HOME SWITCHES</text>
+          <rect class="grp" x="12" y="462" width="226" height="120" rx="8"/><text class="gt" x="24" y="480">COLOR SENSOR</text>
+          <rect class="grp" x="548" y="48" width="280" height="198" rx="8"/><text class="gt" x="560" y="66">STEPPERS · 24 V MOTOR POWER</text>
+          <rect class="grp" x="548" y="262" width="280" height="184" rx="8"/><text class="gt" x="560" y="280">SERVOS · VIA THE BUCK CONVERTER</text>
+          <rect class="grp" x="548" y="462" width="280" height="112" rx="8"/><text class="gt" x="560" y="480">POWER · ONE 24 V SUPPLY</text>
+          <!-- the Uno, drawn as a schematic symbol: pins grouped by job, not by board position -->
+          <rect class="core" x="330" y="30" width="180" height="544" rx="8"/>
+          <text x="420" y="58" text-anchor="middle" style="font-size:14px;font-weight:750">Arduino Uno R3</text>
+          <text class="sub" x="420" y="75" text-anchor="middle">main controller</text>
+          <g class="stub">
+            <path d="M316 96H330M316 120H330M316 176H330M316 200H330M316 256H330M316 280H330M316 377H330M316 421H330M316 510H330M316 534H330M316 556H330"/>
+            <path d="M510 96H524M510 120H524M510 180H524M510 204H524M510 308H524M510 362H524M510 416H524"/>
+          </g>
+          <g class="pin">
+            <text x="340" y="100">A0</text><text x="340" y="124">A2</text><text x="340" y="180">A3</text><text x="340" y="204">A1</text>
+            <text x="340" y="260">D7</text><text x="340" y="284">D13</text><text x="340" y="381">D4</text><text x="340" y="425">D2</text>
+            <text x="340" y="514">SDA (A4)</text><text x="340" y="538">SCL (A5)</text><text x="340" y="560">5V</text>
+            <text x="500" y="100" text-anchor="end">D12</text><text x="500" y="124" text-anchor="end">D11</text>
+            <text x="500" y="184" text-anchor="end">D8</text><text x="500" y="208" text-anchor="end">D9</text>
+            <text x="500" y="312" text-anchor="end">D3</text><text x="500" y="366" text-anchor="end">D5</text><text x="500" y="420" text-anchor="end">D6</text>
+          </g>
           <!-- inputs -->
-          <rect class="box" x="28" y="126" width="186" height="48" rx="6"/><text x="40" y="146">Left joystick</text><text class="sub" x="40" y="163">KY-023: X, Y, button</text>
-          <rect class="box" x="28" y="186" width="186" height="48" rx="6"/><text x="40" y="206">Right joystick</text><text class="sub" x="40" y="223">KY-023: X, Y, button</text>
-          <rect class="box" x="28" y="252" width="186" height="42" rx="6"/><text x="40" y="270">Linear-axis microswitch</text><text class="sub" x="40" y="286">homes the linear axis</text>
-          <rect class="box" x="28" y="304" width="186" height="42" rx="6"/><text x="40" y="322">RA1 tact switch</text><text class="sub" x="40" y="338">homes the shoulder</text>
-          <path class="sig" d="M214 150H290" marker-end="url(#aS)"/><text class="lbl" x="252" y="144" text-anchor="middle">X · Y · SW</text>
-          <path class="sig" d="M214 210H290" marker-end="url(#aS)"/><text class="lbl" x="252" y="204" text-anchor="middle">X · Y · SW</text>
-          <path class="sig" d="M214 273H290" marker-end="url(#aS)"/><text class="lbl" x="252" y="267" text-anchor="middle">home</text>
-          <path class="sig" d="M214 325H290" marker-end="url(#aS)"/><text class="lbl" x="252" y="319" text-anchor="middle">home</text>
+          <rect class="box" x="24" y="76" width="168" height="64" rx="6"/><text x="36" y="101">Joystick 1 (left)</text><text class="sub" x="36" y="118">KY-023, X and Y axes</text>
+          <rect class="box" x="24" y="156" width="168" height="64" rx="6"/><text x="36" y="181">Joystick 2 (right)</text><text class="sub" x="36" y="198">KY-023, X and Y axes</text>
+          <rect class="box" x="24" y="236" width="168" height="64" rx="6"/><text x="36" y="261">Stick push switches</text><text class="sub" x="36" y="278">one in each joystick</text>
+          <path class="sig" d="M192 96H316M192 120H316M192 176H316M192 200H316M192 256H316M192 280H316"/>
+          <text class="lbl" x="254" y="90" text-anchor="middle">X · linear axis</text>
+          <text class="lbl" x="254" y="114" text-anchor="middle">Y · shoulder RA1</text>
+          <text class="lbl" x="254" y="170" text-anchor="middle">X · wrist RA3</text>
+          <text class="lbl" x="254" y="194" text-anchor="middle">Y · elbow RA2</text>
+          <text class="lbl" x="254" y="250" text-anchor="middle">gripper toggle</text>
+          <text class="lbl" x="254" y="274" text-anchor="middle">position snapshot</text>
+          <rect class="box" x="24" y="360" width="168" height="34" rx="6"/><text x="36" y="381">Linear-axis microswitch</text>
+          <rect class="box" x="24" y="404" width="168" height="34" rx="6"/><text x="36" y="425">Shoulder microswitch</text>
+          <path class="sig" d="M192 377H316M192 421H316"/>
+          <text class="lbl" x="254" y="371" text-anchor="middle">home</text>
+          <text class="lbl" x="254" y="415" text-anchor="middle">home</text>
+          <rect class="box" x="24" y="488" width="168" height="80" rx="6"/><text x="36" y="509">REV Color Sensor V3</text><text class="sub" x="36" y="526">APDS-9151, address 0x52</text><text class="sub" x="36" y="542">mounted in the gripper</text>
+          <path class="dat" d="M192 510H316M192 534H316"/>
+          <text class="lbl" x="254" y="504" text-anchor="middle">SDA</text>
+          <text class="lbl" x="254" y="528" text-anchor="middle">SCL</text>
+          <path class="pwr" d="M192 556H316"/>
+          <text class="plbl" x="254" y="550" text-anchor="middle">5 V from the Uno</text>
           <!-- steppers -->
-          <rect class="box" x="546" y="126" width="84" height="44" rx="6"/><text x="558" y="146">TB6600</text><text class="sub" x="558" y="162">driver</text>
-          <rect class="box" x="646" y="126" width="88" height="44" rx="6"/><text x="658" y="146">Stepper</text><text class="sub" x="658" y="162">linear axis</text>
-          <rect class="box" x="546" y="188" width="84" height="44" rx="6"/><text x="558" y="208">TB6600</text><text class="sub" x="558" y="224">driver</text>
-          <rect class="box" x="646" y="188" width="88" height="44" rx="6"/><text x="658" y="208">NEMA 17</text><text class="sub" x="658" y="224">RA1, 5:1 gears</text>
-          <path class="sig" d="M450 148H546" marker-end="url(#aS)"/><text class="lbl" x="498" y="142" text-anchor="middle">STEP · DIR · EN</text>
-          <path class="sig" d="M450 210H546" marker-end="url(#aS)"/><text class="lbl" x="498" y="204" text-anchor="middle">STEP · DIR · EN</text>
-          <path class="sig" d="M630 148H646" marker-end="url(#aS)"/>
-          <path class="sig" d="M630 210H646" marker-end="url(#aS)"/>
+          <rect class="box" x="560" y="76" width="100" height="64" rx="6"/><text x="572" y="101">TB6600</text><text class="sub" x="572" y="118">stepper driver</text>
+          <rect class="box" x="688" y="76" width="132" height="64" rx="6"/><text x="700" y="101">NEMA 23</text><text class="sub" x="700" y="118">linear axis</text>
+          <rect class="box" x="560" y="160" width="100" height="64" rx="6"/><text x="572" y="185">TB6600</text><text class="sub" x="572" y="202">stepper driver</text>
+          <rect class="box" x="688" y="160" width="132" height="64" rx="6"/><text x="700" y="185">NEMA 17</text><text class="sub" x="700" y="202">shoulder RA1, 5:1</text>
+          <path class="sig" d="M524 96H560M524 120H560M524 180H560M524 204H560"/>
+          <text class="lbl" x="542" y="90" text-anchor="middle">PUL</text><text class="lbl" x="542" y="114" text-anchor="middle">DIR</text>
+          <text class="lbl" x="542" y="174" text-anchor="middle">PUL</text><text class="lbl" x="542" y="198" text-anchor="middle">DIR</text>
+          <path class="mot" d="M660 104H688M660 112H688M660 188H688M660 196H688"/>
           <!-- servos -->
-          <rect class="box" x="546" y="290" width="188" height="38" rx="6"/><text x="558" y="306">RA2 elbow servo</text><text class="sub" x="558" y="321">20 kg·cm, metal gear</text>
-          <rect class="box" x="546" y="336" width="188" height="38" rx="6"/><text x="558" y="352">RA3 wrist servo</text><text class="sub" x="558" y="367">micro servo, keeps the gripper level</text>
-          <rect class="box" x="546" y="382" width="188" height="38" rx="6"/><text x="558" y="398">Gripper servo</text><text class="sub" x="558" y="413">micro servo, rack and pinion</text>
-          <path class="sig" d="M450 309H546" marker-end="url(#aS)"/><text class="lbl" x="498" y="303" text-anchor="middle">PWM</text>
-          <path class="sig" d="M450 355H546" marker-end="url(#aS)"/><text class="lbl" x="498" y="349" text-anchor="middle">PWM</text>
-          <path class="sig" d="M450 401H546" marker-end="url(#aS)"/><text class="lbl" x="498" y="395" text-anchor="middle">PWM</text>
-          <!-- color sensing -->
-          <rect class="box" x="28" y="458" width="186" height="46" rx="6"/><text x="40" y="478">REV Color Sensor V3</text><text class="sub" x="40" y="494">APDS-9151, in the gripper</text>
-          <rect class="box" x="290" y="458" width="160" height="46" rx="6"/><text x="302" y="478">ESP32-WROOM</text><text class="sub" x="302" y="494">reads the sensor</text>
-          <path class="dat" d="M214 481H290" marker-start="url(#aS)" marker-end="url(#aS)"/><text class="lbl" x="252" y="475" text-anchor="middle">I2C 21/22</text>
-          <path class="dat" d="M370 458V430" marker-end="url(#aS)"/><text class="lbl" x="378" y="448">color</text>
-          <!-- power -->
-          <rect class="end" x="546" y="30" width="188" height="42" rx="6"/><text x="558" y="48">12 V supply</text><text class="sub" x="558" y="64">stepper drivers and the Uno</text>
-          <path class="pwr" d="M640 72V98" marker-end="url(#aP)"/><text class="plbl" x="648" y="90">12 V</text>
-          <path class="pwr" d="M546 51H370V120" marker-end="url(#aP)"/><text class="plbl" x="458" y="45" text-anchor="middle">12 V to VIN</text>
-          <rect class="end" x="546" y="458" width="188" height="46" rx="6"/><text x="558" y="478">5 V supply</text><text class="sub" x="558" y="494">servos and the ESP32</text>
-          <path class="pwr" d="M640 458V428" marker-end="url(#aP)"/><text class="plbl" x="648" y="447">5 V</text>
-          <path class="pwr" d="M546 481H450" marker-end="url(#aP)"/><text class="plbl" x="498" y="475" text-anchor="middle">5 V</text>
+          <rect class="box" x="600" y="288" width="220" height="40" rx="6"/><text x="612" y="305">RA2 elbow servo</text><text class="sub" x="612" y="320">20 kg·cm digital, metal gear</text>
+          <rect class="box" x="600" y="342" width="220" height="40" rx="6"/><text x="612" y="359">RA3 wrist servo</text><text class="sub" x="612" y="374">micro servo, keeps the gripper level</text>
+          <rect class="box" x="600" y="396" width="220" height="40" rx="6"/><text x="612" y="413">Gripper servo</text><text class="sub" x="612" y="428">micro servo, rack and pinion</text>
+          <path class="sig" d="M524 308H600M524 362H600M524 416H600"/>
+          <text class="lbl" x="562" y="302" text-anchor="middle">PWM</text><text class="lbl" x="562" y="356" text-anchor="middle">PWM</text><text class="lbl" x="562" y="410" text-anchor="middle">PWM</text>
+          <!-- power: one 24 V supply; a buck converter steps it down for the servos and the Uno -->
+          <rect class="end" x="560" y="488" width="128" height="74" rx="6"/><text x="572" y="509">24 V, 12 A supply</text><text class="sub" x="572" y="526">straight to both</text><text class="sub" x="572" y="542">TB6600 drivers</text>
+          <path class="pwr" d="M688 525H712"/>
+          <rect class="end" x="712" y="488" width="108" height="74" rx="6"/><text x="722" y="509">Buck converter</text><text class="sub" x="722" y="526">steps 24 V down</text><text class="sub" x="722" y="542">to servos and Uno</text>
+          <g class="dot">
+            <circle cx="316" cy="96" r="2.4"/><circle cx="316" cy="120" r="2.4"/><circle cx="316" cy="176" r="2.4"/><circle cx="316" cy="200" r="2.4"/><circle cx="316" cy="256" r="2.4"/><circle cx="316" cy="280" r="2.4"/><circle cx="316" cy="377" r="2.4"/><circle cx="316" cy="421" r="2.4"/><circle cx="316" cy="510" r="2.4"/><circle cx="316" cy="534" r="2.4"/><circle cx="316" cy="556" r="2.4"/>
+            <circle cx="524" cy="96" r="2.4"/><circle cx="524" cy="120" r="2.4"/><circle cx="524" cy="180" r="2.4"/><circle cx="524" cy="204" r="2.4"/><circle cx="524" cy="308" r="2.4"/><circle cx="524" cy="362" r="2.4"/><circle cx="524" cy="416" r="2.4"/>
+          </g>
         </svg>
         <ul class="wd-key">
-          <li><svg viewBox="0 0 28 8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="var(--accent)" stroke-width="1.8"/></svg>Control signal</li>
-          <li><svg viewBox="0 0 28 8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="2 3"/></svg>Sensor data</li>
+          <li><svg viewBox="0 0 28 8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="var(--accent)" stroke-width="1.8"/></svg>Signal</li>
+          <li><svg viewBox="0 0 28 8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="2 3"/></svg>I2C data</li>
           <li><svg viewBox="0 0 28 8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="var(--ink-2)" stroke-width="1.6" stroke-dasharray="7 4"/></svg>Power</li>
+          <li><svg viewBox="0 0 28 8" aria-hidden="true"><line x1="0" y1="2" x2="28" y2="2" stroke="var(--ink)" stroke-width="1.4"/><line x1="0" y1="6" x2="28" y2="6" stroke="var(--ink)" stroke-width="1.4"/></svg>Motor coils</li>
         </ul>
-        <figcaption>System wiring, redrawn from the team's circuit diagrams. The pin-by-pin diagrams for each subsystem are in the FDR.</figcaption>
+        <figcaption>Pin numbers match the two sketches below. One 24 V supply powers everything: the drivers directly, and the servos and the Uno through a buck converter. The color sensor takes its 5 V from the Uno. The switches use the Uno's internal pull-up resistors, and everything shares one ground.</figcaption>
       </figure>
     </div>
   </section>
@@ -208,47 +228,61 @@
       <div class="two reveal">
         <div class="prose">
           <h2 id="h-code">Code</h2>
-          <p>The Uno runs both modes, written in Arduino C++ with the Servo, AccelStepper and APDS9151 libraries.</p>
-          <p>In manual mode, each joystick axis moves one joint while it's held and stops when it's released. Pressing the left stick homes the robot: the carriage drives back until it trips its microswitch, and RA1 swings until Link 1 presses its tact switch.</p>
+          <p>Both modes run on the Uno in Arduino C++, with the AccelStepper, Servo and Wire libraries. The color sensor is read straight from its registers over I2C, so it needs no sensor library. <a href="#files">Download both sketches</a></p>
+          <h3>Manual mode</h3>
+          <p>On power-up the robot homes itself: each stepper drives toward its microswitch until it trips, then the elbow and wrist servos move to their home angles. After that, each stick axis drives one joint. The readings are smoothed, and a dead zone around center keeps the arm still when the sticks are released; past it, speed scales with how far the stick is pushed.</p>
+          <p>One push switch opens and closes the gripper. The other prints a snapshot of the arm: both stepper positions, both servo angles, the gripper state and the color under the sensor. Those snapshots became the pickup and drop-off positions in the autonomous code.</p>
         </div>
         <div class="prose">
           <h3>Manual controls</h3>
           <div class="table-scroll">
             <table style="min-width:0">
-              <thead><tr><th>Joystick</th><th>Left / right</th><th>Up / down</th><th>Button</th></tr></thead>
+              <thead><tr><th>Input</th><th>Pin</th><th>What it does</th></tr></thead>
               <tbody>
-                <tr><td><b>Left</b></td><td>RA1 shoulder</td><td>RA2 elbow</td><td>Home the robot</td></tr>
-                <tr><td><b>Right</b></td><td>Linear axis</td><td>RA3 wrist</td><td>Open or close the gripper</td></tr>
+                <tr><td><b>Joystick 1, X</b></td><td>A0</td><td>Drives the linear axis (NEMA 23)</td></tr>
+                <tr><td><b>Joystick 1, Y</b></td><td>A2</td><td>Turns the shoulder, RA1 (NEMA 17)</td></tr>
+                <tr><td><b>Joystick 2, X</b></td><td>A3</td><td>Tilts the wrist, RA3</td></tr>
+                <tr><td><b>Joystick 2, Y</b></td><td>A1</td><td>Turns the elbow, RA2</td></tr>
+                <tr><td><b>Push switch</b></td><td>D7</td><td>Opens or closes the gripper</td></tr>
+                <tr><td><b>Push switch</b></td><td>D13</td><td>Prints a position snapshot</td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </div>
-      <h3 class="mt reveal">Autonomous mode</h3>
-      <figure class="wd reveal" style="margin-top:.75rem">
+      <div class="prose mt reveal" style="max-width:68ch">
+        <h3>Autonomous mode</h3>
+        <p>The autonomous sketch homes every axis, then works through the nine pickup spots in a fixed order. After each grab, the arm swings back, the sensor reads the block's color, and the carriage drives to that color's column. Each color gets three levels, and each level has its own approach path so the gripper clears the shelf.</p>
+        <ul>
+          <li><b>Overlapping moves.</b> The elbow and wrist servos step together, and after some drops the elbow retracts while the shoulder swings back, instead of one after the other.</li>
+          <li><b>Homing that can't be fooled by bounce.</b> The linear axis homes fast, backs off, re-approaches slowly and zeroes only after six steady reads of its switch. A bad zero there would shift every position after it.</li>
+          <li><b>Color by ratio.</b> The code compares the shares of red, green and blue instead of raw brightness and averages five readings, so distance to the block matters less. Blue blocks actually read higher in green than in blue, so blue gets a 10% boost and green has to win by a margin.</li>
+        </ul>
+      </div>
+      <figure class="wd reveal" style="margin-top:1.5rem">
         <svg viewBox="0 0 760 270" role="img" aria-labelledby="flT">
-          <title id="flT">Autonomous control loop: home all axes, move to the next pickup spot, grip the block, read its color, drive to that color's shelf, release the block, add it to the count, and repeat until nine blocks are sorted, then return home.</title>
+          <title id="flT">Autonomous control loop: home all axes, move to the next pickup spot, grip the block, read its color, drive to that color's column, place it on the next free level, add it to the count, and repeat until nine blocks are sorted, then return the carriage home.</title>
           <defs><marker id="aF" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs>
           <rect class="end" x="16" y="24" width="150" height="48" rx="24"/><text x="91" y="45" text-anchor="middle">Home all axes</text><text class="sub" x="91" y="61" text-anchor="middle">switches set zero</text>
           <rect class="box" x="206" y="24" width="150" height="48" rx="8"/><text x="281" y="45" text-anchor="middle">Move to pickup</text><text class="sub" x="281" y="61" text-anchor="middle">next of nine spots</text>
           <rect class="box" x="396" y="24" width="150" height="48" rx="8"/><text x="471" y="45" text-anchor="middle">Grip the block</text><text class="sub" x="471" y="61" text-anchor="middle">gripper servo closes</text>
-          <rect class="core" x="586" y="24" width="158" height="48" rx="8"/><text x="665" y="45" text-anchor="middle">Read its color</text><text class="sub" x="665" y="61" text-anchor="middle">ESP32 and color sensor</text>
+          <rect class="core" x="586" y="24" width="158" height="48" rx="8"/><text x="665" y="45" text-anchor="middle">Read its color</text><text class="sub" x="665" y="61" text-anchor="middle">5 readings, averaged</text>
           <path class="flow" d="M166 48H206" marker-end="url(#aF)"/>
           <path class="flow" d="M356 48H396" marker-end="url(#aF)"/>
           <path class="flow" d="M546 48H586" marker-end="url(#aF)"/>
           <path class="flow" d="M665 72V128" marker-end="url(#aF)"/>
-          <rect class="box" x="586" y="128" width="158" height="48" rx="8"/><text x="665" y="149" text-anchor="middle">Drive to its shelf</text><text class="sub" x="665" y="165" text-anchor="middle">red, green or blue</text>
-          <rect class="box" x="396" y="128" width="150" height="48" rx="8"/><text x="471" y="149" text-anchor="middle">Release the block</text><text class="sub" x="471" y="165" text-anchor="middle">gripper opens</text>
-          <rect class="box" x="206" y="128" width="150" height="48" rx="8"/><text x="281" y="157" text-anchor="middle">Add to the count</text>
+          <rect class="box" x="586" y="128" width="158" height="48" rx="8"/><text x="665" y="149" text-anchor="middle">Drive to its column</text><text class="sub" x="665" y="165" text-anchor="middle">red, green or blue</text>
+          <rect class="box" x="396" y="128" width="150" height="48" rx="8"/><text x="471" y="149" text-anchor="middle">Place on a level</text><text class="sub" x="471" y="165" text-anchor="middle">3 levels, 3 approaches</text>
+          <rect class="box" x="206" y="128" width="150" height="48" rx="8"/><text x="281" y="149" text-anchor="middle">Add to the count</text><text class="sub" x="281" y="165" text-anchor="middle">per color</text>
           <path class="flow" d="M586 152H546" marker-end="url(#aF)"/>
           <path class="flow" d="M396 152H356" marker-end="url(#aF)"/>
           <path class="flow" d="M206 152H157" marker-end="url(#aF)"/>
           <path class="box" d="M91 118L157 152L91 186L25 152Z"/><text x="91" y="149" text-anchor="middle">9 blocks</text><text x="91" y="163" text-anchor="middle">sorted?</text>
           <path class="flow" d="M91 118V96H281V72" marker-end="url(#aF)"/><text class="plbl" x="99" y="110">No</text>
           <path class="flow" d="M91 186V214" marker-end="url(#aF)"/><text class="plbl" x="99" y="204">Yes</text>
-          <rect class="end" x="16" y="214" width="150" height="44" rx="22"/><text x="91" y="241" text-anchor="middle">Return home</text>
+          <rect class="end" x="16" y="214" width="150" height="44" rx="22"/><text x="91" y="241" text-anchor="middle">Carriage home</text>
         </svg>
-        <figcaption>The autonomous loop, redrawn from the code flowchart in the FDR.</figcaption>
+        <figcaption>The autonomous loop, as the final sketch runs it.</figcaption>
       </figure>
     </div>
   </section>
@@ -263,9 +297,9 @@
       <div class="two mt reveal">
         <div class="prose">
           <h3>Linear axis and carriage</h3>
-          <p>The carriage is a 15 × 15 cm, 4.76 mm thick 6061 aluminum plate on four mounted linear ball bearings riding two steel rails. A timing belt, clamped under the plate, pulls it along the shelf from a stepper at the end of the rail, and a microswitch at the end of travel homes it.</p>
+          <p>The carriage is a 15 × 15 cm, 4.76 mm thick 6061 aluminum plate on four mounted linear ball bearings riding two steel rails. A timing belt, clamped under the plate, pulls it along the shelf from a NEMA 23 stepper at the end of the rail, and a microswitch at the end of travel homes it.</p>
           <h3 style="margin-top:1.5rem">Shoulder (RA1)</h3>
-          <p>A NEMA 17 drives a 12-tooth gear that turns a 60-tooth gear (5:1, 32 diametral pitch, both printed). The gear sits on a ¼ in stainless hex shaft running in ball bearings in a machined 6061 bracket, with printed adapters between the hex shaft and the round bearings. Link 1 is 12 cm of PETG-CF with a small arm that presses the homing switch at vertical.</p>
+          <p>A NEMA 17 drives a 12-tooth gear that turns a 60-tooth gear (5:1, 32 diametral pitch, both printed). The gear sits on a ¼ in stainless hex shaft running in ball bearings in a machined 6061 bracket, with printed adapters between the hex shaft and the round bearings. Link 1 is 12 cm of PETG-CF, with a small arm that trips the shoulder's microswitch when the link stands vertical.</p>
         </div>
         <figure class="shot">
           <div class="frame pad"><img src="/images/robot/carriage-exploded.jpg" alt="Exploded render of the carriage: an aluminum base plate above four mounted linear bearings and a belt clamp, with its screws" width="1100" height="905" loading="lazy" decoding="async"></div>
@@ -320,9 +354,11 @@
     <div class="wrap two reveal">
       <div class="prose">
         <h2 id="h-files">Files</h2>
-        <p>The final design review covers every subsystem, the circuit diagrams and the parts list. The CAD is the full robot as we built it, including the redesigned linear axis, in SolidWorks.</p>
+        <p>The final design review covers every subsystem, the team's circuit diagrams and the parts list. The CAD is the full robot as built, including the redesigned linear axis, in SolidWorks. The two Arduino sketches are the code from competition day.</p>
       </div>
       <ul class="dl-list" aria-label="Project files">
+        <li><a href="/downloads/jd6-robot-autonomous-run.ino" download><span class="dl-name">Autonomous run code</span><span class="dl-meta">Arduino sketch, 27 KB</span></a></li>
+        <li><a href="/downloads/jd6-robot-manual-control.ino" download><span class="dl-name">Manual control code</span><span class="dl-meta">Arduino sketch, 12 KB</span></a></li>
         <li><a href="/downloads/jd6-robot-final-design-review.pdf" download><span class="dl-name">Final design review</span><span class="dl-meta">PDF, 11.5 MB</span></a></li>
         <li><a href="/downloads/jd6-robot-arm-final-assembly-cad.zip" download><span class="dl-name">Final assembly CAD, SolidWorks</span><span class="dl-meta">ZIP, 95 MB</span></a></li>
       </ul>
@@ -341,7 +377,7 @@
 <footer class="contact" id="contact">
   <div class="wrap">
     <h2>Get in touch</h2>
-    <p class="lede">If you have a question about this project or a good North Carolina trail to recommend, I'd love to hear from you.</p>
+    <p class="lede">Questions about this project, or a good North Carolina trail to recommend? Send them over.</p>
     <p class="email-row"><a class="email" id="email" href="mailto:prabhtejsahni@gmail.com">prabhtejsahni@gmail.com</a><button class="mini" type="button" id="copyEmail">Copy</button></p>
     <p class="social">
       <a href="https://linkedin.com/in/pssahni" target="_blank" rel="noopener">LinkedIn</a>

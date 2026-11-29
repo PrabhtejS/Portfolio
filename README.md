@@ -20,13 +20,16 @@ public/
     site.js          Shared behavior: stat count-up and highlights, scroll reveals, the Projects menu in the top bar,
                      the Lilly carousel animation and the CFD viewer
   404.html           Shown for any missing page
-  favicon.svg        Browser tab icon
+  favicon.svg        Browser tab icon: white PS on the dark rounded square, drawn as outlines so it looks the same everywhere
+  favicon.ico        Same icon as a 32 px fallback for browsers that skip SVG icons
+  apple-touch-icon.png   180 px icon for iPhone and iPad home screens
   robots.txt         Lets search engines index the site
   images/
     headshot.jpg             Portrait in the hero (800 x 1000, studio headshot)
     robot-competition.jpg    Older robot still (no longer used on the site)
-    robot/                   Robot photo cropped to the arm, plus controller and exploded renders from the FDR
-    research/                Humidity sensor poster and figures cropped from it
+    robot/                   Robot photo cropped to the arm, the joystick controller exploded view, and exploded renders from the FDR
+    research/                Humidity sensor: the DIW printer (also the home card image), printing and droplet photos from the poster deck,
+                             the poster itself and its results panel, and four figures cropped from the open-access Polymer paper (CC BY-NC 4.0)
     cfd/                     ANSYS Fluent renders from the stenosis case and data files (card-jet.jpg is the carousel card crop)
     lilly/                   Eli Lilly project: logo, team photo, enclosure render, exploded carousel
     notebook/                CAD, FEA, hand-calc and drawing images taken from the coursework e-portfolio PDFs
@@ -56,6 +59,9 @@ The project write-ups link to these files. Each zip has its own README inside. `
 | `public/downloads/lilly-inspect-carousel-cad.zip` | 18 MB | SolidWorks carousel sub-assembly |
 | `public/downloads/lilly-inspect-full-assembly-cad.zip` | 32 MB | SolidWorks full machine, carousel and enclosure |
 | `public/downloads/stenosis-cfd-model-files.zip` | 1.5 MB | Artery geometry (STEP, IGES, SolidWorks), Fluent Meshing workflow, inlet waveform, Fluent result renders |
+| `public/downloads/humidity-sensor-poster.pdf` | 0.5 MB | Undergraduate research poster, 3D Printing of Fully Integrated Humidity Sensor |
+| `public/downloads/jd6-robot-autonomous-run.ino` | 27 KB | Arduino sketch for the robot's autonomous run (header comment added; code as run on competition day) |
+| `public/downloads/jd6-robot-manual-control.ino` | 12 KB | Arduino sketch for joystick control and position snapshots (header comment added) |
 | `public/downloads/jd6-robot-final-design-review.pdf` | 11.5 MB | Junior Design robot final design review (FDR), 135 slides |
 | `public/downloads/jd6-robot-arm-final-assembly-cad.zip` | 95 MB | SolidWorks final assembly of the robot as built, with the redesigned linear axis |
 
