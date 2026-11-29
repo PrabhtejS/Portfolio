@@ -13,7 +13,7 @@ public/
     arterial-flow.html     Arterial flow (CFD) study
     humidity-sensor.html   Undergraduate research: DIW-printed humidity sensor, with the poster
     meniscal-root.html     Meniscal root repair FE model (in progress)
-    robot.html             First-place Junior Design robot: controls, wiring diagram, mechanism, calculations
+    robot.html             Pick and Place Robotic Arm (Junior Design, first place): controls, wiring diagram, code, mechanism, calculations
     design-notebook.html   Nine coursework design problems
   assets/
     site.css         All styles, shared by every page
