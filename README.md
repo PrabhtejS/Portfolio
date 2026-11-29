@@ -11,8 +11,9 @@ public/
   work/              One page per project; Vercel's clean URLs serve work/lilly.html at /work/lilly
     lilly.html             Syringe inspection carousel for Eli Lilly
     arterial-flow.html     Arterial flow (CFD) study
+    humidity-sensor.html   Undergraduate research: DIW-printed humidity sensor, with the poster
     meniscal-root.html     Meniscal root repair FE model (in progress)
-    robot.html             First-place Junior Design robot
+    robot.html             First-place Junior Design robot: controls, wiring diagram, mechanism, calculations
     design-notebook.html   Nine coursework design problems
   assets/
     site.css         All styles, shared by every page
@@ -22,8 +23,10 @@ public/
   favicon.svg        Browser tab icon
   robots.txt         Lets search engines index the site
   images/
-    headshot.jpg             Portrait in the hero (640 x 800, from LinkedIn)
-    robot-competition.jpg    Still from the pick-and-place robot's autonomous-run video
+    headshot.jpg             Portrait in the hero (800 x 1000, studio headshot)
+    robot-competition.jpg    Older robot still (no longer used on the site)
+    robot/                   Robot photo cropped to the arm, plus controller and exploded renders from the FDR
+    research/                Humidity sensor poster and figures cropped from it
     cfd/                     ANSYS Fluent renders from the stenosis case and data files (card-jet.jpg is the carousel card crop)
     lilly/                   Eli Lilly project: logo, team photo, enclosure render, exploded carousel
     notebook/                CAD, FEA, hand-calc and drawing images taken from the coursework e-portfolio PDFs
@@ -53,6 +56,10 @@ The project write-ups link to these files. Each zip has its own README inside. `
 | `public/downloads/lilly-inspect-carousel-cad.zip` | 18 MB | SolidWorks carousel sub-assembly |
 | `public/downloads/lilly-inspect-full-assembly-cad.zip` | 32 MB | SolidWorks full machine, carousel and enclosure |
 | `public/downloads/stenosis-cfd-model-files.zip` | 1.5 MB | Artery geometry (STEP, IGES, SolidWorks), Fluent Meshing workflow, inlet waveform, Fluent result renders |
+| `public/downloads/jd6-robot-final-design-review.pdf` | 11.5 MB | Junior Design robot final design review (FDR), 135 slides |
+| `public/downloads/jd6-robot-arm-final-assembly-cad.zip` | 95 MB | SolidWorks final assembly of the robot as built, with the redesigned linear axis |
+
+The robot CAD zip is close to GitHub's 100 MB per-file limit. If GitHub ever refuses it, attach it to a GitHub release instead and point the robot page's link at the release download.
 
 GitHub's browser upload stops at 25 MB per file, so upload `lilly-inspect-full-assembly-cad.zip` with GitHub Desktop (it handles files up to 100 MB). If a download is missing, its button shows the 404 page.
 

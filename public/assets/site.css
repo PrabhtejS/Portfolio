@@ -6,13 +6,14 @@
    Motion: figures count up and get highlighted once, sections settle in as they scroll into view,
    and the project rail revolves until someone takes control of it. All of it is off for reduced motion. */
 :root{
-  --paper:#F4F6F9; --white:#FFFFFF; --ink:#141A26; --ink-2:#4B5566;
-  --accent:#1F43C8; --accent-dark:#17339E; --accent-bright:#5C7CFF; --rule:#D5DBE4;
-  --plate:#E8ECF2; --accent-soft:rgba(31,67,200,.09); --grid:rgba(20,26,38,.05);
-  --hl:rgba(92,124,255,.26);
+  /* dimmed porcelain: the page and its cards sit a few steps below white to cut glare */
+  --paper:#E3E7ED; --white:#F1F3F7; --ink:#141A26; --ink-2:#465061;
+  --accent:#1F43C8; --accent-dark:#17339E; --accent-bright:#5C7CFF; --rule:#C6CDD8;
+  --plate:#D8DDE5; --accent-soft:rgba(31,67,200,.10); --grid:rgba(20,26,38,.055);
+  --hl:rgba(92,124,255,.28);
   --bw-black:#16191A;
   /* names used inside the engineering drawings */
-  --bg:var(--paper); --surface:var(--white); --surface-2:var(--plate); --fg:var(--ink); --muted:var(--ink-2); --line:var(--rule); --render-bg:#FFFFFF;
+  --bg:var(--paper); --surface:var(--white); --surface-2:var(--plate); --fg:var(--ink); --muted:var(--ink-2); --line:var(--rule); --render-bg:var(--white);
   --f-sans:"Archivo","Segoe UI",system-ui,-apple-system,sans-serif;
   --maxw:1120px; --measure:68ch; --gut:16px;
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -123,7 +124,9 @@ section.block{padding-block:5rem;border-top:1px solid var(--rule)}
 .plist > li{max-width:none;min-width:0}
 
 .pcard{position:relative;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);background:var(--white);border:1px solid var(--rule);border-radius:10px;overflow:hidden;color:var(--ink)}
-.pc-vis{position:relative;min-height:17rem;overflow:hidden;background:var(--white);border-right:1px solid var(--rule)}
+.pc-vis{position:relative;min-height:17rem;overflow:hidden;background:var(--white);border-right:1px solid var(--rule);isolation:isolate}
+/* white-background renders blend into the toned surface instead of showing as white boxes */
+.pc-vis.contain img,.pc-vis img.mul,.nb-img img,.frame img,.compare img,.stage img{mix-blend-mode:multiply}
 .pc-vis img,.pc-vis svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pc-vis.contain img{object-fit:contain;padding:1.1rem}
 .pc-vis svg{padding:.9rem}
@@ -216,6 +219,33 @@ section.block{padding-block:5rem;border-top:1px solid var(--rule)}
 .chart figcaption{font-size:.875rem;color:var(--ink-2);margin-top:.75rem}
 .charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
 
+/* wiring diagram and flowchart, drawn in SVG */
+.wd{margin:0;background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1.1rem}
+.wd svg{display:block;width:100%;height:auto}
+.wd text{font-family:var(--f-sans);font-size:12px;font-weight:600;fill:var(--ink)}
+.wd .sub{font-size:10.5px;font-weight:500;fill:var(--ink-2);font-stretch:94%}
+.wd .gt{font-size:10px;font-weight:700;letter-spacing:.08em;fill:var(--ink-2);font-stretch:90%}
+.wd .lbl{font-size:10.5px;font-weight:650;fill:var(--accent);font-stretch:92%}
+.wd .plbl{font-size:10.5px;font-weight:650;fill:var(--ink-2);font-stretch:92%}
+.wd .box{fill:var(--white);stroke:var(--ink);stroke-width:1.2}
+.wd .core{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+.wd .end{fill:var(--plate);stroke:var(--ink);stroke-width:1.2}
+.wd .grp{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:3 4;opacity:.6}
+.wd .sig{fill:none;stroke:var(--accent);stroke-width:1.6}
+.wd .pwr{fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:7 4}
+.wd .dat{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:2 3}
+.wd .flow{fill:none;stroke:var(--ink);stroke-width:1.4}
+.wd figcaption{font-size:.875rem;color:var(--ink-2);margin-top:.75rem}
+.wd-key{list-style:none;margin:.75rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;font-size:.8125rem;color:var(--ink-2)}
+.wd-key li{display:flex;align-items:center;gap:.45rem;max-width:none}
+.wd-key svg{width:28px;height:8px;flex-shrink:0}
+.photo.land img{aspect-ratio:5/4;object-position:50% 50%}
+/* on phones the diagrams keep a readable size and scroll sideways inside their box */
+@media (max-width:700px){
+  .wd{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .wd > svg{width:640px;max-width:none}
+}
+
 /* video links */
 .vids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
 .vid{display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;background:var(--white);border:1px solid var(--rule);border-radius:10px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .35s var(--ease)}
@@ -247,8 +277,12 @@ section.block{padding-block:5rem;border-top:1px solid var(--rule)}
 .files a{font-weight:600}
 .svgt{font-family:var(--f-sans);font-stretch:88%;font-size:10px;font-weight:500;fill:var(--ink-2)}
 .svgw{font-family:var(--f-sans);font-stretch:95%;font-size:10.5px;font-weight:500;fill:var(--ink-2)}
-.shot{margin:0}
-.shot img{width:100%;height:auto;border-radius:8px;border:1px solid var(--rule);background:var(--white)}
+.shot{margin:0;min-width:0}
+.frame{background:var(--white);border:1px solid var(--rule);border-radius:8px;overflow:hidden;isolation:isolate}
+.frame img{width:100%;height:auto;display:block}
+.frame.pad{padding:.75rem}
+a.frame{display:block;transition:border-color .2s}
+a.frame:hover{border-color:var(--ink)}
 .shot figcaption{font-size:.875rem;color:var(--ink-2);margin-top:.55rem}
 
 /* sponsor line */
@@ -276,7 +310,8 @@ section.block{padding-block:5rem;border-top:1px solid var(--rule)}
 .gallery figure{margin:0;min-width:0}
 .gallery img{width:100%;height:auto;border-radius:6px}
 .g-photo img{aspect-ratio:4/3;object-fit:cover}
-.g-render img{aspect-ratio:4/3;object-fit:contain;background:var(--white);border:1px solid var(--rule);padding:.6rem}
+.g-render .frame{padding:.6rem}
+.g-render .frame img{aspect-ratio:4/3;object-fit:contain;border-radius:0}
 .gallery figcaption{font-size:.84rem;color:var(--ink-2);margin-top:.5rem}
 
 /* carousel figure: top view plus the camera's view */
@@ -320,14 +355,15 @@ section.block{padding-block:5rem;border-top:1px solid var(--rule)}
 /* CFD comparison and viewer */
 .compare{display:grid;gap:.75rem}
 .compare .cmp-l{font-size:.8125rem;color:var(--ink-2);margin-bottom:.25rem}
-.compare img,.stage img{width:100%;height:auto;border:1px solid var(--rule);border-radius:4px;background:var(--render-bg)}
+.compare img{width:100%;height:auto;border:1px solid var(--rule);border-radius:4px}
+.stage img{width:100%;height:auto}
 .viewer-bar{display:flex;flex-wrap:wrap;gap:.5rem .75rem}
 .seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:8px;background:var(--plate)}
 .seg button{font:inherit;font-size:.875rem;font-weight:500;padding:.35rem .8rem;border:0;border-radius:6px;background:transparent;color:var(--ink-2);cursor:pointer}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-selected="true"]{background:var(--white);color:var(--ink);box-shadow:0 0 0 1px var(--rule)}
 .render{margin:1rem 0 0;min-width:0}
-.stage{display:grid}
+.stage{display:grid;background:var(--white);border:1px solid var(--rule);border-radius:4px;overflow:hidden;isolation:isolate}
 .stage img{grid-area:1 / 1;opacity:0;transition:opacity .4s ease}
 .stage img.on{opacity:1}
 .render figcaption{font-size:.875rem;color:var(--ink-2);margin-top:.6rem}
@@ -378,7 +414,7 @@ td .d.up{color:var(--accent)}
 .nb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:1.25rem}
 .nb-card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--rule);border-radius:10px;overflow:hidden;min-width:0}
 .nb-card:target{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.nb-img{display:block;position:relative;aspect-ratio:4/3;border-bottom:1px solid var(--rule);background:var(--white);overflow:hidden}
+.nb-img{display:block;position:relative;aspect-ratio:4/3;border-bottom:1px solid var(--rule);background:var(--white);overflow:hidden;isolation:isolate}
 .nb-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:.75rem;transition:transform .6s var(--ease)}
 .nb-img:hover img{transform:scale(1.03)}
 .nb-img.pair{display:grid;grid-template-columns:1fr 1fr}
