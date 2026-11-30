@@ -12,7 +12,8 @@ public/
     lilly.html             Syringe inspection carousel for Eli Lilly
     arterial-flow.html     Arterial flow (CFD) study
     humidity-sensor.html   Undergraduate research: DIW-printed humidity sensor, with the poster
-    meniscal-root.html     Meniscal root repair FE model (in progress)
+    meniscal-root.html     Meniscal root repair FE study (Orthopedic Biomechanics final project): results, Ansys plots,
+                           model, the nine cases, how it was solved, discussion, limits, files and references
     robot.html             Pick and Place Robotic Arm (Junior Design, first place): controls, wiring diagram, code, mechanism, calculations
     design-notebook.html   Nine coursework design problems
   assets/
@@ -31,6 +32,8 @@ public/
     research/                Humidity sensor: the DIW printer (also the home card image), printing and droplet photos from the poster deck,
                              the poster itself and its results panel, and four figures cropped from the open-access Polymer paper (CC BY-NC 4.0)
     cfd/                     ANSYS Fluent renders from the stenosis case and data files (card-jet.jpg is the carousel card crop)
+    meniscus/                Ansys Mechanical exports for the meniscal root study: setup views, contact pressure and hoop stress
+                             on fixed scales, intact vs. tear, repair deformation, and the home card image
     lilly/                   Eli Lilly project: logo, team photo, enclosure render, exploded carousel
     notebook/                CAD, FEA, hand-calc and drawing images taken from the coursework e-portfolio PDFs
     life/                    Photos for About, Experience and Outside engineering
@@ -60,6 +63,10 @@ The project write-ups link to these files. Each zip has its own README inside. `
 | `public/downloads/lilly-inspect-full-assembly-cad.zip` | 32 MB | SolidWorks full machine, carousel and enclosure |
 | `public/downloads/stenosis-cfd-model-files.zip` | 1.5 MB | Artery geometry (STEP, IGES, SolidWorks), Fluent Meshing workflow, inlet waveform, Fluent result renders |
 | `public/downloads/humidity-sensor-poster.pdf` | 0.5 MB | Undergraduate research poster, 3D Printing of Fully Integrated Humidity Sensor |
+| `public/downloads/mmprt-fe-final-presentation.pdf` | 2.3 MB | Meniscal root study final presentation, 24 slides (printed from the Slides deck) |
+| `public/downloads/mmprt-project-proposal.pdf` | 94 KB | Meniscal root study proposal (MEGR 4271) |
+| `public/downloads/mmprt-fe-model-files.zip` | 26.6 MB | STEP geometry, Ansys input decks for all nine cases, materials, results CSV, every exported plot, Mechanical scripts |
+| `public/downloads/mmprt-ansys-workbench-project.zip` | 14 MB | Ansys Workbench 2026 R1 Student project, solver result files removed |
 | `public/downloads/jd6-robot-autonomous-run.ino` | 27 KB | Arduino sketch for the robot's autonomous run (header comment added; code as run on competition day) |
 | `public/downloads/jd6-robot-manual-control.ino` | 12 KB | Arduino sketch for joystick control and position snapshots (header comment added) |
 | `public/downloads/jd6-robot-final-design-review.pdf` | 11.5 MB | Junior Design robot final design review (FDR), 135 slides |

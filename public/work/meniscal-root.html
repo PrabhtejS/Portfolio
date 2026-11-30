@@ -11,11 +11,11 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.prabhtejsahni.com/work/meniscal-root">
 <meta property="og:title" content="Meniscal Root Repair Model | Prabhtej Singh Sahni">
-<meta property="og:description" content="A finite element knee model, in progress, to rank which tibial tunnel placement errors change cartilage loading most after a meniscal root repair.">
+<meta property="og:description" content="A finite element study in Ansys of how tibial tunnel placement changes knee loading after a medial meniscus posterior root repair. A 5 mm posterior or medial miss raised peak cartilage pressure past an untreated tear.">
 <meta property="og:image" content="https://www.prabhtejsahni.com/images/headshot.jpg">
 <meta name="twitter:card" content="summary">
 <title>Meniscal Root Repair Model | Prabhtej Singh Sahni</title>
-<meta name="description" content="A finite element knee model, in progress, to rank which tibial tunnel placement errors change cartilage loading most after a meniscal root repair.">
+<meta name="description" content="A finite element study in Ansys of how tibial tunnel placement changes knee loading after a medial meniscus posterior root repair. A 5 mm posterior or medial miss raised peak cartilage pressure past an untreated tear.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
@@ -58,98 +58,544 @@
   <header class="cp-hero">
     <div class="wrap">
       <a class="crumb" href="/#projects"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>All Projects</a>
-      <p class="credit cp-kicker">Orthopedic biomechanics coursework, study in progress</p>
-      <h1>How Tunnel Placement Changes Loading After a Meniscal Root Repair</h1>
-      <p class="cp-lede">In an orthopedic biomechanics course, a teammate and I are building a finite element model to study how tibial tunnel placement changes loading after a meniscal root repair. We're comparing an intact knee, a root tear and several repair positions. The model is in development, so there are no results here yet.</p>
+      <p class="credit cp-kicker">Final project for Orthopedic Biomechanics (MEGR 4271) at UNC Charlotte, with Josh Ladd</p>
+      <h1>A 5&nbsp;mm Tunnel Miss Raised Peak Cartilage Pressure 62%, More Than the Tear Itself</h1>
+      <p class="cp-lede">Josh Ladd and I built a finite element model of the knee's medial compartment in Ansys to test how much a misplaced tibial tunnel changes loading after a medial meniscus posterior root repair. Across nine cases (intact, untreated tear, anatomic repair, and tunnels 2 or 5&nbsp;mm off in three directions), the direction of the miss mattered more than its size. Anterior misses behaved like the anatomic repair. Misses of 5&nbsp;mm posteriorly or medially pushed peak cartilage pressure past the untreated tear.</p>
       <dl class="cp-meta">
-        <div><dt>My role</dt><dd>Building the finite element model with a teammate</dd></div>
+        <div><dt>My role</dt><dd>Set up and ran the Ansys cases, pulled the results and co-presented the study</dd></div>
         <div><dt>When</dt><dd>Aug 2026 – present</dd></div>
-        <div><dt>Course</dt><dd>Orthopedic Biomechanics</dd></div>
-        <div><dt>Tools</dt><dd>SpaceClaim for geometry, finite element analysis for loading</dd></div>
-        <div><dt>Status</dt><dd>Model in development</dd></div>
+        <div><dt>Course</dt><dd>Orthopedic Biomechanics (MEGR 4271), UNC Charlotte</dd></div>
+        <div><dt>Tools</dt><dd>Ansys Workbench and Mechanical 2026 R1 (Student)</dd></div>
+        <div><dt>Status</dt><dd>7 of 9 cases reported; the 2&nbsp;mm posterior and medial results are still being pulled from Ansys</dd></div>
       </dl>
-      <ul class="cp-stats" aria-label="Study design at a glance">
-        <li><span class="stat-n hl-n"><span data-count="7">7</span></span><span class="stat-l">tunnel positions compared, from anatomic to 5 mm off</span></li>
-        <li><span class="stat-n hl-n"><span data-count="500">500</span><small>N</small></span><span class="stat-l">axial load at full extension</span></li>
-        <li><span class="stat-n hl-n"><span data-count="45">45</span><small>N/mm</small></span><span class="stat-l">repair stiffness, modeled as tension-only springs</span></li>
-        <li><span class="stat-n hl-n"><span data-count="3">3</span></span><span class="stat-l">mesh levels in the convergence study</span></li>
+      <ul class="cp-stats" aria-label="Results at a glance">
+        <li><span class="stat-n hl-n">+<span data-count="62">62</span><small>%</small></span><span class="stat-l">peak cartilage pressure with the tunnel 5&nbsp;mm posterior, against +32% for an anatomic repair</span></li>
+        <li><span class="stat-n hl-n">+<span data-count="49">49</span><small>%</small></span><span class="stat-l">peak pressure from the untreated tear, which the 5&nbsp;mm posterior and medial misses went past</span></li>
+        <li><span class="stat-n hl-n"><span data-count="9">9</span></span><span class="stat-l">cases in Ansys: intact, tear, anatomic repair and six misplaced tunnels</span></li>
+        <li><span class="stat-n hl-n">24–<span data-count="30">30</span><small>N</small></span><span class="stat-l">repair tension in every placement, so the tunnel moved cartilage loading far more than suture load</span></li>
       </ul>
+      <nav class="jump cp-jump" aria-label="On this page"><span class="lbl">On this page</span><a href="#results">Results</a><a href="#ansys">In Ansys</a><a href="#background">Background</a><a href="#question">Question</a><a href="#model">The Model</a><a href="#cases">Nine Cases</a><a href="#solving">Getting It to Solve</a><a href="#discussion">Why Direction Matters</a><a href="#limits">Limits and Next Steps</a><a href="#files">Files and References</a></nav>
     </div>
   </header>
 
-  <section class="cp-sec" id="question" aria-labelledby="h-question">
-    <div class="wrap two reveal">
-      <div class="prose">
-        <h2 id="h-question">The Question</h2>
-        <p>The posterior root anchors the medial meniscus to the tibia, which lets the meniscus carry load as circumferential hoop stress. When the root tears, Allaire et al. measured a 25% rise in peak contact pressure, about the same as removing the meniscus entirely.</p>
-        <p>In a transtibial pull-out repair, the surgeon drills a tunnel and pulls the root back to its footprint. LaPrade et al. found a repair 5 mm posteromedial had 44% less contact area than intact. Steineman et al. found posterior errors changed mechanics most and anterior errors raised repair tension. A 2026 cadaveric gait study saw little difference for a 10 mm medial shift.</p>
-        <p>So the question is which direction of error matters most, and by how much.</p>
-      </div>
-      <figure class="fig">
-        <svg viewBox="0 0 360 230" role="img" aria-label="Tibial plateau from above with the medial meniscus. Candidate tunnel exits are marked 2 and 5 mm anterior, posterior and medial of the anatomic root footprint.">
-          <ellipse cx="120" cy="112" rx="84" ry="92" fill="var(--surface-2)" stroke="var(--muted)"/>
-          <ellipse cx="256" cy="112" rx="72" ry="82" fill="var(--surface-2)" stroke="var(--muted)"/>
-          <path d="M60 60 C40 100 46 160 96 190 C130 205 160 196 176 176" fill="none" stroke="var(--fg)" stroke-width="12" stroke-linecap="round" opacity=".3"/>
-          <path d="M60 60 C80 34 140 30 166 56" fill="none" stroke="var(--fg)" stroke-width="12" stroke-linecap="round" opacity=".3"/>
-          <g stroke="var(--fg)" stroke-width="1.2" fill="none">
-            <circle cx="186" cy="186" r="6" stroke="var(--accent)" stroke-width="2"/>
-            <circle cx="186" cy="170" r="3.5"/><circle cx="186" cy="150" r="3.5"/><circle cx="186" cy="200" r="3.5"/><circle cx="186" cy="220" r="3.5"/><circle cx="170" cy="186" r="3.5"/><circle cx="150" cy="186" r="3.5"/>
-          </g>
-          <g font-family="Archivo,sans-serif" font-size="10" fill="var(--muted)">
-            <text x="96" y="116" fill="var(--fg)">MEDIAL</text><text x="234" y="116" fill="var(--fg)">LATERAL</text>
-            <text x="196" y="153">ant +5</text><text x="196" y="173">ant +2</text><text x="196" y="190" fill="var(--accent)">anatomic</text><text x="196" y="204">post −2</text><text x="196" y="224">post −5</text>
-            <text x="108" y="214">med 2 / 5</text><text x="18" y="20">medial meniscus</text>
-          </g>
-        </svg>
-        <figcaption>Candidate tunnel exits around the posterior root footprint (schematic, offsets in mm).</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="cp-sec" id="cases" aria-labelledby="h-cases">
+  <!-- ===== Results ===== -->
+  <section class="cp-sec" id="results" aria-labelledby="h-results">
     <div class="wrap">
-      <div class="two reveal">
-        <div class="prose">
-          <h2 id="h-cases">Hypothesis</h2>
-          <p>Posterior placement errors will raise peak medial cartilage pressure and shrink contact area the most. Anterior errors will keep cartilage loading close to intact but put more tension on the repair.</p>
-          <p>The goal is to rank which directions are most sensitive, not to set a clinical tolerance from one model.</p>
-        </div>
-        <div class="prose">
-          <h3>What We'll Compare in Each Case</h3>
-          <ul class="ticks">
-            <li>Peak contact pressure on the medial cartilage</li>
-            <li>Medial contact area</li>
-            <li>Tension carried by the repair</li>
-          </ul>
-        </div>
+      <div class="prose reveal" style="max-width:72ch">
+        <h2 id="h-results">What the Model Shows</h2>
+        <ul>
+          <li><b>The tear behaves like a tear.</b> Leaving the posterior root torn raised peak tibial cartilage pressure 49% and cut the meniscus's share of the 500&nbsp;N load from 81% to 23%. The meniscus slid outward almost a millimeter more (0.23 to 1.15&nbsp;mm). Cadaver studies show the same pattern.</li>
+          <li><b>An anatomic repair helps, but doesn't get all the way back.</b> Peak pressure was still 32% above intact and the meniscus carried 63% of the load, because a 24&nbsp;N/mm suture repair is far softer than the 2000&nbsp;N/mm native root.</li>
+          <li><b>Anterior misses barely mattered.</b> Tunnels 2 or 5&nbsp;mm anterior gave +29% and +30%, the same 63% load share and the same extrusion as the anatomic repair.</li>
+          <li><b>Posterior and medial misses did.</b> At 5&nbsp;mm, peak pressure rose <mark class="hl">62% (posterior) and 58% (medial)</mark>, higher than leaving the tear alone, and the meniscus carried only 47% and 48% of the load. Peak hoop stress went up 75% and 82%.</li>
+          <li><b>Repair tension hardly moved.</b> It stayed between 24 and 30&nbsp;N in every repair. The 5&nbsp;mm anterior tunnel loaded the suture only 1% more than anatomic, and the posterior miss lowered it to 24.1&nbsp;N because the horn slid out instead of pulling on the suture.</li>
+        </ul>
       </div>
-      <div class="table-scroll reveal" style="margin-top:1.75rem">
-        <table>
-          <thead><tr><th>Case</th><th>Tunnel exit</th><th>What it shows</th></tr></thead>
+
+      <div class="charts mt reveal">
+        <figure class="chart">
+          <svg viewBox="0 0 340 178" role="img" aria-labelledby="chPP">
+            <title id="chPP">Peak tibial cartilage pressure by case: intact 3.70 MPa, untreated tear 5.50, anatomic repair 4.88, 2 mm anterior 4.79, 5 mm anterior 4.81, 5 mm posterior 5.98 and 5 mm medial 5.86 MPa. The 5 mm posterior and medial cases are above the tear.</title>
+            <text class="ttl" x="0" y="10">Peak cartilage pressure (MPa)</text>
+            <g class="gl"><line x1="36" y1="110" x2="330" y2="110"/><line x1="36" y1="70" x2="330" y2="70"/><line x1="36" y1="30" x2="330" y2="30"/></g>
+            <g text-anchor="end"><text x="30" y="153.5">0</text><text x="30" y="113.5">2</text><text x="30" y="73.5">4</text><text x="30" y="33.5">6</text></g>
+            <g fill="var(--accent)">
+              <g><title>Intact: 3.70 MPa</title><rect x="36" y="20" width="42" height="130" fill="transparent"/><path d="M45 150 V80 Q45 76 49 76 H65 Q69 76 69 80 V150 Z"/></g>
+              <g><title>Untreated tear: 5.50 MPa, +49% vs intact</title><rect x="78" y="20" width="42" height="130" fill="transparent"/><path d="M87 150 V43.94 Q87 39.94 91 39.94 H107 Q111 39.94 111 43.94 V150 Z"/></g>
+              <g><title>Anatomic repair: 4.88 MPa, +32% vs intact</title><rect x="120" y="20" width="42" height="130" fill="transparent"/><path d="M129 150 V56.46 Q129 52.46 133 52.46 H149 Q153 52.46 153 56.46 V150 Z"/></g>
+              <g><title>2 mm anterior: 4.79 MPa, +29% vs intact</title><rect x="162" y="20" width="42" height="130" fill="transparent"/><path d="M171 150 V58.24 Q171 54.24 175 54.24 H191 Q195 54.24 195 58.24 V150 Z"/></g>
+              <g><title>5 mm anterior: 4.81 MPa, +30% vs intact</title><rect x="204" y="20" width="42" height="130" fill="transparent"/><path d="M213 150 V57.74 Q213 53.74 217 53.74 H233 Q237 53.74 237 57.74 V150 Z"/></g>
+              <g><title>5 mm posterior: 5.98 MPa, +62% vs intact</title><rect x="246" y="20" width="42" height="130" fill="transparent"/><path d="M255 150 V34.38 Q255 30.38 259 30.38 H275 Q279 30.38 279 34.38 V150 Z"/></g>
+              <g><title>5 mm medial: 5.86 MPa, +58% vs intact</title><rect x="288" y="20" width="42" height="130" fill="transparent"/><path d="M297 150 V36.88 Q297 32.88 301 32.88 H317 Q321 32.88 321 36.88 V150 Z"/></g>
+            </g>
+            <line class="ref" x1="36" y1="39.94" x2="330" y2="39.94"/>
+            <text class="rl" x="38" y="51">tear level</text>
+            <line class="ax" x1="36" y1="150" x2="330" y2="150"/>
+            <g class="val" text-anchor="middle"><text x="57" y="71">3.70</text><text x="99" y="34.9">5.50</text><text x="141" y="47.5">4.88</text><text x="183" y="49.2">4.79</text><text x="225" y="48.7">4.81</text><text x="267" y="25.4">5.98</text><text x="309" y="27.9">5.86</text></g>
+            <g text-anchor="middle"><text x="57" y="166">Intact</text><text x="99" y="166">Tear</text><text x="141" y="166">Anatomic</text><text x="183" y="166">Ant 2</text><text x="225" y="166">Ant 5</text><text x="267" y="166">Post 5</text><text x="309" y="166">Med 5</text></g>
+          </svg>
+        </figure>
+        <figure class="chart">
+          <svg viewBox="0 0 340 178" role="img" aria-labelledby="chML">
+            <title id="chML">Share of the 500 N load carried by the meniscus: intact 81%, untreated tear 23%, anatomic repair 63%, 2 mm anterior 63%, 5 mm anterior 63%, 5 mm posterior 47% and 5 mm medial 48%.</title>
+            <text class="ttl" x="0" y="10">Share of the 500&#8201;N load carried by the meniscus (%)</text>
+            <g class="gl"><line x1="36" y1="117.5" x2="330" y2="117.5"/><line x1="36" y1="85" x2="330" y2="85"/><line x1="36" y1="52.5" x2="330" y2="52.5"/><line x1="36" y1="20" x2="330" y2="20"/></g>
+            <g text-anchor="end"><text x="30" y="153.5">0</text><text x="30" y="121">25</text><text x="30" y="88.5">50</text><text x="30" y="56">75</text><text x="30" y="23.5">100</text></g>
+            <g fill="var(--accent)">
+              <g><title>Intact: 81% (406 N)</title><rect x="36" y="20" width="42" height="130" fill="transparent"/><path d="M45 150 V48.44 Q45 44.44 49 44.44 H65 Q69 44.44 69 48.44 V150 Z"/></g>
+              <g><title>Untreated tear: 23% (116 N)</title><rect x="78" y="20" width="42" height="130" fill="transparent"/><path d="M87 150 V123.84 Q87 119.84 91 119.84 H107 Q111 119.84 111 123.84 V150 Z"/></g>
+              <g><title>Anatomic repair: 63% (315 N)</title><rect x="120" y="20" width="42" height="130" fill="transparent"/><path d="M129 150 V72.1 Q129 68.1 133 68.1 H149 Q153 68.1 153 72.1 V150 Z"/></g>
+              <g><title>2 mm anterior: 63% (317 N)</title><rect x="162" y="20" width="42" height="130" fill="transparent"/><path d="M171 150 V71.58 Q171 67.58 175 67.58 H191 Q195 67.58 195 71.58 V150 Z"/></g>
+              <g><title>5 mm anterior: 63% (313 N)</title><rect x="204" y="20" width="42" height="130" fill="transparent"/><path d="M213 150 V72.62 Q213 68.62 217 68.62 H233 Q237 68.62 237 72.62 V150 Z"/></g>
+              <g><title>5 mm posterior: 47% (235 N)</title><rect x="246" y="20" width="42" height="130" fill="transparent"/><path d="M255 150 V93.03 Q255 89.03 259 89.03 H275 Q279 89.03 279 93.03 V150 Z"/></g>
+              <g><title>5 mm medial: 48% (242 N)</title><rect x="288" y="20" width="42" height="130" fill="transparent"/><path d="M297 150 V90.95 Q297 86.95 301 86.95 H317 Q321 86.95 321 90.95 V150 Z"/></g>
+            </g>
+            <line class="ax" x1="36" y1="150" x2="330" y2="150"/>
+            <g class="val" text-anchor="middle"><text x="57" y="39.4">81</text><text x="99" y="114.8">23</text><text x="141" y="63.1">63</text><text x="183" y="62.6">63</text><text x="225" y="63.6">63</text><text x="267" y="84">47</text><text x="309" y="81.9">48</text></g>
+            <g text-anchor="middle"><text x="57" y="166">Intact</text><text x="99" y="166">Tear</text><text x="141" y="166">Anatomic</text><text x="183" y="166">Ant 2</text><text x="225" y="166">Ant 5</text><text x="267" y="166">Post 5</text><text x="309" y="166">Med 5</text></g>
+          </svg>
+        </figure>
+      </div>
+      <p class="table-note reveal">Both charts: the seven solved cases at 500&nbsp;N, full extension. The dashed line marks the untreated tear's peak pressure. Hover a bar for its value; every value is also in the tables below.</p>
+
+      <h3 class="mt reveal">Every Case, Side by Side</h3>
+      <div class="table-scroll reveal" style="margin-top:.75rem">
+        <table class="stack">
+          <thead><tr><th>Case</th><th class="num">Peak cartilage pressure</th><th class="num">Total contact area</th><th class="num">Meniscus load share</th><th class="num">Peak hoop stress</th><th class="num">Root or repair force</th><th class="num">Extrusion</th><th class="num">Largest displacement</th></tr></thead>
           <tbody>
-            <tr><td><b>Intact</b></td><td>No tear, no tunnel</td><td>Baseline loading</td></tr>
-            <tr><td><b>Root tear</b></td><td>Torn and unrepaired</td><td>What the tear costs</td></tr>
-            <tr><td><b>Anatomic repair</b></td><td>At the root footprint</td><td>The target repair</td></tr>
-            <tr><td><b>Anterior error</b></td><td>2 and 5 mm anterior</td><td>Effect of placing the tunnel too far forward</td></tr>
-            <tr><td><b>Posterior error</b></td><td>2 and 5 mm posterior</td><td>Effect of placing the tunnel too far back</td></tr>
-            <tr><td><b>Medial error</b></td><td>2 and 5 mm medial</td><td>Effect of placing the tunnel too far toward the inside</td></tr>
+            <tr><td><b>Intact</b></td><td class="num">3.70 MPa</td><td class="num">790 mm²</td><td class="num">81%</td><td class="num">2.20 MPa</td><td class="num">41.9 N</td><td class="num">0.23 mm</td><td class="num">0.35 mm</td></tr>
+            <tr><td><b>Untreated tear</b></td><td class="num">5.50 MPa<span class="d up">+49%</span></td><td class="num">738 mm²<span class="d">−6.5%</span></td><td class="num">23%</td><td class="num">5.47 MPa<span class="d up">+148%</span></td><td class="num">4.6 N</td><td class="num">1.15 mm<span class="d up">+0.92</span></td><td class="num">5.84 mm</td></tr>
+            <tr><td><b>Anatomic repair</b></td><td class="num">4.88 MPa<span class="d">+32%</span></td><td class="num">805 mm²<span class="d">+1.9%</span></td><td class="num">63%</td><td class="num">3.09 MPa<span class="d">+40%</span></td><td class="num">29.6 N</td><td class="num">0.47 mm<span class="d">+0.23</span></td><td class="num">1.66 mm</td></tr>
+            <tr><td><b>2 mm anterior</b></td><td class="num">4.79 MPa<span class="d">+29%</span></td><td class="num">805 mm²<span class="d">+1.8%</span></td><td class="num">63%</td><td class="num">3.05 MPa<span class="d">+38%</span></td><td class="num">29.7 N</td><td class="num">0.46 mm<span class="d">+0.23</span></td><td class="num">1.60 mm</td></tr>
+            <tr><td><b>5 mm anterior</b></td><td class="num">4.81 MPa<span class="d">+30%</span></td><td class="num">804 mm²<span class="d">+1.8%</span></td><td class="num">63%</td><td class="num">3.10 MPa<span class="d">+40%</span></td><td class="num">29.9 N</td><td class="num">0.48 mm<span class="d">+0.24</span></td><td class="num">1.66 mm</td></tr>
+            <tr><td><b>2 mm posterior</b></td><td colspan="7">Solved; Ansys crashed while saving the results, so they're still being pulled</td></tr>
+            <tr><td><b>5 mm posterior</b></td><td class="num">5.98 MPa<span class="d up">+62%</span></td><td class="num">795 mm²<span class="d">+0.7%</span></td><td class="num">47%</td><td class="num">3.87 MPa<span class="d up">+75%</span></td><td class="num">24.1 N</td><td class="num">0.65 mm<span class="d up">+0.42</span></td><td class="num">3.18 mm</td></tr>
+            <tr><td><b>2 mm medial</b></td><td colspan="7">Solved; Ansys froze while saving the results, so they're still being pulled</td></tr>
+            <tr><td><b>5 mm medial</b></td><td class="num">5.86 MPa<span class="d up">+58%</span></td><td class="num">789 mm²<span class="d">−0.1%</span></td><td class="num">48%</td><td class="num">4.00 MPa<span class="d up">+82%</span></td><td class="num">26.9 N</td><td class="num">0.68 mm<span class="d up">+0.44</span></td><td class="num">2.89 mm</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="table-note">Changes are against the intact knee. Peak cartilage pressure is the highest contact pressure anywhere on the tibial cartilage, whether from the femur or the meniscus. Total contact area adds the femur-on-cartilage and meniscus-on-cartilage patches. Load share is the vertical force through the meniscus–cartilage contact over the 500&nbsp;N applied. Hoop stress is normal stress around the meniscus's C. Extrusion is the largest outward (radial) movement of the meniscus's outer rim. For the tear, the root force is the 1&nbsp;N/mm residual-tissue spring.</p>
+
+      <h3 class="mt reveal">Raw Outputs From Ansys</h3>
+      <div class="table-scroll reveal" style="margin-top:.75rem">
+        <table class="stack">
+          <thead><tr><th>Case</th><th class="num">Peak pressure, femur on cartilage</th><th class="num">Peak pressure, meniscus on cartilage</th><th class="num">Area, femur on cartilage</th><th class="num">Area, meniscus on cartilage</th><th class="num">Load through meniscus</th><th class="num">Hoop stress, max / min</th><th class="num">Stabilization energy</th></tr></thead>
+          <tbody>
+            <tr><td><b>Intact</b></td><td class="num">3.50 MPa</td><td class="num">3.70 MPa</td><td class="num">77.4 mm²</td><td class="num">712.5 mm²</td><td class="num">406.1 N</td><td class="num">2.20 / 0.05 MPa</td><td class="num">0.00005%</td></tr>
+            <tr><td><b>Untreated tear</b></td><td class="num">5.50 MPa</td><td class="num">2.52 MPa</td><td class="num">127.0 mm²</td><td class="num">611.2 mm²</td><td class="num">115.9 N</td><td class="num">5.47 / −1.78 MPa</td><td class="num">0.001%</td></tr>
+            <tr><td><b>Anatomic repair</b></td><td class="num">4.88 MPa</td><td class="num">3.23 MPa</td><td class="num">92.6 mm²</td><td class="num">712.3 mm²</td><td class="num">315.2 N</td><td class="num">3.09 / −0.28 MPa</td><td class="num">0.00008%</td></tr>
+            <tr><td><b>2 mm anterior</b></td><td class="num">4.79 MPa</td><td class="num">3.28 MPa</td><td class="num">92.5 mm²</td><td class="num">712.0 mm²</td><td class="num">317.1 N</td><td class="num">3.05 / −0.76 MPa</td><td class="num">0.00008%</td></tr>
+            <tr><td><b>5 mm anterior</b></td><td class="num">4.81 MPa</td><td class="num">3.92 MPa</td><td class="num">92.5 mm²</td><td class="num">711.8 mm²</td><td class="num">313.1 N</td><td class="num">3.10 / −0.94 MPa</td><td class="num">0.00008%</td></tr>
+            <tr><td><b>5 mm posterior</b></td><td class="num">5.98 MPa</td><td class="num">2.58 MPa</td><td class="num">105.7 mm²</td><td class="num">689.6 mm²</td><td class="num">234.5 N</td><td class="num">3.87 / −0.78 MPa</td><td class="num">0.001%</td></tr>
+            <tr><td><b>5 mm medial</b></td><td class="num">5.86 MPa</td><td class="num">4.96 MPa</td><td class="num">104.3 mm²</td><td class="num">684.9 mm²</td><td class="num">242.4 N</td><td class="num">4.00 / −1.86 MPa</td><td class="num">0.0005%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">As the meniscus unloads, the femur presses on more bare cartilage: the direct femur-on-cartilage patch grows from 77&nbsp;mm² intact to 93&nbsp;mm² with an anatomic repair, about 105&nbsp;mm² with a 5&nbsp;mm posterior or medial miss and 127&nbsp;mm² with the tear. Stabilization energy is shown as a share of strain energy. The full output set is in the results CSV under Files.</p>
     </div>
   </section>
 
-  <section class="cp-sec" id="build" aria-labelledby="h-build">
+  <!-- ===== In Ansys ===== -->
+  <section class="cp-sec" id="ansys" aria-labelledby="h-ansys">
     <div class="wrap">
-      <h2 id="h-build" class="reveal">Model Build</h2>
-      <ol class="steps stagger" style="margin-top:1.1rem">
-        <li><b>Geometry</b><span>Open Knee(s) specimen oks003: femur, tibia, cartilage, both menisci</span></li>
-        <li><b>Solids</b><span>STL to separate solid bodies in SpaceClaim, original coordinates kept</span></li>
-        <li><b>Materials</b><span>Rigid bone; cartilage E = 15 MPa, ν = 0.475; menisci 150 / 20 MPa transversely isotropic</span></li>
-        <li><b>Contact</b><span>Frictionless articulating pairs; bonded horn attachments</span></li>
-        <li><b>Mesh</b><span>Quadratic tets refined at cartilage and root; three-level convergence study</span></li>
-        <li><b>Load</b><span>Displacement preload to seat contact, then 500 N at 0° flexion</span></li>
-        <li><b>Repair</b><span>Tension-only springs at 45 N/mm placed in a local tibial coordinate system</span></li>
+      <div class="reveal">
+        <h2 id="h-ansys">The Results in Ansys</h2>
+        <p class="sec-intro" style="margin-top:.75rem">Plots straight from Ansys Mechanical. Where a set shares one color scale, the scale is drawn once above it, so the colors compare fairly from panel to panel.</p>
+      </div>
+
+      <h3 class="mt reveal">Cartilage Pressure Under Each Repair</h3>
+      <div class="fe-legend reveal"><span>Contact pressure</span><span>0</span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>6&nbsp;MPa</span><span>(0.6&nbsp;MPa per band)</span></div>
+      <div class="fe-grid g5 reveal">
+        <figure><img src="/images/meniscus/pressure-anatomic.jpg" alt="Ansys contact pressure on the tibial cartilage under the femur, anatomic repair, peaking at 4.88 MPa in the center of the patch" width="480" height="480" loading="lazy" decoding="async"><figcaption><b>Anatomic</b> · 4.88 MPa</figcaption></figure>
+        <figure><img src="/images/meniscus/pressure-ant2.jpg" alt="Ansys contact pressure on the tibial cartilage, 2 mm anterior tunnel, peaking at 4.79 MPa" width="480" height="480" loading="lazy" decoding="async"><figcaption><b>2 mm anterior</b> · 4.79 MPa</figcaption></figure>
+        <figure><img src="/images/meniscus/pressure-ant5.jpg" alt="Ansys contact pressure on the tibial cartilage, 5 mm anterior tunnel, peaking at 4.81 MPa" width="480" height="480" loading="lazy" decoding="async"><figcaption><b>5 mm anterior</b> · 4.81 MPa</figcaption></figure>
+        <figure><img src="/images/meniscus/pressure-post5.jpg" alt="Ansys contact pressure on the tibial cartilage, 5 mm posterior tunnel, with a red core reaching 5.98 MPa" width="480" height="480" loading="lazy" decoding="async"><figcaption><b>5 mm posterior</b> · 5.98 MPa</figcaption></figure>
+        <figure><img src="/images/meniscus/pressure-med5.jpg" alt="Ansys contact pressure on the tibial cartilage, 5 mm medial tunnel, with a red core reaching 5.86 MPa" width="480" height="480" loading="lazy" decoding="async"><figcaption><b>5 mm medial</b> · 5.86 MPa</figcaption></figure>
+      </div>
+      <p class="fe-note reveal">Pressure where the femur presses straight onto the tibial cartilage, inside the ring of the meniscus, seen from above. The anatomic repair and both anterior misses look almost identical, peaking just under 5&nbsp;MPa. The 5&nbsp;mm posterior and medial repairs grow a red core near 6&nbsp;MPa: with the meniscus slipping outward, more of the load goes straight through that central patch.</p>
+
+      <h3 class="mt reveal">Hoop Stress Under Three Repairs</h3>
+      <div class="fe-legend reveal"><span>Hoop stress</span><span>−2</span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>6&nbsp;MPa</span><span>(0.8&nbsp;MPa per band)</span></div>
+      <div class="fe-grid g3 reveal">
+        <figure><img src="/images/meniscus/hoop-anatomic.jpg" alt="Ansys hoop stress in the meniscus, top view, anatomic repair, with a band along the inner edge peaking at 3.09 MPa" width="520" height="597" loading="lazy" decoding="async"><figcaption><b>Anatomic</b> · peak 3.09 MPa</figcaption></figure>
+        <figure><img src="/images/meniscus/hoop-post5.jpg" alt="Ansys hoop stress in the meniscus, top view, 5 mm posterior tunnel, peaking at 3.86 MPa on the inner edge of the body" width="520" height="597" loading="lazy" decoding="async"><figcaption><b>5 mm posterior</b> · peak 3.87 MPa</figcaption></figure>
+        <figure><img src="/images/meniscus/hoop-med5.jpg" alt="Ansys hoop stress in the meniscus, top view, 5 mm medial tunnel, peaking at 4.00 MPa on the inner edge of the body" width="520" height="597" loading="lazy" decoding="async"><figcaption><b>5 mm medial</b> · peak 4.00 MPa</figcaption></figure>
+      </div>
+      <p class="fe-note reveal">Top view, anterior down and lateral to the right; the springs at right are the two roots. Peak hoop stress sits on the inner edge of the meniscus body in every case. With the anatomic repair that band stays green, around 3&nbsp;MPa. Move the tunnel 5&nbsp;mm posterior or medial and it turns yellow, close to 4&nbsp;MPa, and spreads further around the body.</p>
+
+      <h3 class="mt reveal">What the Tear Does</h3>
+      <div class="fe-grid g2 reveal">
+        <figure><img src="/images/meniscus/extrusion-intact.jpg" alt="Ansys radial displacement of the intact meniscus, top view, with a maximum outward slide of 0.23 mm" width="900" height="662" loading="lazy" decoding="async"><figcaption><b>Intact</b> · outward slide up to 0.23 mm</figcaption></figure>
+        <figure><img src="/images/meniscus/extrusion-tear.jpg" alt="Ansys radial displacement of the torn meniscus, top view, with a maximum outward slide of 0.00115 m, which is 1.15 mm" width="900" height="662" loading="lazy" decoding="async"><figcaption><b>Untreated tear</b> · up to 1.15 mm (this legend is in meters)</figcaption></figure>
+        <figure><img src="/images/meniscus/hoop-intact.jpg" alt="Ansys hoop stress in the intact meniscus, isometric view, spread fairly evenly and peaking at 2.2 MPa on the inner edge" width="900" height="562" loading="lazy" decoding="async"><figcaption><b>Intact</b> · hoop stress peaks at 2.20 MPa</figcaption></figure>
+        <figure><img src="/images/meniscus/hoop-tear.jpg" alt="Ansys hoop stress in the torn meniscus, isometric view, piled onto a narrow band of the inner edge and peaking at 5.47 MPa" width="900" height="562" loading="lazy" decoding="async"><figcaption><b>Untreated tear</b> · peaks at 5.47 MPa (this legend is in pascals)</figcaption></figure>
+      </div>
+      <p class="fe-note reveal">Each panel keeps its own Ansys color scale, so compare the maximum values, not the colors. Intact, the meniscus slides out about a quarter of a millimeter at most. Torn, it slides out by more than a millimeter, five times as far, and that outward slide is the extrusion surgeons look for on MRI. With no anchor to hold tension, the meniscus bends outward instead of stretching around its curve, so hoop stress piles onto a narrow band of the inner edge.</p>
+
+      <h3 class="mt reveal">A Misplaced Tunnel Lets the Horn Move</h3>
+      <div class="fe-grid g2 reveal">
+        <figure><img src="/images/meniscus/deformation-anatomic.jpg" alt="Ansys total deformation with the femur hidden, anatomic repair, largest at the posterior horn at 1.66 mm" width="900" height="605" loading="lazy" decoding="async"><figcaption><b>Anatomic repair</b> · up to 1.66 mm</figcaption></figure>
+        <figure><img src="/images/meniscus/deformation-post5.jpg" alt="Ansys total deformation with the femur hidden, 5 mm posterior tunnel, largest at the posterior horn at 3.18 mm" width="900" height="605" loading="lazy" decoding="async"><figcaption><b>5 mm posterior</b> · up to 3.18 mm</figcaption></figure>
+      </div>
+      <p class="fe-note reveal">Total movement under load with the femur hidden, each on its own scale. The largest motion is at the repaired posterior horn in both. With the tunnel 5&nbsp;mm posterior it nearly doubles, because the suture now pulls at an angle and lets the horn swing out.</p>
+    </div>
+  </section>
+
+  <!-- ===== Background ===== -->
+  <section class="cp-sec" id="background" aria-labelledby="h-background">
+    <div class="wrap">
+      <div class="two reveal">
+        <div class="prose">
+          <h2 id="h-background">Why Tunnel Position Matters</h2>
+          <p>The medial meniscus is a C-shaped wedge of fibrocartilage, tied to the tibia at both ends by its roots. When the femur presses down, the wedge is pushed outward. Because both ends are anchored, the ring resists by stretching around its curve, like a barrel hoop. That hoop tension is what lets the meniscus spread load over a large area of cartilage.</p>
+          <p>When the posterior root tears, the ring loses an anchor and can't hold that tension. The meniscus slides outward (extrudes) and the femur presses on a smaller patch of cartilage. In cadaver knees under 1000&nbsp;N, Allaire et al. measured a 25% jump in peak medial contact pressure after a root tear, about the same as removing the whole meniscus.</p>
+          <p>The standard fix is a transtibial pull-out repair: the surgeon drills a tunnel up through the tibia, stitches the torn root and pulls it down into the tunnel. The catch is aiming. If the tunnel exits a few millimeters from the native footprint, the meniscus is anchored in the wrong place.</p>
+        </div>
+        <div class="prose">
+          <h3>What Earlier Studies Found</h3>
+          <ul>
+            <li><b>5&nbsp;mm posteromedial:</b> contact area 44% below intact. The misplaced repair didn't restore normal mechanics (LaPrade et al. 2015, cadaver).</li>
+            <li><b>Posterior vs. anterior:</b> posterior misplacement changed knee mechanics the most. Anterior placement restored mechanics but raised repair tension (Steineman et al. 2020, finite element).</li>
+            <li><b>10&nbsp;mm medial:</b> little difference from an anatomic repair in simulated walking, apart from less contact area in early stance (Uppstrom et al. 2026, cadaver gait).</li>
+          </ul>
+          <p>Both the direction and the distance of the error seem to matter, but the studies don't agree yet.</p>
+        </div>
+      </div>
+      <div class="ev reveal">
+        <div><p class="k">After repair</p><b class="n">49%</b><p>of repaired patients assessed showed arthritis getting worse on X-ray about 4 years after surgery</p><p class="src">Systematic review of 994 patients (Chang et al. 2022)</p></div>
+        <div><p class="k">Left untreated</p><b class="n">31%</b><p>of untreated root tears needed a total knee replacement, at a mean of 30 months</p><p class="src">Krych et al. 2017</p></div>
+        <div><p class="k">Projected over 10 years</p><b class="n">33.5%</b><p>knee replacement rate after repair, against 45.5% without surgery. Repair was also the cheapest option ($22,590 vs. $25,006).</p><p class="src">Cost model (Faucett et al. 2019)</p></div>
+      </div>
+      <p class="sec-intro reveal" style="margin-top:1.25rem">Surgeons can't control a patient's age or weight, but they do control where the tunnel goes. If tunnel position changes load sharing, it matters for long-term outcomes.</p>
+    </div>
+  </section>
+
+  <!-- ===== Question ===== -->
+  <section class="cp-sec" id="question" aria-labelledby="h-question">
+    <div class="wrap">
+      <div class="prose reveal" style="max-width:72ch">
+        <h2 id="h-question">Question and Hypotheses</h2>
+        <p>How much do 2 and 5&nbsp;mm anterior, posterior and medial tunnel errors change cartilage loading, meniscal hoop stress and repair tension? Based on Steineman's work, we went in with two hypotheses.</p>
+      </div>
+      <div class="ev two-up reveal">
+        <div><p class="k">Hypothesis 1 · Held</p><h3>Posterior errors cause the largest changes in cartilage loading</h3><p>A 5&nbsp;mm posterior miss raised peak pressure 62%, the most of any case. The 5&nbsp;mm medial miss came close behind at 58%.</p></div>
+        <div><p class="k">Hypothesis 2 · Didn't hold</p><h3>Anterior errors put the most tension on the repair</h3><p>Tension stayed at 24–30&nbsp;N in every repair. The 5&nbsp;mm anterior tunnel was only 1% above anatomic, and posterior misses lowered it.</p></div>
+      </div>
+      <div class="two mt reveal">
+        <div class="prose">
+          <h3>Measured in Every Case</h3>
+          <ul class="ticks">
+            <li>Peak tibial contact pressure</li>
+            <li>Contact area, femur on cartilage and meniscus on cartilage</li>
+            <li>The share of the load carried by the meniscus</li>
+            <li>Hoop stress in the meniscus</li>
+            <li>Root or repair force</li>
+            <li>Meniscal extrusion</li>
+          </ul>
+        </div>
+        <div class="prose">
+          <h3>What Changed From the Proposal</h3>
+          <p>The proposal planned every case at several knee-flexion angles. Building real flexion kinematics didn't fit the timeline, so the study runs at full extension, and a stand-in for a flexed knee (a smaller 22&nbsp;mm condyle, the facet the femur shifts onto past about 20° of flexion) became an optional extra. As the proposal already said, one model can rank which errors matter most, but it can't set a universal safe tolerance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Model ===== -->
+  <section class="cp-sec" id="model" aria-labelledby="h-model">
+    <div class="wrap">
+      <div class="two reveal">
+        <div class="prose">
+          <h2 id="h-model">An Idealized Medial Compartment</h2>
+          <p>Instead of a full knee, the model is a simplified medial compartment: a rigid femoral condyle, the meniscus and the tibial cartilage. That kept the posterior root isolated as the one thing that changes, and made all nine cases practical to build and solve.</p>
+          <dl class="spec">
+            <div><dt>Femoral condyle</dt><dd>Rigid sphere, R 32&nbsp;mm, the medial condyle's extension facet (Iwaki et al. 2000), cut flat 10&nbsp;mm up</dd></div>
+            <div><dt>Meniscus</dt><dd>270° C, inner radius 10&nbsp;mm, outer 20&nbsp;mm, 1.6 to 7.0&nbsp;mm tall, with its top surface matching the condyle</dd></div>
+            <div><dt>Tibial cartilage</dt><dd>Disc, R 25&nbsp;mm, 2.5&nbsp;mm thick, fixed on its underside (bone)</dd></div>
+            <div><dt>Load</dt><dd>500&nbsp;N straight down on the femur at full extension, about half of a 1000&nbsp;N knee load and the low end of the medial share in walking (Zhao et al. 2007)</dd></div>
+            <div><dt>Contact</dt><dd>Femur–meniscus, femur–cartilage and meniscus–cartilage, all frictionless</dd></div>
+            <div><dt>Roots</dt><dd>Both horns hang on tension-only springs; only the posterior one changes between cases</dd></div>
+            <div><dt>Solver</dt><dd>Ansys Mechanical 2026 R1, static structural with large deflection</dd></div>
+          </dl>
+        </div>
+        <figure class="fig sx">
+          <svg class="mx" viewBox="0 0 470 300" role="img" aria-label="Radial cross-section of the model, to scale: a rigid spherical femoral condyle of radius 32 mm rests on a wedge-shaped meniscus spanning radius 10 to 20 mm and 1.6 to 7.0 mm tall, over a 2.5 mm tibial cartilage layer, with 500 N pushing down on the femur.">
+            <defs>
+              <pattern id="mxHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#E9ECF1"/><line x1="0" y1="0" x2="0" y2="6" stroke="#B4BDCA" stroke-width="1.2"/></pattern>
+              <marker id="mxArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="var(--ink)"/></marker>
+            </defs>
+            <line x1="60" y1="18" x2="60" y2="272" stroke="var(--ink-2)" stroke-width="1" stroke-dasharray="4 4"/>
+            <path d="M60 230 A448 448 0 0 0 385.4 90 H60 Z" fill="url(#mxHatch)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="60" y="230" width="350" height="35" fill="var(--plate)" stroke="var(--ink-2)" stroke-width="1"/>
+            <path d="M200 230 H340 V131.7 A448 448 0 0 1 200 207.6 Z" fill="var(--accent)"/>
+            <line x1="60" y1="20" x2="60" y2="84" stroke="var(--ink)" stroke-width="2" marker-end="url(#mxArr)"/>
+            <text x="68" y="40">500 N</text>
+            <text class="sub" x="68" y="53">on the femur</text>
+            <text class="halo" x="76" y="124">Rigid femoral condyle</text>
+            <text class="sub halo" x="76" y="138">sphere, R 32 mm</text>
+            <text class="w" x="270" y="214" text-anchor="middle">Meniscus</text>
+            <text class="w sub" x="205" y="226" style="fill:#FFFFFF">1.6 mm</text>
+            <text x="235" y="251.5" text-anchor="middle">Tibial cartilage, E 15 MPa</text>
+            <line x1="352" y1="131.7" x2="352" y2="230" stroke="var(--ink)" stroke-width="1" marker-start="url(#mxArr)" marker-end="url(#mxArr)"/>
+            <text class="sub" x="358" y="185">7.0 mm</text>
+            <line x1="420" y1="230" x2="420" y2="265" stroke="var(--ink)" stroke-width="1"/>
+            <line x1="416" y1="230" x2="424" y2="230" stroke="var(--ink)" stroke-width="1"/><line x1="416" y1="265" x2="424" y2="265" stroke="var(--ink)" stroke-width="1"/>
+            <text class="sub" x="428" y="251">2.5 mm</text>
+            <line x1="60" y1="280" x2="200" y2="280" stroke="var(--ink-2)" stroke-width="1"/>
+            <line x1="200" y1="276" x2="200" y2="284" stroke="var(--ink-2)" stroke-width="1"/>
+            <text class="sub" x="130" y="276" text-anchor="middle">r = 10 mm</text>
+            <line x1="60" y1="294" x2="340" y2="294" stroke="var(--ink-2)" stroke-width="1"/>
+            <line x1="340" y1="290" x2="340" y2="298" stroke="var(--ink-2)" stroke-width="1"/>
+            <text class="sub" x="270" y="290" text-anchor="middle">r = 20 mm</text>
+          </svg>
+          <figcaption>Radial cross-section from the centerline, drawn to scale. The meniscus's top surface matches the condyle exactly, so the parts start in full contact; the femur touches the bare cartilage only at the center.</figcaption>
+        </figure>
+      </div>
+
+      <div class="two mt reveal">
+        <div class="prose">
+          <h3>Materials</h3>
+          <p>The meniscus is stiff around its curve, where the collagen fibers run, and soft across it. That's what lets it carry hoop stress. Its properties are set in a cylindrical coordinate system centered on the meniscus, so the 150&nbsp;MPa direction follows the C all the way around. Values are from a validated knee model by Haut Donahue et al. (2003).</p>
+          <p>Ansys wants the minor Poisson's ratio for the radial–circumferential pair: the published major ratio of 0.3 becomes 0.3 × 20/150 = 0.04.</p>
+        </div>
+        <div class="table-scroll" style="align-self:start">
+          <table style="min-width:420px">
+            <thead><tr><th>Property</th><th>Cartilage</th><th>Meniscus</th></tr></thead>
+            <tbody>
+              <tr><td>Model</td><td>Isotropic, linear elastic</td><td>Orthotropic, linear elastic</td></tr>
+              <tr><td>Young's modulus</td><td>15 MPa</td><td>20 radial, 150 circumferential, 20 axial (MPa)</td></tr>
+              <tr><td>Poisson's ratio</td><td>0.475</td><td>0.04 radial–circ., 0.3 circ.–axial, 0.2 radial–axial</td></tr>
+              <tr><td>Shear modulus</td><td>From E and ν</td><td>57.7, 57.7 and 8.33 MPa</td></tr>
+              <tr><td>Femur</td><td colspan="2">Rigid body</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 class="mt reveal">The Ansys Setup</h3>
+      <dl class="spec reveal" style="margin-top:.75rem;max-width:56rem">
+        <div><dt>Mesh</dt><dd>20,826 nodes: 7,050 hexahedral elements in the meniscus (about 0.75&nbsp;mm) and 5,031 in the cartilage (about 1&nbsp;mm, three layers through its thickness), swept so the bricks follow the C</dd></div>
+        <div><dt>Contacts</dt><dd>Frictionless, augmented Lagrange, normal stiffness factor 0.1, with the rigid femur always the target. The femur–meniscus pair detects contact at the nodes.</dd></div>
+        <div><dt>Springs</dt><dd>Nonlinear springs (COMBIN39) from each horn's end face to a point on the tibia, defined by a three-point table so they pull in tension and go slack in compression</dd></div>
+        <div><dt>Loads</dt><dd>A 500&nbsp;N remote force and a remote displacement that leaves only vertical motion free, both on one remote point on the femur's flat top; cartilage underside fixed</dd></div>
+        <div><dt>Solver</dt><dd>Static structural with large deflection, sparse direct solver, automatic time stepping from 100 initial substeps (50 minimum, 2000 maximum), and a small constant stabilization (energy dissipation ratio 0.0001)</dd></div>
+        <div><dt>Outputs</dt><dd>Contact Tool pressure on each contact pair; contact-area trackers; the force reaction through the meniscus–cartilage contact; normal stress along the circumferential axis for hoop stress; a spring probe for root force; radial displacement of the meniscus rim for extrusion</dd></div>
+      </dl>
+      <div class="fe-grid g3 reveal" style="max-width:none">
+        <figure><img src="/images/meniscus/setup-mesh.jpg" alt="Ansys mesh: the femoral cap over a swept hexahedral mesh of the meniscus and the three-layer cartilage disc" width="900" height="612" loading="lazy" decoding="async"><figcaption><b>Mesh</b> · hexahedral elements in the meniscus and cartilage</figcaption></figure>
+        <figure><img src="/images/meniscus/setup-loads.jpg" alt="Ansys boundary conditions: fixed support A on the cartilage base, remote displacement B and a 500 N remote force C on the femur" width="900" height="612" loading="lazy" decoding="async"><figcaption><b>Loads</b> · A fixed support, B remote displacement, C 500 N down</figcaption></figure>
+        <figure><img src="/images/meniscus/setup-root-spring.jpg" alt="Ansys view of the meniscus with the posterior horn's end face highlighted and the posterior root spring running down to its anchor on the tibia" width="900" height="612" loading="lazy" decoding="async"><figcaption><b>Root spring</b> · from the posterior horn's end face to the tunnel point</figcaption></figure>
+      </div>
+      <p class="fe-note reveal">The femur shows as a flat cap from above; in section it's the 32&nbsp;mm sphere. Every case is a copy of the intact system with only the posterior root spring edited.</p>
+    </div>
+  </section>
+
+  <!-- ===== Cases ===== -->
+  <section class="cp-sec" id="cases" aria-labelledby="h-cases">
+    <div class="wrap">
+      <div class="two wide-right reveal">
+        <div class="prose">
+          <h2 id="h-cases">Nine Cases, One Change at a Time</h2>
+          <p>Every case shares the geometry, mesh, materials, load and anterior root. Only the posterior root spring changes: its stiffness, and the point on the tibia it pulls toward. Moving that point is moving the tunnel.</p>
+          <ul>
+            <li><b>Native root:</b> 2000&nbsp;N/mm (Haut Donahue et al. 2003). The anterior root uses the same spring in every case.</li>
+            <li><b>Repair:</b> 24&nbsp;N/mm, from a two-suture pull-out repair tested in human cadavers at 23.84 ± 10.65&nbsp;N/mm (Chang et al. 2024).</li>
+            <li><b>Untreated tear:</b> a 1&nbsp;N/mm spring for leftover soft tissue, since a completely free horn can't be solved statically.</li>
+            <li><b>Anatomic footprint:</b> 5&nbsp;mm beyond the end of the horn along its fibers, on the tibial surface. Tunnel errors move that point 2 or 5&nbsp;mm.</li>
+          </ul>
+        </div>
+        <figure class="fig sx">
+          <svg class="mx" viewBox="0 0 540 332" role="img" aria-label="Top view of the model with anterior up and lateral to the right. The C-shaped meniscus opens laterally. An enlarged view of the posterior horn shows the anatomic anchor 5 mm beyond the horn end along its fibers, anchors 2 and 5 mm anterior and posterior of it, and anchors 2 and 5 mm medial of it, each joined to the center of the horn's end face by a spring line.">
+            <defs>
+              <clipPath id="mxZoom"><rect x="300" y="20" width="230" height="280"/></clipPath>
+              <marker id="mxArr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--ink)"/></marker>
+            </defs>
+            <text class="sub" x="5" y="14">Top view, anterior up</text>
+            <g transform="matrix(5 0 0 -5 130 165)">
+              <circle cx="0" cy="0" r="25" fill="var(--plate)" stroke="var(--ink-2)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+              <circle cx="0" cy="0" r="23.24" fill="none" stroke="var(--ink-2)" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+              <path d="M14.142 14.142 A20 20 0 1 1 14.142 -14.142 L7.071 -7.071 A10 10 0 1 0 7.071 7.071 Z" fill="var(--accent)"/>
+              <line x1="7.071" y1="7.071" x2="14.142" y2="14.142" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+              <line x1="7.071" y1="-7.071" x2="14.142" y2="-14.142" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+              <line x1="11.413" y1="11.413" x2="14.949" y2="7.878" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="2.5 2" vector-effect="non-scaling-stroke"/>
+              <line x1="11.413" y1="-11.413" x2="14.949" y2="-7.878" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="2.5 2" vector-effect="non-scaling-stroke"/>
+            </g>
+            <rect x="165" y="170" width="57.5" height="70" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 2"/>
+            <text class="w" x="55" y="169" text-anchor="middle" style="font-size:10.5px">Meniscus</text>
+            <text class="halo" x="208" y="98">Anterior horn</text>
+            <text class="halo" x="174" y="262">Posterior horn</text>
+            <text class="sub halo" x="70" y="312">Femur edge dashed</text>
+            <line x1="12" y1="326" x2="12" y2="300" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#mxArr2)"/>
+            <line x1="12" y1="326" x2="40" y2="326" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#mxArr2)"/>
+            <text class="sub" x="17" y="304">anterior</text>
+            <text class="sub" x="44" y="329">lateral</text>
+
+            <text class="sub" x="300" y="14">Posterior horn, enlarged: tunnel exits</text>
+            <g clip-path="url(#mxZoom)">
+              <rect x="300" y="20" width="230" height="280" fill="var(--plate)"/>
+              <g transform="matrix(20 0 0 -20 160 0)">
+                <path d="M14.142 14.142 A20 20 0 1 1 14.142 -14.142 L7.071 -7.071 A10 10 0 1 0 7.071 7.071 Z" fill="var(--accent)"/>
+              </g>
+            </g>
+            <rect x="300" y="20" width="230" height="280" fill="none" stroke="var(--ink-2)" stroke-width="1"/>
+            <line x1="301.4" y1="141.4" x2="442.8" y2="282.8" stroke="var(--ink)" stroke-width="2.5"/>
+            <g stroke="var(--ink-2)" stroke-width="1.3" stroke-dasharray="4 3" fill="none">
+              <line x1="388.3" y1="228.3" x2="458.98" y2="117.56"/>
+              <line x1="388.3" y1="228.3" x2="458.98" y2="57.56"/>
+              <line x1="388.3" y1="228.3" x2="458.98" y2="197.56"/>
+              <line x1="388.3" y1="228.3" x2="458.98" y2="257.56"/>
+              <line x1="388.3" y1="228.3" x2="418.98" y2="157.56"/>
+              <line x1="388.3" y1="228.3" x2="358.98" y2="157.56"/>
+            </g>
+            <line x1="388.3" y1="228.3" x2="458.98" y2="157.56" stroke="var(--accent-dark)" stroke-width="2" stroke-dasharray="5 3"/>
+            <g fill="#FFFFFF" stroke="var(--ink)" stroke-width="1.5">
+              <circle cx="458.98" cy="117.56" r="4.5"/><circle cx="458.98" cy="57.56" r="4.5"/><circle cx="458.98" cy="197.56" r="4.5"/><circle cx="458.98" cy="257.56" r="4.5"/><circle cx="418.98" cy="157.56" r="4.5"/><circle cx="358.98" cy="157.56" r="4.5"/>
+            </g>
+            <circle cx="458.98" cy="157.56" r="6" fill="var(--accent)" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="388.3" cy="228.3" r="4" fill="#FFFFFF" stroke="var(--ink)" stroke-width="1.5"/>
+            <text class="lbl" x="468" y="161.5">Anatomic</text>
+            <text x="468" y="121.5">Ant 2</text>
+            <text x="468" y="61.5">Ant 5</text>
+            <text x="468" y="201.5">Post 2</text>
+            <text x="468" y="261.5">Post 5</text>
+            <text class="halo" x="359" y="145" text-anchor="middle">Med 5</text>
+            <text class="halo" x="406" y="183" text-anchor="end">Med 2</text>
+            <text class="w" x="382" y="249" text-anchor="end">horn end</text>
+            <line x1="310" y1="34" x2="410" y2="34" stroke="var(--ink)" stroke-width="1.5"/>
+            <line x1="310" y1="30" x2="310" y2="38" stroke="var(--ink)" stroke-width="1.5"/><line x1="410" y1="30" x2="410" y2="38" stroke="var(--ink)" stroke-width="1.5"/>
+            <text class="sub" x="360" y="48" text-anchor="middle">5 mm</text>
+          </svg>
+          <figcaption>Each dashed line is a tension-only spring from the center of the posterior horn's end face to its tibial anchor. The intact root and the tear's leftover tissue use the anatomic point; the repairs use all seven.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose mt reveal" style="max-width:72ch">
+        <p>Each tunnel error changes two things at once. One is how well the repair lines up with the horn's fibers: in line, the suture resists the hoop pull directly; angled off, it resists weakly, like pulling a rope at an angle. The other is whether the anchor pulls the horn outward toward the joint's edge or inward. Posterior and medial errors lose the same amount of alignment, but posterior pulls outward and medial pulls inward, so comparing those two isolates the outward pull.</p>
+      </div>
+      <div class="table-scroll reveal" style="margin-top:1.25rem">
+        <table>
+          <thead><tr><th>Case</th><th>Posterior root</th><th>Tunnel offset</th><th class="num">Anchor X, Z</th><th class="num">Spring length</th><th class="num">Fiber alignment</th><th class="num">Radial pull</th></tr></thead>
+          <tbody>
+            <tr><td><b>C1 Intact</b></td><td>Native root, 2000 N/mm</td><td>None</td><td class="num">14.95, −7.88 mm</td><td class="num">5.49 mm</td><td class="num">0.91</td><td class="num">0</td></tr>
+            <tr><td><b>C2 Untreated tear</b></td><td>Leftover tissue only, 1 N/mm</td><td>None</td><td class="num">14.95, −7.88 mm</td><td class="num">5.49 mm</td><td class="num">0.91</td><td class="num">0</td></tr>
+            <tr><td><b>C3 Anatomic repair</b></td><td>Repair, 24 N/mm</td><td>At the footprint</td><td class="num">14.95, −7.88 mm</td><td class="num">5.49 mm</td><td class="num">0.91</td><td class="num">0</td></tr>
+            <tr><td><b>C4 Ant 2</b></td><td>Repair, 24 N/mm</td><td>2 mm anterior</td><td class="num">14.95, −5.88 mm</td><td class="num">6.95 mm</td><td class="num">0.92</td><td class="num">1.4 mm inward</td></tr>
+            <tr><td><b>C5 Ant 5</b></td><td>Repair, 24 N/mm</td><td>5 mm anterior</td><td class="num">14.95, −2.88 mm</td><td class="num">9.51 mm</td><td class="num">0.90</td><td class="num">3.5 mm inward</td></tr>
+            <tr><td><b>C6 Post 2</b></td><td>Repair, 24 N/mm</td><td>2 mm posterior</td><td class="num">14.95, −9.88 mm</td><td class="num">4.48 mm</td><td class="num">0.80</td><td class="num">1.4 mm outward</td></tr>
+            <tr><td><b>C7 Post 5</b></td><td>Repair, 24 N/mm</td><td>5 mm posterior</td><td class="num">14.95, −12.88 mm</td><td class="num">4.45 mm</td><td class="num">0.33</td><td class="num">3.5 mm outward</td></tr>
+            <tr><td><b>C8 Med 2</b></td><td>Repair, 24 N/mm</td><td>2 mm medial</td><td class="num">12.95, −7.88 mm</td><td class="num">4.48 mm</td><td class="num">0.80</td><td class="num">1.4 mm inward</td></tr>
+            <tr><td><b>C9 Med 5</b></td><td>Repair, 24 N/mm</td><td>5 mm medial</td><td class="num">9.95, −7.88 mm</td><td class="num">4.45 mm</td><td class="num">0.33</td><td class="num">3.5 mm inward</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Model axes: +X lateral, +Y up, +Z anterior, origin at the center of the plateau. The horn's end face is centered at X 11.41, Y 2.27, Z −11.41&nbsp;mm and every anchor sits on the tibial surface (Y = 0). Fiber alignment is the cosine of the angle between the spring and the horn's fibers, where 1 pulls straight along them. Each spring table runs from −10&nbsp;mm at −0.01&nbsp;N, through zero, to +10&nbsp;mm at ten times its stiffness.</p>
+    </div>
+  </section>
+
+  <!-- ===== Solving ===== -->
+  <section class="cp-sec" id="solving" aria-labelledby="h-solving">
+    <div class="wrap">
+      <div class="two reveal">
+        <div class="prose">
+          <h2 id="h-solving">Getting It to Solve</h2>
+          <p>The plan was the 1000&nbsp;N load used by Allaire, LaPrade and Steineman, with the anterior horn fixed and the tear modeled by switching the posterior spring off. It took five rounds of batch runs and four changes to get every case to converge:</p>
+          <ul>
+            <li><b>The anterior root became a spring.</b> Fixing the anterior horn rigidly pinched the meniscus's inner edge against the femur. A stiff tension-only spring, the same 2000&nbsp;N/mm as a native root, is more realistic and solved cleanly.</li>
+            <li><b>500&nbsp;N instead of 1000&nbsp;N.</b> Above about 600&nbsp;N, the idealized meniscus's blunt inner edge got pinched and the solver failed (a real meniscus tapers to a thin edge). Every case is compared as a percent change from intact, so the shared load mostly cancels out.</li>
+            <li><b>A tether for the tear.</b> A completely free horn can't be solved statically, so the torn case keeps a 1&nbsp;N/mm spring for leftover tissue.</li>
+            <li><b>Contact and stepping.</b> Nodal contact detection on the femur–meniscus pair, a softer contact stiffness (factor 0.1), 100 initial substeps and a small constant stabilization.</li>
+          </ul>
+        </div>
+        <div class="prose">
+          <h3>Checks on the Numbers</h3>
+          <ul class="ticks">
+            <li>All nine cases converged at the full 500&nbsp;N.</li>
+            <li>Stabilization energy stayed at or below about 0.001% of strain energy in every case, so the damping didn't carry load.</li>
+            <li>Most cases took 9 to 12 minutes to solve. The 2&nbsp;mm posterior case took 76 minutes, and Ansys crashed while saving its results and the 2&nbsp;mm medial results.</li>
+            <li>A finer-mesh check on the intact case (meniscus 0.6&nbsp;mm, cartilage 0.8&nbsp;mm) is still open. The student license's node limit and the timeline kept it from running, so differences of a few percent between cases shouldn't be over-read.</li>
+          </ul>
+          <h3 style="margin-top:1.5rem">Does It Behave Like a Knee?</h3>
+          <p>Before trusting the repair results, the untreated tear had to do what cadaver studies say it should. It did:</p>
+          <dl class="spec">
+            <div><dt>Peak pressure</dt><dd>+49% (cadaver studies: +25%)</dd></div>
+            <div><dt>Contact area</dt><dd>−6.5%</dd></div>
+            <div><dt>Meniscus load</dt><dd>81% of the load intact, 23% torn</dd></div>
+            <div><dt>Root force</dt><dd>42&nbsp;N to 5&nbsp;N, with the horn no longer anchored</dd></div>
+            <div><dt>Extrusion</dt><dd>+0.92&nbsp;mm (0.23 to 1.15&nbsp;mm)</dd></div>
+          </dl>
+          <p>The tear unloads the meniscus, raises peak pressure and pushes the meniscus out, the same pattern cadaver studies report. The pressure rise is bigger than Allaire's because this idealized knee has no lateral compartment or ligaments to share the load.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Discussion ===== -->
+  <section class="cp-sec" id="discussion" aria-labelledby="h-discussion">
+    <div class="wrap">
+      <div class="two reveal">
+        <div class="prose">
+          <h2 id="h-discussion">Why Direction Matters</h2>
+          <p><b>Alignment with the fibers.</b> A repair that pulls along the horn's fibers resists the hoop pull directly. Move the tunnel 5&nbsp;mm posterior or medial and the suture pulls partly sideways (alignment 0.33), so the horn can slide out instead of staying seated. That's what the results show: more extrusion (0.65 and 0.68&nbsp;mm against 0.47&nbsp;mm anatomic), less load on the meniscus and more on the cartilage. Anterior misses keep the pull roughly in line (0.90 to 0.92) and behaved like the anatomic repair.</p>
+          <p><b>Outward or inward pull.</b> The 5&nbsp;mm posterior anchor pulls the horn outward and the 5&nbsp;mm medial anchor pulls it inward, yet the two landed within 4% of each other on peak cartilage pressure, meniscus load, hoop stress and extrusion. In this model, losing alignment seems to drive most of the change, more than which way the anchor pulls.</p>
+        </div>
+        <div class="prose">
+          <h3>Against the Literature</h3>
+          <ul>
+            <li><b>Posterior errors:</b> the largest pressure rise (+62%). This <b>agrees</b> with Steineman, who found posterior misplacement changed mechanics the most.</li>
+            <li><b>Anterior errors:</b> matched the anatomic repair, which <b>agrees</b> with Steineman on joint mechanics. Their higher repair tension didn't appear here (+1%).</li>
+            <li><b>Medial errors:</b> 5&nbsp;mm was nearly as costly as posterior (+58%), which <b>differs</b> from Uppstrom's near-anatomic 10&nbsp;mm medial repair. A likely reason: they simulated walking, with flexion and a whole knee, while this is one static standing load on an idealized compartment.</li>
+          </ul>
+        </div>
+      </div>
+      <h3 class="mt reveal">What It Means for Surgeons and Patients</h3>
+      <div class="ev reveal" style="margin-top:.75rem">
+        <div><p class="k">Aiming the tunnel</p><p>Posterior and medial misses cost the most: 5&nbsp;mm raised peak pressure 62% and 58%, against 32% anatomic. Aiming guides and checks during surgery should guard those directions first. An anterior miss of a few millimeters looked harmless here.</p></div>
+        <div><p class="k">Protecting the repair</p><p>Repair tension stayed at 24–30&nbsp;N in every placement (29.6&nbsp;N anatomic). Steineman linked higher tension to the suture cutting out; in this model, tunnel position changed cartilage loading far more than suture load.</p></div>
+        <div><p class="k">Patient outcomes</p><p>Restoring load sharing is one of the few things surgery can control in the arthritis that follows root tears. Anatomic placement stays the target. The model shows which misses hurt most, not who will develop arthritis; that takes cadaver and clinical follow-up.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Limits ===== -->
+  <section class="cp-sec" id="limits" aria-labelledby="h-limits">
+    <div class="wrap">
+      <div class="two reveal">
+        <div class="prose">
+          <h2 id="h-limits">What This Model Can't Tell Us</h2>
+          <ul>
+            <li><b>Idealized geometry:</b> a spherical condyle, flat plateau and circular meniscus give trends and rankings, not predictions for a patient. Published finite element studies use MRI-based knees.</li>
+            <li><b>Moderate load:</b> 500&nbsp;N on one compartment. The blunt inner meniscus edge limited the model to about 600&nbsp;N.</li>
+            <li><b>Simple materials:</b> linear elastic and static, so no fluid pressure, creep or healing.</li>
+            <li><b>Simple contact:</b> frictionless, with a rigid femur and bone, no femoral cartilage and no ligaments. Mesh refinement isn't checked yet.</li>
+            <li><b>Simple repair:</b> the root and the repair are single springs that never loosen. Steineman et al. (2022) showed loosening matters.</li>
+            <li><b>One posture:</b> full extension and one geometry, so no universal safe tolerance.</li>
+          </ul>
+        </div>
+        <div class="prose">
+          <h3>Next Steps</h3>
+          <ul class="ticks">
+            <li>Pull the 2&nbsp;mm posterior and medial results; both cases solved before Ansys crashed while saving them</li>
+            <li>Run the finer-mesh check on the intact case</li>
+            <li>Run the flexion stand-in with the 22&nbsp;mm condyle (the geometry is ready and in the downloads)</li>
+            <li>Check the pressure maps against cadaver measurements</li>
+            <li>Move to MRI-based knee geometry with real flexion</li>
+            <li>Model suture loosening over time</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Files and references ===== -->
+  <section class="cp-sec" id="files" aria-labelledby="h-files">
+    <div class="wrap">
+      <div class="two reveal">
+        <div class="prose">
+          <h2 id="h-files">Files and References</h2>
+          <p>The final presentation, the proposal, and the finite element files: geometry, an input deck for every case, the extracted results and every plot exported from Ansys.</p>
+        </div>
+        <ul class="dl-list" aria-label="Project files">
+          <li><a href="/downloads/mmprt-fe-final-presentation.pdf" download><span class="dl-name">Final presentation, 24 slides</span><span class="dl-meta">PDF, 2.3 MB</span></a></li>
+          <li><a href="/downloads/mmprt-project-proposal.pdf" download><span class="dl-name">Project proposal</span><span class="dl-meta">PDF, 94 KB</span></a></li>
+          <li><a href="/downloads/mmprt-fe-model-files.zip" download><span class="dl-name">FE model files: STEP geometry, Ansys input decks for all nine cases, materials, results table, every exported plot and the Mechanical scripts</span><span class="dl-meta">ZIP, 26.6 MB</span></a></li>
+          <li><a href="/downloads/mmprt-ansys-workbench-project.zip" download><span class="dl-name">Ansys Workbench project (2026 R1 Student), solver results removed</span><span class="dl-meta">ZIP, 14 MB</span></a></li>
+        </ul>
+      </div>
+      <h3 class="mt reveal">References</h3>
+      <ol class="ref-list reveal" style="margin-top:.75rem">
+        <li>Allaire R, Muriuki M, Gilbertson L, Harner CD. Biomechanical consequences of a tear of the posterior root of the medial meniscus: similar to total meniscectomy. <i>J Bone Joint Surg Am.</i> 2008;90(9):1922-1931. <a href="https://doi.org/10.2106/JBJS.G.00748" target="_blank" rel="noopener">doi:10.2106/JBJS.G.00748</a></li>
+        <li>LaPrade CM, Foad A, Smith SD, et al. Biomechanical consequences of a nonanatomic posterior medial meniscal root repair. <i>Am J Sports Med.</i> 2015;43(4):912-920. <a href="https://doi.org/10.1177/0363546514566191" target="_blank" rel="noopener">doi:10.1177/0363546514566191</a></li>
+        <li>Steineman BD, LaPrade RF, Haut Donahue TL. Nonanatomic placement of posteromedial meniscal root repairs: a finite element study. <i>J Biomech Eng.</i> 2020;142(8):081004. <a href="https://doi.org/10.1115/1.4045893" target="_blank" rel="noopener">doi:10.1115/1.4045893</a></li>
+        <li>Uppstrom TJ, Chastain KL, Brusalis CM, et al. Effect of medialized versus anatomic repair of medial meniscus posterior root tears on joint contact mechanics: a cadaveric model of simulated gait. <i>Am J Sports Med.</i> 2026;54(8):1843-1850. <a href="https://doi.org/10.1177/03635465261434040" target="_blank" rel="noopener">doi:10.1177/03635465261434040</a></li>
+        <li>Chang PS, Radtke L, Ward P, Brophy RH. Midterm outcomes of posterior medial meniscus root tear repair: a systematic review. <i>Am J Sports Med.</i> 2022;50(2):545-553. <a href="https://doi.org/10.1177/0363546521998297" target="_blank" rel="noopener">doi:10.1177/0363546521998297</a></li>
+        <li>Haut Donahue TL, Hull ML, Rashid MM, Jacobs CR. How the stiffness of meniscal attachments and meniscal material properties affect tibio-femoral contact pressure computed using a validated finite element model of the human knee joint. <i>J Biomech.</i> 2003;36(1):19-34. <a href="https://doi.org/10.1016/S0021-9290(02)00305-6" target="_blank" rel="noopener">doi:10.1016/S0021-9290(02)00305-6</a></li>
+        <li>Chang TY, Yang TH, Lin KY. Biomechanical analysis of four different meniscus suturing techniques for posterior meniscal root pull-out repair: a human cadaveric study. <i>J Exp Orthop.</i> 2024;11(3):e70020. <a href="https://doi.org/10.1002/jeo2.70020" target="_blank" rel="noopener">doi:10.1002/jeo2.70020</a></li>
+        <li>Steineman B, Haut Donahue T, LaPrade RF. Loosening of posteromedial meniscal root repairs affects knee mechanics: a finite element study. <i>J Biomech Eng.</i> 2022;144(5). <a href="https://doi.org/10.1115/1.4053100" target="_blank" rel="noopener">doi:10.1115/1.4053100</a></li>
+        <li>Iwaki H, Pinskerova V, Freeman MAR. Tibiofemoral movement 1: the shapes and relative movements of the femur and tibia in the unloaded cadaver knee. <i>J Bone Joint Surg Br.</i> 2000;82(8):1189-1195. <a href="https://doi.org/10.1302/0301-620x.82b8.10717" target="_blank" rel="noopener">doi:10.1302/0301-620x.82b8.10717</a></li>
+        <li>Krych AJ, Reardon PJ, Johnson NR, et al. Non-operative management of medial meniscus posterior horn root tears is associated with worsening arthritis and poor clinical outcome at 5-year follow-up. <i>Knee Surg Sports Traumatol Arthrosc.</i> 2017;25(2):383-389. <a href="https://doi.org/10.1007/s00167-016-4359-8" target="_blank" rel="noopener">doi:10.1007/s00167-016-4359-8</a></li>
+        <li>Faucett SC, Geisler BP, Chahla J, et al. Meniscus root repair vs meniscectomy or nonoperative management to prevent knee osteoarthritis after medial meniscus root tears: clinical and economic effectiveness. <i>Am J Sports Med.</i> 2019;47(3):762-769. <a href="https://doi.org/10.1177/0363546518755754" target="_blank" rel="noopener">doi:10.1177/0363546518755754</a></li>
+        <li>Zhao D, Banks SA, D'Lima DD, Colwell CW Jr, Fregly BJ. In vivo medial and lateral tibial loads during dynamic and high flexion activities. <i>J Orthop Res.</i> 2007;25(5):593-602. <a href="https://doi.org/10.1002/jor.20362" target="_blank" rel="noopener">doi:10.1002/jor.20362</a></li>
       </ol>
     </div>
   </section>

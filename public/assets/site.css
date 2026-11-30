@@ -567,3 +567,59 @@ footer.contact{border-top:1px solid var(--rule);padding-block:4.5rem 2.5rem}
   .cp-meta > div{padding-left:0;margin-left:0;border-left:0;border-top:1px solid var(--rule)}
   .cp-meta > div:first-child{border-top:0}
 }
+
+/* ---------- meniscal root page: Ansys plots, evidence cards, diagrams, reference list ---------- */
+.fe-grid{display:grid;gap:1rem;margin-top:1.25rem}
+.fe-grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fe-grid.g3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:52rem}
+.fe-grid.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.fe-grid figure{margin:0;min-width:0}
+.fe-grid img{display:block;width:100%;height:auto;border-radius:6px;background:#3A3A3A}
+.fe-grid figcaption{font-size:.84rem;color:var(--ink-2);margin-top:.45rem;line-height:1.45}
+.fe-grid figcaption b{color:var(--ink);font-weight:650}
+.fe-legend{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .6rem;font-size:.8125rem;color:var(--ink-2);margin-top:.9rem;font-variant-numeric:tabular-nums}
+.fe-legend .bar{display:flex;width:min(15rem,55vw);height:.7rem;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px var(--rule)}
+.fe-legend .bar i{flex:1}
+.fe-legend .bar i:nth-child(1){background:#0000FF}
+.fe-legend .bar i:nth-child(2){background:#009EFF}
+.fe-legend .bar i:nth-child(3){background:#00EEFF}
+.fe-legend .bar i:nth-child(4){background:#00FFCC}
+.fe-legend .bar i:nth-child(5){background:#00FF4F}
+.fe-legend .bar i:nth-child(6){background:#4FFF00}
+.fe-legend .bar i:nth-child(7){background:#CBFF00}
+.fe-legend .bar i:nth-child(8){background:#FFEE00}
+.fe-legend .bar i:nth-child(9){background:#FF9E00}
+.fe-legend .bar i:nth-child(10){background:#FF0000}
+.fe-note{font-size:.875rem;color:var(--ink-2);margin-top:.75rem;max-width:68ch}
+table.stack td.num{white-space:nowrap}
+table.stack td .d{display:block;margin:.15rem 0 0}
+.ev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
+.ev.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ev > div{background:var(--white);border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:8px;padding:1rem 1.15rem 1.1rem;min-width:0}
+.ev .k{font-size:.75rem;font-weight:650;letter-spacing:.07em;text-transform:uppercase;font-stretch:90%;color:var(--ink-2)}
+.ev b.n{display:block;font-size:2rem;font-weight:800;font-stretch:115%;letter-spacing:-.035em;line-height:1;margin-top:.4rem}
+.ev h3 + p,.ev .k + p{margin-top:.45rem}
+.ev p{font-size:.9375rem;margin-top:.5rem}
+.ev .src{margin-top:.6rem}
+.ref-list{margin:0;padding-left:1.5rem;display:grid;gap:.55rem;font-size:.875rem;color:var(--ink-2)}
+.ref-list li{max-width:none;padding-left:.2rem}
+.ref-list a{word-break:break-word}
+.chart .ref{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3;opacity:.65}
+.chart .rl{font-size:10.5px;font-weight:650;fill:var(--ink)}
+.mx text{font-family:var(--f-sans);font-size:11px;font-weight:600;fill:var(--ink)}
+.mx .sub{font-size:10px;font-weight:500;fill:var(--ink-2)}
+.mx .w{fill:#FFFFFF}
+.mx .lbl{fill:var(--accent-dark);font-weight:700}
+.mx .halo{paint-order:stroke;stroke:var(--white);stroke-width:3px;stroke-linejoin:round}
+@media (max-width: 860px){
+  .fe-grid.g5{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width: 700px){
+  .ev,.ev.two-up{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 560px){
+  .fe-grid.g2{grid-template-columns:minmax(0,1fr)}
+  .fe-grid.g3,.fe-grid.g5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fig.sx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .fig.sx > svg{width:500px;max-width:none}
+}
