@@ -118,9 +118,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;backgroun
 .stat-n [data-count]{display:inline-block}
 .stat-n small,.fig-n small{font-size:.5em;font-weight:750;font-stretch:105%;letter-spacing:-.01em;margin-left:.12em}
 .fig-l{display:block;margin-top:.5rem;font-weight:650}
-.res-kicker{margin:0 0 .9rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-stretch:90%;color:var(--accent)}
-.fig-l b{font-weight:800;color:var(--accent-dark)}
-.res-note{margin-top:1rem;font-size:.9375rem;color:var(--ink-2);max-width:56ch}
+.res-kicker{margin:0 0 .9rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-stretch:90%;color:var(--accent)}.res-note{margin-top:1rem;font-size:.9375rem;color:var(--ink-2);max-width:56ch}
 .res-note a{font-weight:650;white-space:nowrap}
 
 /* ---------- sections ---------- */
