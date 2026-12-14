@@ -1,16 +1,17 @@
 /* Prabhtej Singh Sahni portfolio: shared styles for the home page and the project pages.
-   Layout: warm stone paper. Text and figures share one left edge; rules separate sections.
+   Layout: midnight top and bottom, light neutral page between. Text and figures share one left edge; rules separate sections.
    Type: one family (Archivo) whose width axis carries the voice: expanded for names and results,
    regular for prose, semi-condensed for data and drawing labels.
-   Color: muted slate blue marks links, the primary action, the live parts of the drawings and highlighted results.
+   Color: ocean blue marks links and the live parts of the drawings; marigold marks results, and the actions on midnight.
    Motion: figures count up and get highlighted once, sections settle in as they scroll into view,
    and the project rail revolves until someone takes control of it. All of it is off for reduced motion. */
 :root{
-  /* warm stone, low glare: the page and its cards sit a few steps below white to cut glare */
-  --paper:#E4E1DA; --white:#EFEDE7; --ink:#272B33; --ink-2:#51555D;
-  --accent:#3A5680; --accent-dark:#2B4164; --accent-bright:#7F9CC6; --rule:#CBC7BD;
-  --plate:#D9D5CC; --accent-soft:rgba(58,86,128,.11); --grid:rgba(39,43,51,.045);
-  --hl:rgba(110,143,190,.34);
+  /* light neutral: the page and its cards sit a few steps below white to cut glare */
+  --paper:#E8EBF0; --white:#F7F8FA; --ink:#101C2E; --ink-2:#46536A;
+  --accent:#1D5191; --accent-dark:#143A6B; --accent-bright:#FFB627; --rule:#CDD3DD;
+  --plate:#DBE1E9; --accent-soft:rgba(29,81,145,.11); --grid:rgba(16,28,46,.05);
+  --hl:rgba(255,182,39,.5);
+  --btn:#14284A; --btn-hover:#1D5191; --btn-ink:#FFFFFF; --midnight:#0F1B2D;
   --bw-black:#16191A;
   /* names used inside the engineering drawings */
   --bg:var(--paper); --surface:var(--white); --surface-2:var(--plate); --fg:var(--ink); --muted:var(--ink-2); --line:var(--rule); --render-bg:var(--white);
@@ -24,7 +25,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-sans);font-size:1.0625rem;line-height:1.62;font-stretch:100%;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--midnight)}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--accent-dark)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
@@ -73,7 +74,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;backgroun
 
 /* projects menu in the top bar */
 .dd{position:relative}
-.dd-menu{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:21.5rem;padding:.4rem;background:var(--white);border:1px solid var(--rule);border-radius:10px;box-shadow:0 20px 44px -22px rgba(39,43,51,.4);z-index:40}
+.dd-menu{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:21.5rem;padding:.4rem;background:var(--white);border:1px solid var(--rule);border-radius:10px;box-shadow:0 20px 44px -22px rgba(6,12,22,.55);z-index:40}
 .dd.open .dd-menu{display:block}
 .dd-menu a{display:grid;grid-template-columns:1.75rem minmax(0,1fr);column-gap:.4rem;padding:.55rem .65rem;border-radius:7px;text-decoration:none;color:var(--ink)}
 .dd-menu a:hover{background:var(--plate);color:var(--ink)}
@@ -94,8 +95,8 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;backgroun
 .hero .sub{font-size:1.25rem;font-weight:650;font-stretch:110%;letter-spacing:-.01em;margin-top:1rem}
 .hero .intro{margin-top:.9rem;font-size:1.125rem;max-width:60ch}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.5rem;margin-top:1.75rem}
-.btn{display:inline-block;background:var(--accent);color:#FFFFFF;text-decoration:none;font-weight:650;padding:.8rem 1.25rem;border-radius:6px;transition:background .2s}
-.btn:hover{background:var(--accent-dark);color:#FFFFFF}
+.btn{display:inline-block;background:var(--btn);color:var(--btn-ink);text-decoration:none;font-weight:650;padding:.8rem 1.25rem;border-radius:6px;transition:background .2s}
+.btn:hover{background:var(--btn-hover);color:var(--btn-ink)}
 /* links that leave the site (the Lilly team website) */
 .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .btn-ext,.ext-link{display:inline-flex;align-items:center;gap:.5rem}
@@ -140,7 +141,7 @@ section.block{padding-block:5rem;border-top:1px solid var(--rule)}
 .pc-vis img,.pc-vis svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pc-vis.contain img{object-fit:contain;padding:1.1rem}
 .pc-vis svg{padding:.9rem}
-.pc-num{position:absolute;left:.75rem;top:.75rem;z-index:1;font-size:.75rem;font-weight:700;font-stretch:88%;letter-spacing:.06em;color:var(--ink);background:rgba(239,237,231,.94);border:1px solid var(--rule);border-radius:4px;padding:.1rem .45rem}
+.pc-num{position:absolute;left:.75rem;top:.75rem;z-index:1;font-size:.75rem;font-weight:700;font-stretch:88%;letter-spacing:.06em;color:var(--ink);background:rgba(247,248,250,.94);border:1px solid var(--rule);border-radius:4px;padding:.1rem .45rem}
 .pc-body{display:flex;flex-direction:column;min-width:0;padding:1.4rem 1.6rem 1.5rem}
 .pc-meta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.1rem .9rem}
 .pc-kicker{font-size:.8125rem;font-weight:600;font-stretch:90%;color:var(--ink-2)}
@@ -390,7 +391,7 @@ a.frame:hover{border-color:var(--ink)}
 .photo a{position:relative;display:block;border-radius:8px;overflow:hidden}
 .photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 55%;transition:transform .7s var(--ease)}
 .photo a:hover img{transform:scale(1.03)}
-.play-btn{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;background:rgba(39,43,51,.62);color:#FFFFFF;transition:background .2s}
+.play-btn{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;background:rgba(15,27,45,.66);color:#FFFFFF;transition:background .2s}
 .play-btn svg{width:26px;height:26px;margin-left:3px}
 .photo a:hover .play-btn{background:var(--accent)}
 .photo figcaption{font-size:.875rem;color:var(--ink-2);margin-top:.5rem}
@@ -455,7 +456,7 @@ td .d.up{color:var(--accent)}
 .nb-img.pair a{position:relative;display:block;border-left:1px solid var(--rule)}
 .nb-img.pair a:first-child{border-left:0}
 .nb-img.pair img{padding:.5rem}
-.nb-img .tag{position:absolute;left:.5rem;top:.5rem;z-index:1;font-size:.6875rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-stretch:88%;background:rgba(239,237,231,.95);border:1px solid var(--rule);border-radius:3px;padding:.05rem .35rem;color:var(--ink)}
+.nb-img .tag{position:absolute;left:.5rem;top:.5rem;z-index:1;font-size:.6875rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-stretch:88%;background:rgba(247,248,250,.95);border:1px solid var(--rule);border-radius:3px;padding:.05rem .35rem;color:var(--ink)}
 .nb-in{display:flex;flex-direction:column;flex:1;padding:1rem 1.15rem 1.15rem}
 .nb-in h4{font-size:1.125rem;font-weight:700;letter-spacing:-.012em}
 .nb-in .spec-line{font-size:.8125rem;font-weight:550;font-stretch:88%;font-variant-numeric:tabular-nums;color:var(--accent);margin-top:.2rem}
@@ -633,3 +634,15 @@ table.stack td .d{display:block;margin:.15rem 0 0}
   .fig.sx{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .fig.sx > svg{width:500px;max-width:none}
 }
+
+/* ---------- midnight sections: the top bar, both heroes and the footer re-set the same color names ---------- */
+header.nav,.hero,.cp-hero,footer.contact{
+  --paper:#0F1B2D; --white:#17273F; --ink:#F2F5F9; --ink-2:#AFBBCC; --rule:#2C3D58; --plate:#22344F;
+  --accent:#FFC247; --accent-dark:#FFD688; --accent-soft:rgba(255,182,39,.14); --grid:rgba(255,255,255,.04);
+  --btn:#FFB627; --btn-hover:#FFCB61; --btn-ink:#101C2E;
+  color:var(--ink);
+}
+header.nav,.hero,.cp-hero,footer.contact{background:var(--paper)}
+.cp-hero .sponsor img{height:46px;padding:6px 10px;background:#F7F8FA;border-radius:6px}
+.hero .fig-n,.cp-hero .stat-n{color:#FFB627;background-image:none}
+@media print{header.nav,.hero,.cp-hero,footer.contact{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
