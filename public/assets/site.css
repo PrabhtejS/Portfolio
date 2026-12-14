@@ -1,16 +1,16 @@
 /* Prabhtej Singh Sahni portfolio: shared styles for the home page and the project pages.
-   Layout: warm stone paper. Text and figures share one left edge; rules separate sections.
+   Layout: cool porcelain paper. Text and figures share one left edge; rules separate sections.
    Type: one family (Archivo) whose width axis carries the voice: expanded for names and results,
    regular for prose, semi-condensed for data and drawing labels.
-   Color: muted slate blue marks links, the primary action, the live parts of the drawings and highlighted results.
+   Color: cobalt marks links, the primary action, the live parts of the drawings and highlighted results.
    Motion: figures count up and get highlighted once, sections settle in as they scroll into view,
    and the project rail revolves until someone takes control of it. All of it is off for reduced motion. */
 :root{
-  /* warm stone, low glare: the page and its cards sit a few steps below white to cut glare */
-  --paper:#E4E1DA; --white:#EFEDE7; --ink:#272B33; --ink-2:#51555D;
-  --accent:#3A5680; --accent-dark:#2B4164; --accent-bright:#7F9CC6; --rule:#CBC7BD;
-  --plate:#D9D5CC; --accent-soft:rgba(58,86,128,.11); --grid:rgba(39,43,51,.045);
-  --hl:rgba(110,143,190,.34);
+  /* dimmed porcelain: the page and its cards sit a few steps below white to cut glare */
+  --paper:#E3E7ED; --white:#F1F3F7; --ink:#141A26; --ink-2:#465061;
+  --accent:#1F43C8; --accent-dark:#17339E; --accent-bright:#5C7CFF; --rule:#C6CDD8;
+  --plate:#D8DDE5; --accent-soft:rgba(31,67,200,.10); --grid:rgba(20,26,38,.055);
+  --hl:rgba(92,124,255,.28);
   --bw-black:#16191A;
   /* names used inside the engineering drawings */
   --bg:var(--paper); --surface:var(--white); --surface-2:var(--plate); --fg:var(--ink); --muted:var(--ink-2); --line:var(--rule); --render-bg:var(--white);
@@ -73,7 +73,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;backgroun
 
 /* projects menu in the top bar */
 .dd{position:relative}
-.dd-menu{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:21.5rem;padding:.4rem;background:var(--white);border:1px solid var(--rule);border-radius:10px;box-shadow:0 20px 44px -22px rgba(39,43,51,.4);z-index:40}
+.dd-menu{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:21.5rem;padding:.4rem;background:var(--white);border:1px solid var(--rule);border-radius:10px;box-shadow:0 20px 44px -22px rgba(20,26,38,.45);z-index:40}
 .dd.open .dd-menu{display:block}
 .dd-menu a{display:grid;grid-template-columns:1.75rem minmax(0,1fr);column-gap:.4rem;padding:.55rem .65rem;border-radius:7px;text-decoration:none;color:var(--ink)}
 .dd-menu a:hover{background:var(--plate);color:var(--ink)}
@@ -140,7 +140,7 @@ section.block{padding-block:5rem;border-top:1px solid var(--rule)}
 .pc-vis img,.pc-vis svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pc-vis.contain img{object-fit:contain;padding:1.1rem}
 .pc-vis svg{padding:.9rem}
-.pc-num{position:absolute;left:.75rem;top:.75rem;z-index:1;font-size:.75rem;font-weight:700;font-stretch:88%;letter-spacing:.06em;color:var(--ink);background:rgba(239,237,231,.94);border:1px solid var(--rule);border-radius:4px;padding:.1rem .45rem}
+.pc-num{position:absolute;left:.75rem;top:.75rem;z-index:1;font-size:.75rem;font-weight:700;font-stretch:88%;letter-spacing:.06em;color:var(--ink);background:rgba(255,255,255,.92);border:1px solid var(--rule);border-radius:4px;padding:.1rem .45rem}
 .pc-body{display:flex;flex-direction:column;min-width:0;padding:1.4rem 1.6rem 1.5rem}
 .pc-meta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.1rem .9rem}
 .pc-kicker{font-size:.8125rem;font-weight:600;font-stretch:90%;color:var(--ink-2)}
@@ -390,7 +390,7 @@ a.frame:hover{border-color:var(--ink)}
 .photo a{position:relative;display:block;border-radius:8px;overflow:hidden}
 .photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 55%;transition:transform .7s var(--ease)}
 .photo a:hover img{transform:scale(1.03)}
-.play-btn{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;background:rgba(39,43,51,.62);color:#FFFFFF;transition:background .2s}
+.play-btn{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;background:rgba(20,26,38,.62);color:#FFFFFF;transition:background .2s}
 .play-btn svg{width:26px;height:26px;margin-left:3px}
 .photo a:hover .play-btn{background:var(--accent)}
 .photo figcaption{font-size:.875rem;color:var(--ink-2);margin-top:.5rem}
@@ -455,7 +455,7 @@ td .d.up{color:var(--accent)}
 .nb-img.pair a{position:relative;display:block;border-left:1px solid var(--rule)}
 .nb-img.pair a:first-child{border-left:0}
 .nb-img.pair img{padding:.5rem}
-.nb-img .tag{position:absolute;left:.5rem;top:.5rem;z-index:1;font-size:.6875rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-stretch:88%;background:rgba(239,237,231,.95);border:1px solid var(--rule);border-radius:3px;padding:.05rem .35rem;color:var(--ink)}
+.nb-img .tag{position:absolute;left:.5rem;top:.5rem;z-index:1;font-size:.6875rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-stretch:88%;background:rgba(255,255,255,.94);border:1px solid var(--rule);border-radius:3px;padding:.05rem .35rem;color:var(--ink)}
 .nb-in{display:flex;flex-direction:column;flex:1;padding:1rem 1.15rem 1.15rem}
 .nb-in h4{font-size:1.125rem;font-weight:700;letter-spacing:-.012em}
 .nb-in .spec-line{font-size:.8125rem;font-weight:550;font-stretch:88%;font-variant-numeric:tabular-nums;color:var(--accent);margin-top:.2rem}
