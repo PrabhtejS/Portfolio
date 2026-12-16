@@ -737,7 +737,7 @@ table.stack td .d{display:block;margin:.15rem 0 0}
 .osi-text{max-width:68ch}
 .osi-fig{max-width:920px;margin-top:1.75rem}
 /* ---------- poster preview that opens the full-screen viewer ---------- */
-.zoom-link{position:relative;display:block;cursor:zoom-in;border-radius:4px}
+.zoom-link{position:relative;display:block;cursor:zoom-in}
 .zoom-link img{transition:filter .2s}
 .zoom-link:hover img{filter:brightness(.96)}
 .zoom-hint{position:absolute;right:.6rem;bottom:.6rem;display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .65rem .35rem .5rem;border-radius:999px;background:rgba(15,20,28,.78);color:#fff;font-size:.8125rem;font-weight:600;line-height:1;pointer-events:none;transition:background .2s,transform .2s var(--ease)}

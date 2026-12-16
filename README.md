@@ -23,7 +23,8 @@ public/
     site.js          Shared behavior: stat count-up and highlights, scroll reveals, the Projects menu in the top bar,
                      the Lilly carousel animation, the CFD field tabs (with the sliding pill), magnetic buttons,
                      the poster button that turns into a progress bar, likes, the search in the top bar, and the
-                     full-screen image viewer (any link with data-zoom opens its image there, with zoom and drag)
+                     full-screen poster viewer (any link with data-zoom opens its image there, with zoom and drag;
+                     set data-zoom-w and data-zoom-h to the full image's size, data-zoom-dl to the PDF)
   404.html           Shown for any missing page
   favicon.svg        Browser tab icon: white PS on the dark rounded square, drawn as outlines so it looks the same everywhere
   favicon.ico        Same icon as a 32 px fallback for browsers that skip SVG icons
@@ -35,13 +36,15 @@ public/
     robot/                   Robot photo cropped to the arm, the joystick controller exploded view, and exploded renders from the FDR
     research/                Humidity sensor: the DIW printer (also the home card image), printing and droplet photos from the poster deck,
                              the poster itself and its results panel, and four figures cropped from the open-access Polymer paper (CC BY-NC 4.0)
+                             humidity-sensor-poster-full.jpg is the poster at 4800 x 3840 for the full-screen viewer
     cfd/                     First-round (v1) Fluent renders. No longer shown on the site
     cfd2/                    v2 renders at peak flow: vel_, path_ and wss_ for 00/30/70/90, the 90% close-up and 3D view,
                              the OSI maps, the poster preview, poster-full.jpg (the poster at 100 dpi, 4800 x 3600,
                              for the full-screen viewer) and card-jet.jpg (home card)
     meniscus/                Ansys Mechanical exports for the meniscal root study: setup views, contact pressure and hoop stress
                              on fixed scales, intact vs. tear, repair deformation, and the home card image
-    lilly/                   Eli Lilly project: logo, team photo, enclosure render, exploded carousel
+    lilly/                   Eli Lilly project: logo, team photo, enclosure render, exploded carousel, and the expo poster
+                             (expo-poster-preview.jpg, and expo-poster-full.jpg at 4800 x 3600 for the full-screen viewer)
     notebook/                CAD, FEA, hand-calc and drawing images taken from the coursework e-portfolio PDFs
     life/                    Photos for About, Experience and Outside engineering
       hike-shortoff.jpg      Wide hiking photo (5:3)

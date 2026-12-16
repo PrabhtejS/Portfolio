@@ -358,12 +358,14 @@
     ['Outside engineering','/#outside','Hiking, running, weightlifting and climbing','hiking shortoff linville gorge running half marathon run club strava weightlifting lifting bouldering climbing photos'],
     ['Contact','#contact','Email, LinkedIn, GitHub and Strava','contact email gmail linkedin github strava get in touch'],
     ['Syringe Inspection Carousel','/work/lilly','One motor indexes ten syringes past a camera and turns each one 360°. Senior Design for Eli Lilly','eli lilly syringe inspection carousel senior design camera vision gripper gear motor fmea iso 14971 requirements verification plan enclosure budget poster cad medical device'],
+    ['Syringe Inspection Carousel: the expo poster','/work/lilly#poster','Open the Senior Design expo poster full screen, or download the PDF','poster expo pdf download full screen zoom eli lilly lilly_inspect senior design team'],
     ['Arterial Flow Study','/work/arterial-flow','Pulsing blood flow past an off-center coronary plaque in ANSYS Fluent','arterial flow cfd stenosis coronary artery blood plaque ansys fluent wall shear stress osi rrt tawss pressure drop backflow carreau yasuda non-newtonian pulsatile research bmes cmbe'],
     ['Arterial Flow Study: the poster','/work/arterial-flow#poster','Open the BMES CMBE 2027 poster full screen, or download the PDF','poster pdf download full screen zoom enlarge bmes cmbe 2027 stenosis'],
     ['Arterial Flow Study: flow fields','/work/arterial-flow#explore','Velocity, flow paths and wall shear for all four cases','velocity pathlines flow paths wall shear contours renders 0% 30% 70% 90%'],
     ['Arterial Flow Study: oscillating shear','/work/arterial-flow#osi','Where the wall shear flips direction over a beat','osi oscillatory shear index rrt residence time maps'],
     ['Arterial Flow Study: checks','/work/arterial-flow#checks','Time step, mesh and Poiseuille checks, plus the model limits','verification validation mesh independence time step poiseuille gci limits'],
     ['3D-Printed Humidity Sensor','/work/humidity-sensor','Direct ink writing of a silicon carbide and iron oxide sensor ink. Poster and a co-authored paper in Polymer','humidity sensor direct ink writing diw 3d printing silicon carbide iron oxide magnetic field polymer paper poster undergraduate research'],
+    ['3D-Printed Humidity Sensor: the poster','/work/humidity-sensor#poster','Open the 2025 research poster full screen, or download the PDF','poster pdf download full screen zoom humidity sensor diw research'],
     ['Meniscal Root Repair Model','/work/meniscal-root','A finite element study in Ansys of how tibial tunnel placement changes knee loading','meniscus meniscal root repair knee fea finite element ansys mechanical tibial tunnel cartilage contact pressure hoop stress biomechanics orthopedic'],
     ['Pick and Place Robotic Arm','/work/robot','A four-axis arm that sorts nine blocks by color. First place out of 180+ students','robot robotic arm pick and place arduino c++ controls wiring code color sensor joystick junior design competition first place team lead'],
     ['Design Notebook','/work/design-notebook','Nine coursework design problems, each from requirement to checked part','design notebook sophomore coursework hand calculations cad fea drawings'],
@@ -512,7 +514,8 @@
       if(trig){try{trig.focus({preventScroll:true});}catch(e){trig.focus();}}
     });
     Array.prototype.forEach.call(zLinks,function(a){
-      if(coarse){var hint=a.querySelector('.zoom-hint');if(hint&&hint.lastChild&&hint.lastChild.nodeType===3)hint.lastChild.nodeValue='Tap to enlarge';}
+      if(coarse){var hint=a.querySelector('.zoom-hint');if(hint&&hint.lastChild&&hint.lastChild.nodeType===3)hint.lastChild.nodeValue='Tap to enlarge';
+        var fg=a.closest('figure'),fc=fg&&fg.querySelector('figcaption');if(fc&&fc.firstChild&&fc.firstChild.nodeType===3)fc.firstChild.nodeValue=fc.firstChild.nodeValue.replace(/^Click/,'Tap');}
       var warm=function(){if(!a._warm){a._warm=1;var p=new Image();p.src=a.getAttribute('href');}};
       a.addEventListener('pointerenter',warm); a.addEventListener('focus',warm); a.addEventListener('touchstart',warm,{passive:true});
       a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();openZ(a);});
