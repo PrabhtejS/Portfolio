@@ -226,9 +226,9 @@
       Array.prototype.forEach.call(mags,function(b){
         if(b.classList.contains('busy')){b.style.transform='';return;}
         var r=b.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight)return;
-        var cx=r.left+r.width/2, cy=r.top+r.height/2, dx=mx-cx, dy=my-cy, rx=r.width/2+36, ry=r.height/2+30;
+        var cx=r.left+r.width/2, cy=r.top+r.height/2, dx=mx-cx, dy=my-cy, rx=r.width/2+42, ry=r.height/2+34;
         var k=(dx*dx)/(rx*rx)+(dy*dy)/(ry*ry);
-        if(k<1){b.classList.add('is-pulled');b.style.transform='translate('+(dx/rx*7).toFixed(1)+'px,'+(dy/ry*5).toFixed(1)+'px)';}
+        if(k<1){b.classList.add('is-pulled');b.style.transform='translate('+(dx/rx*10).toFixed(1)+'px,'+(dy/ry*7).toFixed(1)+'px)';}
         else if(b.classList.contains('is-pulled')){b.classList.remove('is-pulled');b.style.transform='';}
       });
     }
@@ -380,9 +380,9 @@
   if(navList){
     var li=mk('li','srch'), sid='srchQ', rid='srchRes';
     li.innerHTML='<form class="srch-form" role="search" action="/"><label class="vh" for="'+sid+'">Search this site</label>'+
-      '<input id="'+sid+'" class="srch-field" type="search" placeholder="Search projects, skills, experience" autocomplete="off" spellcheck="false" tabindex="-1" aria-describedby="srchHint">'+
+      '<div class="srch-bar"><input id="'+sid+'" class="srch-field" type="search" placeholder="Search projects, skills, experience" autocomplete="off" spellcheck="false" tabindex="-1" aria-describedby="srchHint">'+
+      '<button class="srch-btn" type="button" aria-label="Search" aria-expanded="false" aria-controls="'+rid+'"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>'+
       '<span class="vh" id="srchHint">Results appear below as you type. Press Down to move into them.</span>'+
-      '<button class="srch-btn" type="button" aria-label="Search" aria-expanded="false" aria-controls="'+rid+'"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>'+
       '<ul class="srch-res" id="'+rid+'" hidden></ul><span class="vh" aria-live="polite" id="srchCount"></span></form>';
     navList.appendChild(li);
     var sf=li.querySelector('.srch-field'), sb=li.querySelector('.srch-btn'), sr=li.querySelector('.srch-res'), sc=li.querySelector('#srchCount');
@@ -410,6 +410,7 @@
       var first=sr.querySelector('a'); if(sf.value&&first){location.href=first.getAttribute('href');close();return;}
       close(true);
     });
+    li.querySelector('.srch-bar').addEventListener('click',function(e){if(e.target===this){if(li.classList.contains('open'))sf.focus();else open();}});
     li.querySelector('form').addEventListener('submit',function(e){e.preventDefault();});
     sf.addEventListener('input',run);
     sf.addEventListener('keydown',function(e){
