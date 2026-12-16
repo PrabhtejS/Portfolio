@@ -359,7 +359,7 @@
     ['Contact','#contact','Email, LinkedIn, GitHub and Strava','contact email gmail linkedin github strava get in touch'],
     ['Syringe Inspection Carousel','/work/lilly','One motor indexes ten syringes past a camera and turns each one 360°. Senior Design for Eli Lilly','eli lilly syringe inspection carousel senior design camera vision gripper gear motor fmea iso 14971 requirements verification plan enclosure budget poster cad medical device'],
     ['Arterial Flow Study','/work/arterial-flow','Pulsing blood flow past an off-center coronary plaque in ANSYS Fluent','arterial flow cfd stenosis coronary artery blood plaque ansys fluent wall shear stress osi rrt tawss pressure drop backflow carreau yasuda non-newtonian pulsatile research bmes cmbe'],
-    ['Arterial Flow Study: the poster','/work/arterial-flow#poster','Download the BMES CMBE 2027 poster (PDF)','poster pdf download bmes cmbe 2027 stenosis'],
+    ['Arterial Flow Study: the poster','/work/arterial-flow#poster','Open the BMES CMBE 2027 poster full screen, or download the PDF','poster pdf download full screen zoom enlarge bmes cmbe 2027 stenosis'],
     ['Arterial Flow Study: flow fields','/work/arterial-flow#explore','Velocity, flow paths and wall shear for all four cases','velocity pathlines flow paths wall shear contours renders 0% 30% 70% 90%'],
     ['Arterial Flow Study: oscillating shear','/work/arterial-flow#osi','Where the wall shear flips direction over a beat','osi oscillatory shear index rrt residence time maps'],
     ['Arterial Flow Study: checks','/work/arterial-flow#checks','Time step, mesh and Poiseuille checks, plus the model limits','verification validation mesh independence time step poiseuille gci limits'],
@@ -431,6 +431,144 @@
       var t=e.target, typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable);
       if(e.key==='/'&&!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();open();}
     });
+  }
+
+  /* ---- full-screen image viewer: a[data-zoom] opens its href in a dialog you can zoom (wheel, pinch, double-click, buttons, keys) and drag around.
+         Without JS or <dialog> the link just opens the image. ---- */
+  var zLinks=d.querySelectorAll('a[data-zoom]');
+  if(zLinks.length&&typeof HTMLDialogElement==='function'){
+    var ico={
+      out:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+      inn:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+      fit:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5v-4h4M16.5 7.5v-4h-4M3.5 12.5v4h4M16.5 12.5v4h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      dl:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v9M6 9l4 4 4-4M4 16.5h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      x:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>'
+    };
+    var coarse=!!(window.matchMedia&&matchMedia('(pointer: coarse)').matches);
+    var zv=mk('dialog','zv');
+    zv.setAttribute('aria-labelledby','zvTitle');
+    zv.innerHTML='<div class="zv-stage"><img class="zv-img" alt="" draggable="false"></div>'+
+      '<div class="zv-top"><p class="zv-title" id="zvTitle"></p><div class="zv-tools" role="toolbar" aria-label="Zoom">'+
+      '<button type="button" class="zv-b" data-z="out" aria-label="Zoom out">'+ico.out+'</button>'+
+      '<span class="zv-pct" aria-live="polite">100%</span>'+
+      '<button type="button" class="zv-b" data-z="in" aria-label="Zoom in">'+ico.inn+'</button>'+
+      '<button type="button" class="zv-b" data-z="fit" aria-label="Fit to screen">'+ico.fit+'</button>'+
+      '<a class="zv-b zv-dl" download hidden aria-label="Download the PDF">'+ico.dl+'<span>PDF</span></a>'+
+      '<button type="button" class="zv-b zv-x" data-z="close" aria-label="Close">'+ico.x+'</button></div></div>'+
+      '<p class="zv-load" hidden>Loading full resolution…</p>'+
+      '<p class="zv-help">'+(coarse?'Pinch to zoom, drag to move, double-tap to zoom in.':'Scroll to zoom, drag to move, double-click to zoom in. Esc closes.')+'</p>';
+    d.body.appendChild(zv);
+    var st=zv.querySelector('.zv-stage'), zi=zv.querySelector('.zv-img'), zt=zv.querySelector('.zv-title'), zp=zv.querySelector('.zv-pct'),
+        zl=zv.querySelector('.zv-load'), zh=zv.querySelector('.zv-help'), zd=zv.querySelector('.zv-dl'),
+        bOut=zv.querySelector('[data-z="out"]'), bIn=zv.querySelector('[data-z="in"]'), bFit=zv.querySelector('[data-z="fit"]');
+    var W=0,H=0,nw=1,nh=1,s=1,x=0,y=0,fs=1,maxS=1,trig=null,ptrs={},np=0,pinch=null,last=null,moved=false,tap=0,tapX=0,tapY=0,lastType='mouse';
+    var PAD=coarse?8:28, TOP=coarse?56:64;
+    function measure(){var r=st.getBoundingClientRect();W=r.width;H=r.height;fs=Math.min((W-2*PAD)/nw,(H-TOP-PAD)/nh);maxS=Math.max(1,fs*1.01);}
+    function clamp(){
+      var iw=nw*s, ih=nh*s;
+      x=iw<=W-2*PAD?(W-iw)/2:Math.min(PAD,Math.max(W-iw-PAD,x));
+      y=ih<=H-TOP-PAD?TOP+(H-TOP-PAD-ih)/2:Math.min(TOP,Math.max(H-ih-PAD,y));
+    }
+    function apply(anim){
+      clamp();
+      zi.classList.toggle('anim',!!anim&&!reduce);
+      zi.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+s.toFixed(5)+')';
+      zp.textContent=Math.round(s/fs*100)+'%';
+      bOut.disabled=s<=fs*1.001; bIn.disabled=s>=maxS*0.999;
+      st.classList.toggle('can-pan',s>fs*1.001);
+    }
+    function zoomTo(ns,px,py,anim){
+      ns=Math.max(fs,Math.min(maxS,ns));
+      if(px==null){px=W/2;py=(H+TOP)/2;}
+      x=px-(px-x)*(ns/s); y=py-(py-y)*(ns/s); s=ns; apply(anim);
+    }
+    function fit(anim){s=fs;apply(anim);}
+    function quiet(){zh.classList.add('gone');}
+    function detail(){return Math.min(maxS,Math.max(fs*3,0.5));}
+    function toggleAt(px,py){quiet();if(s>fs*1.05)fit(true);else zoomTo(detail(),px,py,true);}
+    function local(e){var r=st.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+
+    function openZ(a){
+      trig=a; nw=+a.getAttribute('data-zoom-w')||1; nh=+a.getAttribute('data-zoom-h')||1;
+      var full=a.getAttribute('href'), prev=a.querySelector('img');
+      zt.textContent=a.getAttribute('data-zoom-title')||'';
+      var dl=a.getAttribute('data-zoom-dl'); zd.hidden=!dl; if(dl)zd.setAttribute('href',dl);
+      zi.alt=prev?prev.alt:''; zi.style.width=nw+'px'; zi.style.height=nh+'px';
+      zh.classList.remove('gone');
+      zl.textContent='Loading full resolution…';
+      var im=new Image();
+      im.onload=function(){zi.src=full;zl.hidden=true;};
+      im.onerror=function(){zl.hidden=false;zl.textContent='The full-size image did not load. The PDF has the full poster.';};
+      im.src=full;
+      if(im.complete&&im.naturalWidth){zi.src=full;zl.hidden=true;}
+      else{zi.src=prev?(prev.currentSrc||prev.src):full;zl.hidden=false;}
+      d.documentElement.classList.add('zv-lock');
+      zv.showModal();
+      measure(); fit(false);
+      zv.querySelector('[data-z="close"]').focus();
+    }
+    zv.addEventListener('close',function(){
+      d.documentElement.classList.remove('zv-lock'); ptrs={};np=0;pinch=null;
+      if(trig){try{trig.focus({preventScroll:true});}catch(e){trig.focus();}}
+    });
+    Array.prototype.forEach.call(zLinks,function(a){
+      if(coarse){var hint=a.querySelector('.zoom-hint');if(hint&&hint.lastChild&&hint.lastChild.nodeType===3)hint.lastChild.nodeValue='Tap to enlarge';}
+      var warm=function(){if(!a._warm){a._warm=1;var p=new Image();p.src=a.getAttribute('href');}};
+      a.addEventListener('pointerenter',warm); a.addEventListener('focus',warm); a.addEventListener('touchstart',warm,{passive:true});
+      a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();openZ(a);});
+    });
+
+    zv.querySelector('.zv-tools').addEventListener('click',function(e){
+      var b=e.target.closest('[data-z]'); if(!b)return; var k=b.getAttribute('data-z'); quiet();
+      if(k==='close')zv.close(); else if(k==='fit')fit(true); else zoomTo(s*(k==='in'?1.6:1/1.6),null,null,true);
+    });
+    zv.addEventListener('keydown',function(e){
+      if(e.target.closest&&e.target.closest('.zv-tools')&&(e.key==='Enter'||e.key===' '))return;
+      var k=e.key, step=90;
+      if(k==='+'||k==='='){zoomTo(s*1.6,null,null,true);}
+      else if(k==='-'||k==='_'){zoomTo(s/1.6,null,null,true);}
+      else if(k==='0'){fit(true);}
+      else if(k==='ArrowLeft'){x+=step;apply(true);} else if(k==='ArrowRight'){x-=step;apply(true);}
+      else if(k==='ArrowUp'){y+=step;apply(true);} else if(k==='ArrowDown'){y-=step;apply(true);}
+      else return;
+      e.preventDefault(); quiet();
+    });
+    st.addEventListener('wheel',function(e){
+      e.preventDefault(); quiet(); var p=local(e), dy=e.deltaMode===1?e.deltaY*16:e.deltaY;
+      zoomTo(s*Math.exp(-dy*(e.ctrlKey?0.01:0.0016)),p.x,p.y,false);
+    },{passive:false});
+    st.addEventListener('dblclick',function(e){if(lastType==='touch')return;var p=local(e);toggleAt(p.x,p.y);});
+    st.addEventListener('pointerdown',function(e){
+      lastType=e.pointerType; try{st.setPointerCapture(e.pointerId);}catch(_){}
+      ptrs[e.pointerId]=local(e); np=Object.keys(ptrs).length; moved=false;
+      if(np===2){var k=Object.keys(ptrs),a=ptrs[k[0]],b=ptrs[k[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,s:s,mx:(a.x+b.x)/2,my:(a.y+b.y)/2,x:x,y:y};}
+      else{last=ptrs[e.pointerId];st.classList.add('dragging');}
+      zi.classList.remove('anim');
+    });
+    st.addEventListener('pointermove',function(e){
+      if(!ptrs[e.pointerId])return; var p=local(e); ptrs[e.pointerId]=p;
+      if(np>=2&&pinch){
+        var k=Object.keys(ptrs),a=ptrs[k[0]],b=ptrs[k[1]],dd=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+        var ns=Math.max(fs,Math.min(maxS,pinch.s*dd/pinch.d)), ix=(pinch.mx-pinch.x)/pinch.s, iy=(pinch.my-pinch.y)/pinch.s;
+        s=ns; x=mx-ix*ns; y=my-iy*ns; moved=true; quiet(); apply(false);
+      }else if(last){
+        var dx=p.x-last.x, dy=p.y-last.y; if(Math.abs(dx)+Math.abs(dy)>2){moved=true;quiet();}
+        x+=dx; y+=dy; last=p; apply(false);
+      }
+    });
+    function up(e){
+      if(!ptrs[e.pointerId])return; var p=ptrs[e.pointerId]; delete ptrs[e.pointerId]; np=Object.keys(ptrs).length;
+      if(np===1){var k=Object.keys(ptrs)[0];last=ptrs[k];pinch=null;return;}
+      if(np===0){
+        st.classList.remove('dragging'); pinch=null; last=null;
+        if(e.type==='pointerup'&&e.pointerType==='touch'&&!moved){
+          var now=Date.now();
+          if(now-tap<320&&Math.abs(p.x-tapX)<30&&Math.abs(p.y-tapY)<30){tap=0;toggleAt(p.x,p.y);} else {tap=now;tapX=p.x;tapY=p.y;}
+        }
+      }
+    }
+    st.addEventListener('pointerup',up); st.addEventListener('pointercancel',up);
+    addEventListener('resize',function(){if(!zv.open)return;var atFit=s<=fs*1.001;measure();if(atFit)s=fs;else s=Math.max(fs,Math.min(maxS,s));apply(false);});
   }
 
   /* ---- copy email ---- */

@@ -22,7 +22,8 @@ public/
     site.css         All styles, shared by every page
     site.js          Shared behavior: stat count-up and highlights, scroll reveals, the Projects menu in the top bar,
                      the Lilly carousel animation, the CFD field tabs (with the sliding pill), magnetic buttons,
-                     the poster button that turns into a progress bar, likes, and the search in the top bar
+                     the poster button that turns into a progress bar, likes, the search in the top bar, and the
+                     full-screen image viewer (any link with data-zoom opens its image there, with zoom and drag)
   404.html           Shown for any missing page
   favicon.svg        Browser tab icon: white PS on the dark rounded square, drawn as outlines so it looks the same everywhere
   favicon.ico        Same icon as a 32 px fallback for browsers that skip SVG icons
@@ -36,7 +37,8 @@ public/
                              the poster itself and its results panel, and four figures cropped from the open-access Polymer paper (CC BY-NC 4.0)
     cfd/                     First-round (v1) Fluent renders. No longer shown on the site
     cfd2/                    v2 renders at peak flow: vel_, path_ and wss_ for 00/30/70/90, the 90% close-up and 3D view,
-                             the OSI maps, the poster preview and card-jet.jpg (home card)
+                             the OSI maps, the poster preview, poster-full.jpg (the poster at 100 dpi, 4800 x 3600,
+                             for the full-screen viewer) and card-jet.jpg (home card)
     meniscus/                Ansys Mechanical exports for the meniscal root study: setup views, contact pressure and hoop stress
                              on fixed scales, intact vs. tear, repair deformation, and the home card image
     lilly/                   Eli Lilly project: logo, team photo, enclosure render, exploded carousel
@@ -97,7 +99,7 @@ To add a project to likes, add its page name (for example `robot`) to the `SLUGS
 
 ## Search
 
-The magnifier in the top bar opens a search field (the `/` key opens it too). Results come from the `IDX` list in `public/assets/site.js`: one row per page or section with a title, link, short description and extra keywords. Add a row there when you add a project or section.
+The round magnifier button in the top bar stretches into a search field (the `/` key opens it too). Results come from the `IDX` list in `public/assets/site.js`: one row per page or section with a title, link, short description and extra keywords. Add a row there when you add a project or section.
 
 ## Strava link
 
