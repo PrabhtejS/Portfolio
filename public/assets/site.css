@@ -2,15 +2,15 @@
    Layout: cool porcelain paper. Text and figures share one left edge; rules separate sections.
    Type: one family (Archivo) whose width axis carries the voice: expanded for names and results,
    regular for prose, semi-condensed for data and drawing labels.
-   Color: cobalt marks links, the primary action, the live parts of the drawings and highlighted results.
+   Color: deep teal marks links, the primary action, the live parts of the drawings and highlighted results.
    Motion: figures count up and get highlighted once, sections settle in as they scroll into view,
    and the project rail revolves until someone takes control of it. All of it is off for reduced motion. */
 :root{
   /* dimmed porcelain: the page and its cards sit a few steps below white to cut glare */
   --paper:#E3E7ED; --white:#F1F3F7; --ink:#141A26; --ink-2:#465061;
-  --accent:#1F43C8; --accent-dark:#17339E; --accent-bright:#5C7CFF; --rule:#C6CDD8;
-  --plate:#D8DDE5; --accent-soft:rgba(31,67,200,.10); --grid:rgba(20,26,38,.055);
-  --hl:rgba(92,124,255,.28);
+  --accent:#0B6466; --accent-dark:#074A4C; --accent-bright:#2E9E9A; --rule:#C6CDD8;
+  --plate:#D8DDE5; --accent-soft:rgba(11,100,102,.10); --grid:rgba(20,26,38,.055);
+  --hl:rgba(46,158,154,.28);
   --bw-black:#16191A;
   /* names used inside the engineering drawings */
   --bg:var(--paper); --surface:var(--white); --surface-2:var(--plate); --fg:var(--ink); --muted:var(--ink-2); --line:var(--rule); --render-bg:var(--white);
@@ -632,4 +632,95 @@ table.stack td .d{display:block;margin:.15rem 0 0}
   .fe-grid.g3,.fe-grid.g5{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fig.sx{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .fig.sx > svg{width:500px;max-width:none}
+}
+
+/* ---------- additions, Dec 2026: three-up charts, poster block, flow-field stack ---------- */
+.charts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:880px){.charts.three{grid-template-columns:minmax(0,1fr)}}
+.poster-fig img{width:100%;height:auto;border:1px solid var(--rule)}
+.poster-dl{margin-top:1.4rem!important}
+.stack .stage{display:block;padding:.6rem .9rem .4rem}
+.fset{display:grid;gap:.45rem}
+.fset[hidden]{display:none}
+.srow{display:grid;grid-template-columns:2.6rem minmax(0,1fr);align-items:center;gap:.6rem}
+.slab{font-size:.8125rem;font-weight:700;font-stretch:90%;color:var(--ink);font-variant-numeric:tabular-nums}
+.stack .stage .srow img{width:100%;height:auto;opacity:1;grid-area:auto}
+.ckey{display:flex;align-items:center;gap:.6rem;margin:.7rem 0 0 3.2rem;font-size:.8125rem;font-stretch:90%;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.ck-bar{flex:1;max-width:22rem;height:.55rem;border-radius:2px;background:linear-gradient(90deg,#0000FF,#00FFFF,#00FF00,#FFFF00,#FF0000)}
+@media (max-width:560px){.srow{grid-template-columns:2.1rem minmax(0,1fr)}.ckey{margin-left:2.7rem}}
+
+/* ---------- tab pill glide: the selected tab's background slides to the new tab ---------- */
+.seg.glide{position:relative;isolation:isolate}
+.seg.glide button[aria-selected="true"]{background:transparent;box-shadow:none}
+.seg-pill{position:absolute;left:0;top:0;z-index:-1;border-radius:6px;background:var(--white);box-shadow:0 0 0 1px var(--rule),0 1px 2px rgba(20,26,38,.08);pointer-events:none;transition:transform .35s var(--ease),width .35s var(--ease),height .35s var(--ease)}
+.seg-pill.no-anim{transition:none}
+
+/* ---------- magnetic buttons ---------- */
+.btn.magnetic,.js .btn{transition:background .2s,transform .35s var(--ease)}
+.btn.is-pulled{transition:background .2s,transform .12s linear}
+
+/* ---------- download button that turns into a progress bar ---------- */
+.dl-progress{position:relative;display:inline-flex;align-items:baseline;gap:.6rem;overflow:hidden;min-width:15.5rem}
+.dl-progress .dl-label,.dl-progress .dl-sub{position:relative;z-index:1}
+.dl-progress .dl-sub{font-size:.8125rem;font-weight:500;opacity:.85}
+.dl-progress .dl-bar{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--accent-dark);transform-origin:left center;transform:scaleX(0);transition:transform .2s linear}
+.dl-progress.busy{background:var(--accent);cursor:progress}
+.dl-progress.busy .dl-bar{transform:scaleX(var(--p,0))}
+.dl-progress.done{background:var(--accent-dark)}
+
+/* ---------- likes ---------- */
+.like{display:inline-flex;align-items:center;gap:.45rem;font:inherit;font-size:.875rem;font-weight:600;color:var(--ink-2);background:var(--white);border:1px solid var(--rule);border-radius:999px;padding:.32rem .8rem .32rem .65rem;cursor:pointer;line-height:1.4;transition:border-color .2s,color .2s,background .2s}
+.like:hover{border-color:var(--ink);color:var(--ink)}
+.like svg{width:1rem;height:1rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;transition:transform .3s var(--ease)}
+.like svg path{fill:transparent;transition:fill .2s}
+.like[aria-pressed="true"]{color:var(--accent-dark);border-color:var(--accent);background:var(--accent-soft)}
+.like[aria-pressed="true"] svg path{fill:currentColor}
+.like.pop svg{transform:scale(1.25)}
+.like-n{min-width:1.1em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.like-n:empty{display:none}
+.like-n.skel{display:inline-block;width:1.4em;height:.85em;border-radius:3px;background:linear-gradient(90deg,var(--plate) 0%,var(--white) 50%,var(--plate) 100%);background-size:200% 100%;animation:skel 1.2s ease-in-out infinite}
+.like-n.fade-in{animation:fadeIn .35s var(--ease)}
+@keyframes skel{from{background-position:100% 0}to{background-position:-100% 0}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:none}}
+.pc-like{margin-left:auto}
+.cp-like{margin-top:1.75rem}
+
+/* ---------- search that expands from an icon ---------- */
+.srch{position:relative;display:flex;align-items:center;margin-left:.25rem}
+.srch-form{display:flex;align-items:center;gap:.25rem;margin:0}
+.srch-btn{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:6px;background:transparent;color:var(--ink-2);cursor:pointer;flex:none}
+.srch-btn:hover{color:var(--ink);background:var(--plate)}
+.srch-btn svg{width:18px;height:18px}
+.srch-field{width:0;opacity:0;padding:0;border:1px solid transparent;border-radius:6px;font:inherit;font-size:.9375rem;color:var(--ink);background:var(--white);height:38px;transition:width .35s var(--ease),opacity .2s,padding .35s var(--ease),border-color .2s}
+.srch.open .srch-field{width:min(16rem,52vw);opacity:1;padding:0 .7rem;border-color:var(--rule)}
+.srch.open .srch-field:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.srch-res{position:absolute;right:0;top:calc(100% + 8px);width:min(24rem,calc(100vw - 32px));max-height:min(26rem,70vh);overflow:auto;list-style:none;margin:0;padding:.35rem;background:var(--white);border:1px solid var(--rule);border-radius:8px;box-shadow:0 10px 30px rgba(20,26,38,.14);z-index:40}
+.srch-res li{max-width:none}
+.srch-res a{display:block;padding:.5rem .65rem;border-radius:6px;text-decoration:none;color:var(--ink)}
+.srch-res a .rt{display:block;font-weight:650;font-size:.9375rem}
+.srch-res a .rd{display:block;font-size:.8125rem;color:var(--ink-2);line-height:1.4;margin-top:.1rem}
+.srch-res a:hover,.srch-res a.act{background:var(--accent-soft)}
+.srch-res a.act .rt{color:var(--accent-dark)}
+.srch-res .none{padding:.6rem .65rem;font-size:.875rem;color:var(--ink-2)}
+.srch-res mark{background:var(--hl);color:inherit;padding:0 .05em}
+@media (max-width:700px){
+  .nav .wrap{position:relative}
+  .srch.open{position:absolute;left:16px;right:16px;top:11px;margin:0;z-index:5;background:var(--paper)}
+  .srch.open .srch-field{width:100%;flex:1}
+  .srch.open .srch-res{left:0;right:0;width:auto}
+}
+@media (max-width:480px){
+  .nav .wrap{gap:.5rem}
+  .nav-list > li > a,.dd-btn{padding:.35rem .3rem;font-size:.875rem}
+  .nav-list{gap:0}
+  .srch{margin-left:0}
+  .srch-btn{width:32px;height:34px}
+}
+@media (max-width:389px){
+  .nav-list > li > a,.dd-btn{padding:.32rem .2rem;font-size:.8438rem}
+  .dd-btn svg{display:none}
+}
+@media (max-width:340px){
+  .nav-list > li > a,.dd-btn{padding:.3rem .14rem;font-size:.78rem}
+  .srch-btn{width:28px}
 }

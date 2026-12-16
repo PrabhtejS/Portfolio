@@ -178,6 +178,260 @@
     });
   }
 
+
+  /* ======== added Dec 2026 ======== */
+  var fine=!!(window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches);
+  function mk(tag,cls,html){var e=d.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+  var store={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}}};
+
+  /* ---- tab pill glide: one pill sits behind the selected tab and slides to the next one ---- */
+  each('.seg[role="tablist"]',function(seg){
+    seg.classList.add('glide');
+    var pill=mk('span','seg-pill no-anim'); pill.setAttribute('aria-hidden','true'); seg.insertBefore(pill,seg.firstChild);
+    function place(){
+      var b=seg.querySelector('[aria-selected="true"]'); if(!b||!b.offsetWidth)return;
+      pill.style.width=b.offsetWidth+'px'; pill.style.height=b.offsetHeight+'px';
+      pill.style.transform='translate('+b.offsetLeft+'px,'+b.offsetTop+'px)';
+    }
+    place(); requestAnimationFrame(function(){requestAnimationFrame(function(){pill.classList.remove('no-anim');});});
+    if('MutationObserver' in window)new MutationObserver(place).observe(seg,{attributes:true,subtree:true,attributeFilter:['aria-selected']});
+    addEventListener('resize',place);
+    if(d.fonts&&d.fonts.ready)d.fonts.ready.then(place);
+  });
+
+  /* ---- tabs that switch whole panels (arterial flow page: velocity, flow paths, wall shear) ---- */
+  each('[data-tabs]',function(group){
+    var wrap=$(group.getAttribute('data-tabs')); if(!wrap)return;
+    var tabs=group.querySelectorAll('[role="tab"]'), cap=wrap.querySelector('figcaption'), hi=wrap.querySelector('.ck-hi');
+    function pick(i){
+      Array.prototype.forEach.call(tabs,function(x,j){x.setAttribute('aria-selected',j===i?'true':'false');x.tabIndex=j===i?0:-1;});
+      var v=tabs[i].getAttribute('data-val');
+      each('.fset',function(p){var on=p.getAttribute('data-val')===v;p.hidden=!on;if(on&&cap)cap.innerHTML=p.getAttribute('data-cap');},wrap);
+      if(hi&&hi.getAttribute('data-'+v))hi.textContent=hi.getAttribute('data-'+v);
+    }
+    Array.prototype.forEach.call(tabs,function(tb,i){
+      tb.addEventListener('click',function(){pick(i);});
+      tb.addEventListener('keydown',function(e){
+        if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+        e.preventDefault(); var n=tabs.length, k=(i+(e.key==='ArrowRight'?1:n-1))%n; pick(k); tabs[k].focus();
+      });
+    });
+  });
+
+  /* ---- magnetic buttons: a filled button leans a few pixels toward a nearby mouse pointer ---- */
+  if(fine&&!reduce){
+    var mags=d.querySelectorAll('.btn'), mx=-1e4, my=-1e4, mraf=0;
+    function pull(){
+      mraf=0;
+      Array.prototype.forEach.call(mags,function(b){
+        if(b.classList.contains('busy')){b.style.transform='';return;}
+        var r=b.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight)return;
+        var cx=r.left+r.width/2, cy=r.top+r.height/2, dx=mx-cx, dy=my-cy, rx=r.width/2+36, ry=r.height/2+30;
+        var k=(dx*dx)/(rx*rx)+(dy*dy)/(ry*ry);
+        if(k<1){b.classList.add('is-pulled');b.style.transform='translate('+(dx/rx*7).toFixed(1)+'px,'+(dy/ry*5).toFixed(1)+'px)';}
+        else if(b.classList.contains('is-pulled')){b.classList.remove('is-pulled');b.style.transform='';}
+      });
+    }
+    d.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;if(!mraf)mraf=requestAnimationFrame(pull);},{passive:true});
+    d.addEventListener('mouseleave',function(){mx=my=-1e4;if(!mraf)mraf=requestAnimationFrame(pull);});
+    addEventListener('scroll',function(){if(!mraf)mraf=requestAnimationFrame(pull);},{passive:true});
+  }
+
+  /* ---- download button that turns into a progress bar, then saves the file ---- */
+  each('a.dl-progress',function(a){
+    var label=a.querySelector('.dl-label'), sub=a.querySelector('.dl-sub'), live=mk('span','vh');
+    live.setAttribute('aria-live','polite'); a.parentNode.appendChild(live);
+    var orig=label.textContent, origSub=sub?sub.textContent:'';
+    function reset(){a.classList.remove('busy','done');a.removeAttribute('aria-busy');a.style.removeProperty('--p');label.textContent=orig;if(sub)sub.textContent=origSub;}
+    function set(p){a.style.setProperty('--p',p.toFixed(3));if(sub)sub.textContent=Math.round(p*100)+'%';}
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
+      if(!window.fetch||!window.Blob||!window.URL||!URL.createObjectURL)return;
+      e.preventDefault();
+      if(a.classList.contains('busy'))return;
+      var href=a.getAttribute('href'), name=href.split('/').pop(), total=+a.getAttribute('data-size')||0;
+      a.classList.remove('done'); a.classList.add('busy'); a.setAttribute('aria-busy','true'); label.textContent='Downloading'; set(0);
+      live.textContent='Downloading the poster.';
+      fetch(href,{credentials:'same-origin'}).then(function(r){
+        if(!r.ok)throw new Error(r.status);
+        var len=+r.headers.get('Content-Length')||0, type=r.headers.get('Content-Type')||'application/octet-stream';
+        if(len&&!r.headers.get('Content-Encoding'))total=len;
+        if(!r.body||!r.body.getReader)return r.blob();
+        var rd=r.body.getReader(), got=0, parts=[];
+        return (function pump(){return rd.read().then(function(x){
+          if(x.done)return new Blob(parts,{type:type});
+          parts.push(x.value); got+=x.value.length; if(total)set(Math.min(.99,got/total));
+          return pump();
+        });})();
+      }).then(function(blob){
+        set(1);
+        var u=URL.createObjectURL(blob), t=d.createElement('a'); t.href=u; t.download=name; t.style.display='none';
+        d.body.appendChild(t); t.click(); t.remove(); setTimeout(function(){URL.revokeObjectURL(u);},5000);
+        setTimeout(function(){a.classList.remove('busy');a.classList.add('done');label.textContent='Downloaded';if(sub)sub.textContent='Check your downloads';live.textContent='Poster downloaded.';},250);
+        setTimeout(reset,4000);
+      }).catch(function(){reset();location.href=href;});
+    });
+  });
+
+  /* ---- likes: one heart per project, counted by /api/likes. The count shows a skeleton until it arrives.
+     Without the API (not set up yet, or offline) the heart still remembers the like in this browser. ---- */
+  var SLUGS=['lilly','arterial-flow','humidity-sensor','meniscal-root','robot','design-notebook'];
+  var HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3l-1.3-1.2C5.9 14.8 3 12.2 3 8.9 3 6.3 5 4.3 7.6 4.3c1.6 0 3.2.8 4.4 2 1.2-1.2 2.8-2 4.4-2C19 4.3 21 6.3 21 8.9c0 3.3-2.9 5.9-7.7 10.2L12 20.3z"/></svg>';
+  var likes=[], likeMode='loading';
+  function likeBtn(slug,title){
+    var b=mk('button','like',HEART+'<span class="like-l">Like</span><span class="like-n skel" aria-hidden="true"></span>');
+    b.type='button'; b.setAttribute('data-like',slug);
+    var mine=store.get('liked:'+slug)==='1';
+    b.setAttribute('aria-pressed',mine?'true':'false');
+    b._title=title; b._n=null; label(b);
+    likes.push(b); return b;
+  }
+  function label(b){
+    var on=b.getAttribute('aria-pressed')==='true', n=b._n;
+    b.querySelector('.like-l').textContent=on?'Liked':'Like';
+    b.setAttribute('aria-label',(on?'Liked: ':'Like ')+b._title+(n!=null?', '+n+(n===1?' like':' likes'):''));
+  }
+  function showCount(b,n,anim){
+    var el=b.querySelector('.like-n'); b._n=n;
+    el.classList.remove('skel');
+    el.textContent=n>0?String(n):'';
+    if(anim&&n>0){el.classList.remove('fade-in');void el.offsetWidth;el.classList.add('fade-in');}
+    label(b);
+  }
+  function dropCounts(){likeMode='local';likes.forEach(function(b){var el=b.querySelector('.like-n');el.classList.remove('skel');el.textContent='';b._n=null;label(b);});}
+  var pm=location.pathname.match(/^\/work\/([a-z-]+?)(?:\.html)?\/?$/);
+  if(pm&&SLUGS.indexOf(pm[1])>-1){
+    var hero=d.querySelector('.cp-hero .wrap'), h1=d.querySelector('.cp-hero h1');
+    if(hero){
+      var holder=mk('div','cp-like'), after=hero.querySelector('.cp-stats')||hero.querySelector('.cp-meta');
+      holder.appendChild(likeBtn(pm[1],'this project'));
+      if(after&&after.parentNode===hero)hero.insertBefore(holder,after.nextSibling);else hero.appendChild(holder);
+    }
+  }
+  each('.pcard .pc-btn',function(btn){
+    var mm=(btn.getAttribute('href')||'').match(/^\/work\/([a-z-]+)/); if(!mm||SLUGS.indexOf(mm[1])<0)return;
+    var card=btn.closest('.pcard'), t=card&&card.querySelector('.pc-title'), row=btn.parentNode;
+    if(!row.classList.contains('pc-links')){row=mk('div','pc-links');btn.parentNode.insertBefore(row,btn);row.appendChild(btn);}
+    var b=likeBtn(mm[1],t?t.textContent:mm[1]); b.classList.add('pc-like'); row.appendChild(b);
+  });
+  if(likes.length){
+    var want=likes.map(function(b){return b.getAttribute('data-like');}).filter(function(s,i,a){return a.indexOf(s)===i;});
+    var gotCounts=function(j){
+      likeMode='server';
+      likes.forEach(function(b){
+        var s=b.getAttribute('data-like');
+        if(j.liked&&s in j.liked){b.setAttribute('aria-pressed',j.liked[s]?'true':'false');store.set('liked:'+s,j.liked[s]?'1':null);}
+        showCount(b,(j.counts&&j.counts[s])||0,true);
+      });
+    };
+    var timer=setTimeout(dropCounts,6000);
+    if(window.fetch)fetch('/api/likes?slugs='+want.join(','),{headers:{Accept:'application/json'}})
+      .then(function(r){if(!r.ok)throw 0;return r.json();})
+      .then(function(j){clearTimeout(timer);if(likeMode==='loading')gotCounts(j);})
+      .catch(function(){clearTimeout(timer);dropCounts();});
+    else dropCounts();
+    likes.forEach(function(b){
+      b.addEventListener('click',function(){
+        var s=b.getAttribute('data-like'), on=b.getAttribute('aria-pressed')!=='true';
+        var same=likes.filter(function(x){return x.getAttribute('data-like')===s;});
+        same.forEach(function(x){x.setAttribute('aria-pressed',on?'true':'false');if(x._n!=null)x._n=Math.max(0,x._n+(on?1:-1));label(x);if(x._n!=null)showCount(x,x._n,false);});
+        store.set('liked:'+s,on?'1':null);
+        if(!reduce){b.classList.add('pop');setTimeout(function(){b.classList.remove('pop');},300);}
+        if(likeMode!=='server')return;
+        fetch('/api/likes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:s})})
+          .then(function(r){if(!r.ok)throw 0;return r.json();})
+          .then(function(j){same.forEach(function(x){x.setAttribute('aria-pressed',j.liked?'true':'false');showCount(x,j.count,false);});store.set('liked:'+s,j.liked?'1':null);})
+          .catch(function(){});
+      });
+    });
+  }
+
+  /* ---- search: the magnifier opens into a field; results come from the list below ---- */
+  var IDX=[
+    ['About','/#about','Background, education and research','unc charlotte mechanical engineering biomedical concentration minors biology chemistry ronnie student senior'],
+    ['All projects','/#projects','Six projects, from a sponsored medical device build to research and coursework','projects portfolio work'],
+    ['R&D Mechanical Engineering Co-op, Merz Aesthetics','/#exp-merz','V&V protocols for Ultherapy PRIME, a verification fixture and a heat-staking study','merz aesthetics co-op internship job experience r&d verification validation v&v protocol protocols ultherapy prime heat staking ultrasonic welding thermal bonding injection molded fixture transducer astm d4332 solidworks pdm mastercontrol gd&t drawings capa quality regulatory design controls'],
+    ['Mechanical Engineering Intern, Watlington Engineering','/#exp-watlington','Revit mechanical layouts for 4 renovation projects','watlington engineering internship intern job experience revit mechanical layout building renovation university mecklenburg county bom bill of materials components design review failure mode'],
+    ['Research Fellow, National Science Foundation','/#experience','A custom resin printer for silicon carbide materials','nsf research fellow fellowship dlp resin printer silicon carbide uv visible projector precision'],
+    ['Undergraduate Researcher, UNC Charlotte','/#experience','Direct ink writing of flexible humidity sensors, poster and paper in Polymer','undergraduate research researcher direct ink writing diw humidity sensor polymer paper poster'],
+    ['Methods and skills','/#skills','Mechanical design, prototyping and verification, simulation','skills methods solidworks gd&t fixtures v&v protocols design controls iso 13485 iso 14971 ansys fluent simulation cfd fea'],
+    ['Outside engineering','/#outside','Hiking, running, weightlifting and climbing','hiking shortoff linville gorge running half marathon run club strava weightlifting lifting bouldering climbing photos'],
+    ['Contact','#contact','Email, LinkedIn, GitHub and Strava','contact email gmail linkedin github strava get in touch'],
+    ['Syringe Inspection Carousel','/work/lilly','One motor indexes ten syringes past a camera and turns each one 360°. Senior Design for Eli Lilly','eli lilly syringe inspection carousel senior design camera vision gripper gear motor fmea iso 14971 requirements verification plan enclosure budget poster cad medical device'],
+    ['Arterial Flow Study','/work/arterial-flow','Pulsing blood flow past an off-center coronary plaque in ANSYS Fluent','arterial flow cfd stenosis coronary artery blood plaque ansys fluent wall shear stress osi rrt tawss pressure drop backflow carreau yasuda non-newtonian pulsatile research bmes cmbe'],
+    ['Arterial Flow Study: the poster','/work/arterial-flow#poster','Download the BMES CMBE 2027 poster (PDF)','poster pdf download bmes cmbe 2027 stenosis'],
+    ['Arterial Flow Study: flow fields','/work/arterial-flow#explore','Velocity, flow paths and wall shear for all four cases','velocity pathlines flow paths wall shear contours renders 0% 30% 70% 90%'],
+    ['Arterial Flow Study: oscillating shear','/work/arterial-flow#osi','Where the wall shear flips direction over a beat','osi oscillatory shear index rrt residence time maps'],
+    ['Arterial Flow Study: checks','/work/arterial-flow#checks','Time step, mesh and Poiseuille checks, plus the model limits','verification validation mesh independence time step poiseuille gci limits'],
+    ['3D-Printed Humidity Sensor','/work/humidity-sensor','Direct ink writing of a silicon carbide and iron oxide sensor ink. Poster and a co-authored paper in Polymer','humidity sensor direct ink writing diw 3d printing silicon carbide iron oxide magnetic field polymer paper poster undergraduate research'],
+    ['Meniscal Root Repair Model','/work/meniscal-root','A finite element study in Ansys of how tibial tunnel placement changes knee loading','meniscus meniscal root repair knee fea finite element ansys mechanical tibial tunnel cartilage contact pressure hoop stress biomechanics orthopedic'],
+    ['Pick and Place Robotic Arm','/work/robot','A four-axis arm that sorts nine blocks by color. First place out of 180+ students','robot robotic arm pick and place arduino c++ controls wiring code color sensor joystick junior design competition first place team lead'],
+    ['Design Notebook','/work/design-notebook','Nine coursework design problems, each from requirement to checked part','design notebook sophomore coursework hand calculations cad fea drawings'],
+    ['Truss','/work/design-notebook#truss','Design notebook entry','truss statics'],
+    ['Box beam','/work/design-notebook#box-beam','Design notebook entry','box beam bending'],
+    ['Motor mount','/work/design-notebook#motor-mount','Design notebook entry','motor mount'],
+    ['Bracket design, drawings and FEA','/work/design-notebook#bracket-design','Design notebook entry','bracket design drawings fea gd&t'],
+    ['Gearbox','/work/design-notebook#gearbox','Design notebook entry','gearbox gears shaft'],
+    ['Pulley and belt','/work/design-notebook#pulley','Design notebook entry','pulley belt free body diagram'],
+    ['Lead screw stage','/work/design-notebook#lead-screw','Design notebook entry','lead screw linear stage'],
+    ['Motor selection','/work/design-notebook#motor-selection','Design notebook entry','motor selection torque']
+  ];
+  var navList=d.querySelector('.nav-list');
+  if(navList){
+    var li=mk('li','srch'), sid='srchQ', rid='srchRes';
+    li.innerHTML='<form class="srch-form" role="search" action="/"><label class="vh" for="'+sid+'">Search this site</label>'+
+      '<input id="'+sid+'" class="srch-field" type="search" placeholder="Search projects, skills, experience" autocomplete="off" spellcheck="false" tabindex="-1" aria-describedby="srchHint">'+
+      '<span class="vh" id="srchHint">Results appear below as you type. Press Down to move into them.</span>'+
+      '<button class="srch-btn" type="button" aria-label="Search" aria-expanded="false" aria-controls="'+rid+'"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>'+
+      '<ul class="srch-res" id="'+rid+'" hidden></ul><span class="vh" aria-live="polite" id="srchCount"></span></form>';
+    navList.appendChild(li);
+    var sf=li.querySelector('.srch-field'), sb=li.querySelector('.srch-btn'), sr=li.querySelector('.srch-res'), sc=li.querySelector('#srchCount');
+    var esc=function(t){return t.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+    var hiTxt=function(t,toks){
+      var ks=toks.filter(function(k){return k.length>1;}).map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');});
+      if(!ks.length)return esc(t);
+      return t.split(new RegExp('('+ks.join('|')+')','ig')).map(function(part,i){return i%2?'<mark>'+esc(part)+'</mark>':esc(part);}).join('');
+    };
+    var open=function(){li.classList.add('open');sb.setAttribute('aria-expanded','true');sf.tabIndex=0;setTimeout(function(){sf.focus();},reduce?0:60);};
+    var close=function(focusBtn){li.classList.remove('open');sb.setAttribute('aria-expanded','false');sf.tabIndex=-1;sr.hidden=true;sf.value='';sc.textContent='';if(focusBtn)sb.focus();};
+    var run=function(){
+      var q=sf.value.toLowerCase().trim(); if(!q){sr.hidden=true;sc.textContent='';return;}
+      var toks=q.split(/[^a-z0-9&%°.+-]+/).filter(Boolean);
+      var hits=IDX.map(function(e){
+        var t=e[0].toLowerCase(), hay=(t+' '+e[2]+' '+e[3]).toLowerCase(), sc2=0;
+        for(var i=0;i<toks.length;i++){var k=toks[i];if(hay.indexOf(k)<0)return null;sc2+=t.indexOf(k)===0?5:t.indexOf(k)>-1?3:(' '+e[3]+' ').indexOf(' '+k)>-1?2:1;}
+        return {e:e,s:sc2};
+      }).filter(Boolean).sort(function(a,b){return b.s-a.s;}).slice(0,8);
+      sr.innerHTML=hits.length?hits.map(function(h){return '<li><a href="'+h.e[1]+'"><span class="rt">'+hiTxt(h.e[0],toks)+'</span><span class="rd">'+hiTxt(h.e[2],toks)+'</span></a></li>';}).join(''):'<li class="none">No matches. Try a tool, a project or a skill, like “Fluent” or “V&amp;V”.</li>';
+      sr.hidden=false; sc.textContent=hits.length?hits.length+(hits.length===1?' result':' results'):'No results';
+    };
+    sb.addEventListener('click',function(){
+      if(!li.classList.contains('open')){open();return;}
+      var first=sr.querySelector('a'); if(sf.value&&first){location.href=first.getAttribute('href');close();return;}
+      close(true);
+    });
+    li.querySelector('form').addEventListener('submit',function(e){e.preventDefault();});
+    sf.addEventListener('input',run);
+    sf.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){e.preventDefault();close(true);}
+      else if(e.key==='ArrowDown'){var a=sr.querySelector('a');if(a){e.preventDefault();a.focus();}}
+      else if(e.key==='Enter'){var f=sr.querySelector('a');if(f){e.preventDefault();location.href=f.getAttribute('href');close();}}
+    });
+    sr.addEventListener('keydown',function(e){
+      var links=Array.prototype.slice.call(sr.querySelectorAll('a')), i=links.indexOf(d.activeElement);
+      if(e.key==='ArrowDown'&&i>-1){e.preventDefault();(links[i+1]||links[0]).focus();}
+      else if(e.key==='ArrowUp'&&i>-1){e.preventDefault();if(i===0)sf.focus();else links[i-1].focus();}
+      else if(e.key==='Escape'){e.preventDefault();close(true);}
+    });
+    sr.addEventListener('click',function(e){if(e.target.closest('a'))setTimeout(function(){close();},0);});
+    d.addEventListener('click',function(e){if(li.classList.contains('open')&&!li.contains(e.target))close();});
+    li.addEventListener('focusout',function(e){if(e.relatedTarget&&!li.contains(e.relatedTarget)&&!sf.value)close();});
+    d.addEventListener('keydown',function(e){
+      var t=e.target, typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable);
+      if(e.key==='/'&&!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();open();}
+    });
+  }
+
   /* ---- copy email ---- */
   var cb=$('copyEmail'), em=$('email');
   if(cb&&em)cb.addEventListener('click',function(){

@@ -6,11 +6,13 @@ A static portfolio: a home page plus one page per project. There are no framewor
 
 ```
 vercel.json          Vercel config: no install/build, serve public/, clean URLs, security headers
+api/
+  likes.js           Serverless function behind the like buttons (/api/likes). See "Likes" below
 public/
   index.html         Home: hero and results, About, the Projects list (one card per project), Experience, Outside engineering, Contact
   work/              One page per project; Vercel's clean URLs serve work/lilly.html at /work/lilly
     lilly.html             Syringe inspection carousel for Eli Lilly
-    arterial-flow.html     Arterial flow (CFD) study
+    arterial-flow.html     Arterial flow (CFD) study: v2 results at peak flow, the BMES CMBE 2027 poster, flow-field viewer, OSI maps, checks
     humidity-sensor.html   Undergraduate research: DIW-printed humidity sensor, with the poster
     meniscal-root.html     Meniscal root repair FE study (Orthopedic Biomechanics final project): results, Ansys plots,
                            model, the nine cases, how it was solved, discussion, limits, files and references
@@ -19,7 +21,8 @@ public/
   assets/
     site.css         All styles, shared by every page
     site.js          Shared behavior: stat count-up and highlights, scroll reveals, the Projects menu in the top bar,
-                     the Lilly carousel animation and the CFD viewer
+                     the Lilly carousel animation, the CFD field tabs (with the sliding pill), magnetic buttons,
+                     the poster button that turns into a progress bar, likes, and the search in the top bar
   404.html           Shown for any missing page
   favicon.svg        Browser tab icon: white PS on the dark rounded square, drawn as outlines so it looks the same everywhere
   favicon.ico        Same icon as a 32 px fallback for browsers that skip SVG icons
@@ -31,7 +34,9 @@ public/
     robot/                   Robot photo cropped to the arm, the joystick controller exploded view, and exploded renders from the FDR
     research/                Humidity sensor: the DIW printer (also the home card image), printing and droplet photos from the poster deck,
                              the poster itself and its results panel, and four figures cropped from the open-access Polymer paper (CC BY-NC 4.0)
-    cfd/                     ANSYS Fluent renders from the stenosis case and data files (card-jet.jpg is the carousel card crop)
+    cfd/                     First-round (v1) Fluent renders. No longer shown on the site
+    cfd2/                    v2 renders at peak flow: vel_, path_ and wss_ for 00/30/70/90, the 90% close-up and 3D view,
+                             the OSI maps, the poster preview and card-jet.jpg (home card)
     meniscus/                Ansys Mechanical exports for the meniscal root study: setup views, contact pressure and hoop stress
                              on fixed scales, intact vs. tear, repair deformation, and the home card image
     lilly/                   Eli Lilly project: logo, team photo, enclosure render, exploded carousel
@@ -61,7 +66,8 @@ The project write-ups link to these files. Each zip has its own README inside. `
 | `public/downloads/lilly-inspect-preliminary-design-review.pdf` | 1.6 MB | Preliminary design review deck, 19 slides |
 | `public/downloads/lilly-inspect-carousel-cad.zip` | 18 MB | SolidWorks carousel sub-assembly |
 | `public/downloads/lilly-inspect-full-assembly-cad.zip` | 32 MB | SolidWorks full machine, carousel and enclosure |
-| `public/downloads/stenosis-cfd-model-files.zip` | 1.5 MB | Artery geometry (STEP, IGES, SolidWorks), Fluent Meshing workflow, inlet waveform, Fluent result renders |
+| `public/downloads/stenosis-cfd-bmes-poster.pdf` | 1.1 MB | BMES CMBE 2027 poster (48 × 36 in), Effect of Stenosis Severity on Pulsatile Flow Past an Eccentric Coronary Plaque |
+| `public/downloads/stenosis-cfd-model-files.zip` | 1.5 MB | First-round artery geometry (STEP, IGES, SolidWorks), Fluent Meshing workflow, inlet waveform, Fluent result renders |
 | `public/downloads/humidity-sensor-poster.pdf` | 0.5 MB | Undergraduate research poster, 3D Printing of Fully Integrated Humidity Sensor |
 | `public/downloads/mmprt-fe-final-presentation.pdf` | 2.3 MB | Meniscal root study final presentation, 24 slides (printed from the Slides deck) |
 | `public/downloads/mmprt-project-proposal.pdf` | 94 KB | Meniscal root study proposal (MEGR 4271) |
@@ -75,6 +81,23 @@ The project write-ups link to these files. Each zip has its own README inside. `
 The robot CAD zip is close to GitHub's 100 MB per-file limit. If GitHub ever refuses it, attach it to a GitHub release instead and point the robot page's link at the release download.
 
 GitHub's browser upload stops at 25 MB per file, so upload `lilly-inspect-full-assembly-cad.zip` with GitHub Desktop (it handles files up to 100 MB). If a download is missing, its button shows the 404 page.
+
+## Likes
+
+Every project card and project page has a heart button. The counts come from `api/likes.js`, which stores them in an Upstash Redis database. To turn the counts on (free tier is plenty):
+
+1. In the Vercel dashboard, open this project, then **Storage**, then **Create Database** (or Marketplace), and pick **Upstash for Redis**. Accept the free plan and connect it to this project for Production and Preview.
+2. Vercel adds the database's environment variables (`KV_REST_API_URL` and `KV_REST_API_TOKEN`, or `REDIS_URL`) to the project. `api/likes.js` reads any of these.
+3. Optional: add an environment variable `LIKES_SALT` with any long random text. It changes how visitors are hashed.
+4. Redeploy (push any commit, or Deployments, then Redeploy).
+
+Until the database exists, `/api/likes` answers 503 and the hearts still work in each visitor's own browser, without counts. A visitor is a salted hash of their IP address and browser, so no IP is stored. Each visitor can like a project once and make at most 30 changes a minute.
+
+To add a project to likes, add its page name (for example `robot`) to the `SLUGS` list in both `api/likes.js` and `public/assets/site.js`.
+
+## Search
+
+The magnifier in the top bar opens a search field (the `/` key opens it too). Results come from the `IDX` list in `public/assets/site.js`: one row per page or section with a title, link, short description and extra keywords. Add a row there when you add a project or section.
 
 ## Strava link
 
