@@ -363,6 +363,7 @@
     ['Arterial Flow Study: the poster','/work/arterial-flow#poster','Open the BMES CMBE 2027 poster full screen, or download the PDF','poster pdf download full screen zoom enlarge bmes cmbe 2027 stenosis'],
     ['Arterial Flow Study: flow fields','/work/arterial-flow#explore','Velocity, flow paths and wall shear for all four cases','velocity pathlines flow paths wall shear contours renders 0% 30% 70% 90%'],
     ['Arterial Flow Study: oscillating shear','/work/arterial-flow#osi','Where the wall shear flips direction over a beat','osi oscillatory shear index rrt residence time maps'],
+    ['Arterial Flow Study: LDL at the wall','/work/arterial-flow#ldl','Where cholesterol-carrying LDL collects behind the 30, 70 and 90% plaques','ldl lipoprotein cholesterol concentration polarization mass transport scalar wall filtration'],
     ['Arterial Flow Study: checks','/work/arterial-flow#checks','Time step, mesh and Poiseuille checks, plus the model limits','verification validation mesh independence time step poiseuille gci limits'],
     ['3D-Printed Humidity Sensor','/work/humidity-sensor','Direct ink writing of a silicon carbide and iron oxide sensor ink. Poster and a co-authored paper in Polymer','humidity sensor direct ink writing diw 3d printing silicon carbide iron oxide magnetic field polymer paper poster undergraduate research'],
     ['3D-Printed Humidity Sensor: the poster','/work/humidity-sensor#poster','Open the 2025 research poster full screen, or download the PDF','poster pdf download full screen zoom humidity sensor diw research'],

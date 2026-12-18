@@ -66,7 +66,7 @@
         <div><dt>When</dt><dd>Jul 2026 – present</dd></div>
         <div><dt>Tools</dt><dd>SolidWorks, ANSYS Fluent 2026 R1 and Fluent Meshing, Python</dd></div>
         <div><dt>Cases</dt><dd>A healthy 3.00 mm vessel and 30, 70 and 90% area stenosis</dd></div>
-        <div><dt>Status</dt><dd>Poster finished; LDL transport next</dd></div>
+        <div><dt>Status</dt><dd>Poster finished, with LDL transport for all four cases</dd></div>
       </dl>
       <ul class="cp-stats" aria-label="Results at a glance">
         <li><span class="stat-n hl-n"><span data-count="4.65" data-dec="2">4.65</span><small>m/s</small></span><span class="stat-l">peak jet at 90%, against 0.65 m/s in the healthy vessel</span></li>
@@ -74,7 +74,7 @@
         <li><span class="stat-n hl-n"><span data-count="43">43</span><small>mm</small></span><span class="stat-l">of backflow along the wall behind the 90% plaque</span></li>
         <li><span class="stat-n hl-n"><span data-count="43">43</span><small>%</small></span><span class="stat-l">of the downstream wall where the shear flips direction at 90% (10% at 70%)</span></li>
       </ul>
-      <nav class="jump cp-jump" aria-label="On this page"><span class="lbl">On this page</span><a href="#poster">Poster</a><a href="#results">Results</a><a href="#explore">Flow Fields</a><a href="#osi">Oscillating Shear</a><a href="#model">Model</a><a href="#checks">Checks</a><a href="#files">Files</a></nav>
+      <nav class="jump cp-jump" aria-label="On this page"><span class="lbl">On this page</span><a href="#poster">Poster</a><a href="#results">Results</a><a href="#explore">Flow Fields</a><a href="#osi">Oscillating Shear</a><a href="#ldl">LDL</a><a href="#model">Model</a><a href="#checks">Checks</a><a href="#files">Files</a></nav>
     </div>
   </header>
 
@@ -84,12 +84,12 @@
       <div class="two wide-right">
         <div class="prose reveal">
           <h2 id="h-poster">The Poster</h2>
-          <p>This is the 48 × 36 in poster for BMES CMBE 2027. It covers the model, the flow at peak flow for all four cases, where the wall shear oscillates, and the checks on time step and mesh.</p>
-          <p class="poster-dl"><a class="btn dl-progress magnetic" href="/downloads/stenosis-cfd-bmes-poster.pdf" download data-size="1148176"><span class="dl-label">Download the poster</span><span class="dl-sub">PDF, 1.1 MB</span><span class="dl-bar" aria-hidden="true"></span></a></p>
+          <p>This is the 48 × 36 in poster for BMES CMBE 2027. It covers the model, the flow at peak flow for all four cases, where the wall shear oscillates, where LDL collects at the wall, and the checks on time step and mesh.</p>
+          <p class="poster-dl"><a class="btn dl-progress magnetic" href="/downloads/stenosis-cfd-bmes-poster.pdf" download data-size="1533171"><span class="dl-label">Download the poster</span><span class="dl-sub">PDF, 1.5 MB</span><span class="dl-bar" aria-hidden="true"></span></a></p>
         </div>
         <figure class="fig poster-fig reveal">
           <a class="zoom-link" href="/images/cfd2/poster-full.jpg" data-zoom data-zoom-w="4800" data-zoom-h="3600" data-zoom-title="BMES CMBE 2027 poster" data-zoom-dl="/downloads/stenosis-cfd-bmes-poster.pdf">
-            <span class="vh">Open full screen: </span><img src="/images/cfd2/poster-preview.jpg" alt="Preview of the BMES poster: Effect of Stenosis Severity on Pulsatile Flow Past an Eccentric Coronary Plaque, in UNC Charlotte green, with flow pictures for all four cases, a results table and oscillating shear maps" width="1400" height="1050" loading="lazy" decoding="async">
+            <span class="vh">Open full screen: </span><img src="/images/cfd2/poster-preview.jpg" alt="Preview of the BMES poster: Effect of Stenosis Severity on Pulsatile Flow Past an Eccentric Coronary Plaque, in UNC Charlotte green, with flow pictures for all four cases, a results table, oscillating shear maps and a wall LDL map" width="1400" height="1050" loading="lazy" decoding="async">
             <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6L17 17M6 8.5h5M8.5 6v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Click to enlarge</span>
           </a>
           <figcaption>Click the poster to open it full screen and zoom in on any part.</figcaption>
@@ -308,6 +308,21 @@
     </div>
   </section>
 
+  <!-- ===== LDL ===== -->
+  <section class="cp-sec" id="ldl" aria-labelledby="h-ldl">
+    <div class="wrap">
+      <div class="prose reveal osi-text">
+        <h2 id="h-ldl">Where LDL Collects</h2>
+        <p>LDL, the particle that carries cholesterol in blood, reaches the artery wall as plasma seeps through it. The wall lets water through but holds most LDL back, so LDL builds up in a thin layer against it. I modeled that layer on the mean flow for all four cases: LDL is carried by the flow and diffuses (diffusivity 5&times;10<sup>&minus;12</sup> m&sup2;/s), and the wall lets plasma through at 4&times;10<sup>&minus;8</sup> m/s.</p>
+        <p>At 70% and 90%, LDL peaks in small spots at the end of the plaque, where the wall shear is near zero: 1.19 times the inflow level at 70% and 1.16 at 90%, about 6% and 4% above the healthy vessel at the same distance from the inlet. Over most of the wall downstream, the jet thins the layer, and the average sits about 3% (70%) and 4 to 7% (90%) below the healthy vessel. At 30% the LDL is almost the same as in the healthy vessel. LDL did not follow the oscillating shear.</p>
+      </div>
+      <figure class="fig reveal osi-fig">
+        <img src="/images/cfd2/ldl_wall.jpg" alt="Wall LDL: unrolled wall maps for the 70% and 90% cases with bright spots at the end of the plaque, and lines of LDL averaged around the vessel showing 90% lowest downstream, 70% in between, and 30% on top of the healthy vessel" width="1600" height="1062" loading="lazy" decoding="async">
+        <figcaption>Wall LDL relative to the inflow level. (a) 70% and 90% cases, wall cut open and laid flat; dashed line: OSI = 0.1. (b) LDL averaged around the vessel for all four cases, matched by distance from the inlet.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- ===== Question and model ===== -->
   <section class="cp-sec" id="model" aria-labelledby="h-model">
     <div class="wrap">
@@ -373,11 +388,13 @@
           <li>Straight, rigid, idealised vessel, not a patient scan.</li>
           <li>Idealised inflow, and 0 Pa at the outlet with no downstream resistance.</li>
           <li>Laminar model. The peak Reynolds number is about 345, but a severe off-center narrowing can still trip into disturbed flow.</li>
+          <li>LDL was solved on the steady mean flow, not through the beat.</li>
         </ul>
         <h3 style="margin-top:1.5rem">What's Next</h3>
         <ul class="ticks">
-          <li>Add LDL transport by advection and diffusion on the solved flow</li>
-          <li>Check whether LDL collects where OSI and residence time are highest, 30 to 50 mm past the 90% plaque</li>
+          <li>Run LDL through the full beat instead of on the mean flow</li>
+          <li>Use a measured coronary inflow and a vessel shaped from a patient scan</li>
+          <li>Add a carotid artery model</li>
         </ul>
       </div>
     </div>
@@ -388,10 +405,10 @@
     <div class="wrap two reveal">
       <div class="prose">
         <h2 id="h-files">References and Files</h2>
-        <p class="refs">Weddell J. C. et al., <i>PLoS ONE</i> (2015). Cho Y. I. and Kensey K. R., <i>Biorheology</i> (1991). Malek A. M. et al., <i>JAMA</i> (1999). Ku D. N. et al., <i>Arteriosclerosis</i> (1985). Peiffer V. et al., <i>Cardiovasc Res</i> (2013). Davies J. E. et al., <i>Circulation</i> (2006). Johnson K. et al., <i>J Biomech</i> (2008). Celik I. B. et al., <i>J Fluids Eng</i> (2008).</p>
+        <p class="refs">Weddell J. C. et al., <i>PLoS ONE</i> (2015). Cho Y. I. and Kensey K. R., <i>Biorheology</i> (1991). Malek A. M. et al., <i>JAMA</i> (1999). Ku D. N. et al., <i>Arteriosclerosis</i> (1985). Peiffer V. et al., <i>Cardiovasc Res</i> (2013). Davies J. E. et al., <i>Circulation</i> (2006). Johnson K. et al., <i>J Biomech</i> (2008). Celik I. B. et al., <i>J Fluids Eng</i> (2008). Wada S. and Karino T., <i>Biorheology</i> (1999).</p>
       </div>
       <ul class="dl-list" aria-label="Project files">
-        <li><a href="/downloads/stenosis-cfd-bmes-poster.pdf" download><span class="dl-name">BMES CMBE 2027 poster</span><span class="dl-meta">PDF, 1.1 MB</span></a></li>
+        <li><a href="/downloads/stenosis-cfd-bmes-poster.pdf" download><span class="dl-name">BMES CMBE 2027 poster</span><span class="dl-meta">PDF, 1.5 MB</span></a></li>
         <li><a href="/downloads/stenosis-cfd-model-files.zip" download><span class="dl-name">First-round model files: geometry, meshing workflow, inlet waveform and renders</span><span class="dl-meta">ZIP, 1.5 MB</span></a></li>
       </ul>
     </div>
