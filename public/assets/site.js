@@ -276,7 +276,7 @@
   /* ---- likes: one heart per project, counted by /api/likes. The count shows a skeleton until it arrives.
      Without the API (not set up yet, or offline) the heart still remembers the like in this browser. ---- */
   var SLUGS=['lilly','arterial-flow','humidity-sensor','meniscal-root','robot','design-notebook'];
-  var HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3l-1.3-1.2C5.9 14.8 3 12.2 3 8.9 3 6.3 5 4.3 7.6 4.3c1.6 0 3.2.8 4.4 2 1.2-1.2 2.8-2 4.4-2C19 4.3 21 6.3 21 8.9c0 3.3-2.9 5.9-7.7 10.2L12 20.3z"/></svg>';
+  var HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="h-fill" d="M12 20.3l-1.3-1.2C5.9 14.8 3 12.2 3 8.9 3 6.3 5 4.3 7.6 4.3c1.6 0 3.2.8 4.4 2 1.2-1.2 2.8-2 4.4-2C19 4.3 21 6.3 21 8.9c0 3.3-2.9 5.9-7.7 10.2L12 20.3z"/><path class="h-out" d="M12 20.3l-1.3-1.2C5.9 14.8 3 12.2 3 8.9 3 6.3 5 4.3 7.6 4.3c1.6 0 3.2.8 4.4 2 1.2-1.2 2.8-2 4.4-2C19 4.3 21 6.3 21 8.9c0 3.3-2.9 5.9-7.7 10.2L12 20.3z"/></svg>';
   var likes=[], likeMode='loading';
   function likeBtn(slug,title){
     var b=mk('button','like',HEART+'<span class="like-l">Like</span><span class="like-n skel" aria-hidden="true"></span>');

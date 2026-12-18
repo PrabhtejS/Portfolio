@@ -11,6 +11,8 @@
   --accent:#0B6466; --accent-dark:#074A4C; --accent-bright:#2E9E9A; --rule:#C6CDD8;
   --plate:#D8DDE5; --accent-soft:rgba(11,100,102,.10); --grid:rgba(20,26,38,.055);
   --hl:rgba(46,158,154,.28);
+  /* likes: a muted brick red that sits with the teal and porcelain */
+  --like:#B23A48; --like-dark:#8A2A37; --like-soft:rgba(178,58,72,.10);
   --bw-black:#16191A;
   /* names used inside the engineering drawings */
   --bg:var(--paper); --surface:var(--white); --surface-2:var(--plate); --fg:var(--ink); --muted:var(--ink-2); --line:var(--rule); --render-bg:var(--white);
@@ -673,9 +675,11 @@ table.stack td .d{display:block;margin:.15rem 0 0}
 .like{display:inline-flex;align-items:center;gap:.45rem;font:inherit;font-size:.875rem;font-weight:600;color:var(--ink-2);background:var(--white);border:1px solid var(--rule);border-radius:999px;padding:.32rem .8rem .32rem .65rem;cursor:pointer;line-height:1.4;transition:border-color .2s,color .2s,background .2s}
 .like:hover{border-color:var(--ink);color:var(--ink)}
 .like svg{width:1rem;height:1rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;transition:transform .3s var(--ease)}
-.like svg path{fill:transparent;transition:fill .2s}
-.like[aria-pressed="true"]{color:var(--accent-dark);border-color:var(--accent);background:var(--accent-soft)}
-.like[aria-pressed="true"] svg path{fill:currentColor}
+.like svg .h-out{fill:none;transition:stroke .3s}
+.like svg .h-fill{fill:var(--like);stroke:none;clip-path:inset(100% 0 0 0);transition:clip-path .55s var(--ease)}
+.like[aria-pressed="true"]{color:var(--like-dark);border-color:var(--like);background:var(--like-soft)}
+.like[aria-pressed="true"] svg .h-out{stroke:var(--like)}
+.like[aria-pressed="true"] svg .h-fill{clip-path:inset(0 0 0 0)}
 .like.pop svg{transform:scale(1.25)}
 .like-n{min-width:1.1em;font-variant-numeric:tabular-nums;color:var(--ink)}
 .like-n:empty{display:none}
